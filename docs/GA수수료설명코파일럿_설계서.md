@@ -1,6 +1,7 @@
-# GA 수수료 설명 코파일럿 설계서 (v0.1.50)
+# GA 수수료 설명 코파일럿 설계서 (v0.1.51)
 
 > 변경 이력
+> - v0.1.51 (2026-11-20, Phase 7 항목 4 — 운영자 일임 2026-11-20): §7 **운영 로그** 절 — Workers Logs에 구조화 JSON(객체 하나를 `console`에 그대로 — 공식 문서 권장), 이벤트 닫힌 목록 7개(`ask` /ask 한 건 한 줄 · `llm` 공급자 시도 한 줄 · `gateway_direct` · `rules_unavailable` · `turnstile` · `cron_purge` · `unhandled`), `ask` 필드(`outcome` 닫힌 값 12개 · 지연 · 폴백 · 거부 · 위반 개수)와 `llm` 필드(`[llm] ok`·`[fallback]` 텍스트 줄 대체), 싣지 않는 것(질문·답 본문, 툴 인자·결과, IP·쿠키·시크릿, 공급자 4xx 메시지 — 시험으로 고정), 로그량(질문 150 × 최악 약 3.2KB ≈ 0.48MB/일, 호출 로그 포함 약 6MB/일 — 0.5GB/일의 약 1.2%) · §11 관측 행. 응답·상태 코드·예산·answer_log·카운터·캐시 키는 그대로, `/budget` 7일 집계는 v0.1.28 그대로
 > - v0.1.50 (2026-12-04, 감독 세션 제안, 운영자 승인 2026-12-04): §6.3 · §11 `eval-on-prompt-change` **실행 조건**을 "`prompts/**`가 바뀐 PR"에서 "평가 대상 구성이 바뀐 PR"로 — ⓐ PR 머리와 기준의 `PROMPT_VERSIONS`(`worker/wrangler.jsonc` 안의 모든 값, 지금 두 곳 — 순서대로 비교)가 하나라도 다르거나 ⓑ 머리에서 활성인 프롬프트 파일(`prompts/<이름>/<버전>.md` 중 머리 `PROMPT_VERSIONS`에 든 이름=버전, 모든 값의 합집합)이 추가·수정·삭제·이름 변경됐을 때만 실호출. 그 밖(비활성 프롬프트 파일 추가, CHANGELOG, 코드만 바뀐 PR)은 평가 없이 통과, 판정을 못 하면(`PROMPT_VERSIONS`를 못 읽음·형식 오류) 돌리고, 판정 스크립트가 실패하거나 출력이 없어도 돌린다. 이유: 이미 main에 있는 미평가 버전을 `PROMPT_VERSIONS`만 바꿔 켜는 PR이 평가 없이 통과하던 구멍, 비활성 파일을 더하기만 하는 PR이 활성 버전을 다시 평가하느라 실호출을 쓰던 것(v4 · v5 · v6이 모두 관문에 막혀 코드가 프롬프트 관문에 함께 묶였다). 판정은 `evals/scripts/should-eval.mjs`(시험 `evals/test/should-eval.test.ts`). R1 · R2 · R3과 임계치는 그대로.
 > - v0.1.49 (2026-11-19, 운영자 결정 — v5 푸시 전; 운영자는 v0.1.47로 지시했으나 v0.1.47·v0.1.48이 먼저 쓰여 v0.1.49): §6.2 4xx 중 **`json_validate_failed`(모델 출력이 응답 스키마 검증에 걸림)는 공급자 실패로 보고 다음 공급자로 넘긴다** — 그 밖의 4xx는 넘기지 않는다, 시도 2개 상한·공급자 호출 예산 차감·`stat:err` 기록 그대로, answer_log `fallback_depth`에 반영 · §10.2 Groq 행 실측(strict 구조화 출력에서도 json_validate_failed — 2026-11-18) · §13.1 평가: json_validate_failed는 그 케이스의 **실패로 채점**(검증기 NOT_GROUNDED와 같은 자리 — 그라운딩·내용 축 실패, 같은 공급자로 다시 부르지 않는다), R3 판정 불가는 인프라 오류만(재시도 뒤에도 남은 429·5xx·타임아웃·네트워크·예산 미실행), `/evals` 실패 종류에 구분 표시 · §4.3·§10.2 2단계 규정 청크 수를 프롬프트 frontmatter `stage2_rules`로(answer/v5 = 점수 상위 4개, 1단계는 topK 6 그대로, 값이 없는 v1~v4는 6 — 60문항 오프라인 측정에서 상한 넘는 케이스 0, G-18 질문 합 7,420)
 > - v0.1.48 (2026-11-19, 운영자 결정 — PR-B 1차 관문 실패·PR #10 머지 사고 뒤): 고친 답 프롬프트는 **answer/v5**(v4는 main에 들어가 잠시 배포됐고 pr:10 런이 v4로 기록돼 있어 고치지 않는다 — 툴 결과 v2는 frontmatter `tool_results`로 켠다) · §4.3.1 `citable` = **그 결과에 실제로 있는 숫자 잎의 경로만**(틀 표기 `{a,b}`·`[calcId=…]`·`<코드>` 없음 — 2026-11-18 PR #10 A-01·A-02·A-06이 틀을 그대로 옮겨 G5 실패), 인용 1개 = 필드 1개, G5는 넓히지 않는다 · §4.4 1단계에서 바로 거부하는 것은 범위 밖·다른 설계사·가정 계산(새 계약·보험료 가정)·(규정 검색 불가일 때) 순수 규정뿐 — 본인 계약의 해약·감액 등 이벤트 영향 질문은 반드시 `get_policy_event_sim`을 부르고 결과가 `NO_STUB`일 때만 2단계에서 `NEEDS_ENGINE`, 기간 합계·월 비교·예정액은 툴, 애매하면 툴(v0.1.44 "거부는 1단계에서 끝낸다"를 이 범위로 — 운영자는 v0.1.47로 지시, v0.1.47이 /evals 표시에 먼저 쓰여 v0.1.48) · §6.2 4xx(429 제외) 응답의 오류 종류·코드·메시지를 기록(모델 생성문 `failed_generation`·메시지 안 긴 큰따옴표·백틱 조각은 저장하지 않는다), `stat:err:<공급자>:http<상태>_<코드>` · §6.2 토큰 상한(호출당 입력 3,600 · 질문당 7,500)을 **60문항 전체**에 적용하고 서버가 2단계 입력을 맞춘다(툴 결과 합계 예산 = 상한 − 고정 프롬프트·규정·질문, 넘으면 목록을 줄이고 Shown/Total — 결과당 1,200 규칙을 합계 기준으로)
@@ -560,6 +561,43 @@ CREATE TABLE eval_case_result (
 
 **레이트 리밋(예산과 별도)**: `/ask`는 IP당 분당 3회 — v0.1.29: WAF 규칙은 zone 기능이라 `*.workers.dev`에 걸 수 없어 Worker 안에서 센다(`budget_counter` `rl:ip:<솔트 해시>:<yyyymmddHHMM>` 상한 3, 넘으면 429 `RATE_LIMITED`·`Retry-After`, 하루 지난 행은 Cron Trigger가 삭제). 정적 자산은 Static Assets로 분리해 일일 100,000 요청 한도에 들어가지 않게 한다(공식 문서: 정적 자산 요청은 무료·무제한, Phase 0 확인). `/api/*`는 Worker가 먼저 받으므로 일일 한도 초과 시 Error 1027(Workers limits 문서) 또는 429(Static Assets 문서)가 되며 — 두 공식 문서가 다르게 적고 있으므로 프론트는 **둘 다** 저하 모드 신호로 처리하고, 사전 생성 설명은 ETag 캐시로 보여준다(Phase 5).
 
+**운영 로그(v0.1.51 — Phase 7 항목 4, Workers Logs)**
+
+- **형식**: `worker/src/obs/log.ts`의 `logEvent(level, event, fields)` 한 곳. 한 번 부르면 `console.<level>` 한 번에 객체 하나를 그대로 넘긴다 — Workers Logs는 JSON 객체 로그의 필드를 뽑아 색인한다(공식 문서 workers-logs "Logging structured JSON objects" — 예시가 모두 `console.log({…})`, 2026-11-20 열람). 다른 파일은 `console`을 직접 부르지 않는다(시험). 값은 JSON으로 다시 읽히는 것만, 없으면 `null`.
+- **이벤트(닫힌 목록)**: `ask`(/ask 한 건 한 줄) · `llm`(공급자 시도 한 줄) · `gateway_direct`(게이트웨이 자체 오류 → 그 공급자 직접 1회, `cause` threw·status) · `rules_unavailable`(질의 임베딩·Vectorize 실패 — 저하 ③) · `turnstile`(`POST /me/turnstile`의 Siteverify 실패 503·거부 403, `reason` = error-codes 또는 hostname) · `cron_purge`(Cron이 지운 `rl:` 행 수) · `unhandled`(처리 안 된 예외 500 — 메서드·라우트 패턴·오류 이름·메시지). 수준: `ask`는 2xx info · 4xx와 503 warn · 500 error, `llm`은 성공 info · 실패 warn, `cron_purge` info, `unhandled` error, 나머지 warn.
+- **`ask` 줄**: 세션 검사보다 앞의 미들웨어(`askLogging`)가 요청이 끝날 때 낸다 — 모든 종료 경로에서 정확히 한 줄(`GET`은 내지 않는다).
+
+| 필드 | 값 |
+|---|---|
+| `status` | 응답 HTTP 상태 |
+| `outcome` | `answered`(200 답) · `refused`(200 모델 거부) · `grounding_fail`(200 검증기 거부 — `NOT_GROUNDED`·`FAIL`) · `cache_hit`(200 답 단위 재사용) · `guard`(200 다른 설계사 ID 가드) · `budget`(429 `BUDGET`) · `rate_limited`(429 `RATE_LIMITED`) · `provider_error`(503) · `turnstile`(403) · `bad_request`(400) · `unauthenticated`(401 세션 없음) · `error`(500) |
+| `refused`·`reason`·`groundingStatus`·`provider`·`model`·`fallbackDepth`·`answerId` | 그 요청의 answer_log 행과 같은 값. 행이 없는 경로(400·401·403·429 `RATE_LIMITED`·500)는 null |
+| `llmCalls` | LLM 단계 호출 수 0~2(체인에 들어가 답이나 공급자 오류로 끝난 호출 — 시도 수는 `llm` 줄 수). 체인을 만들기 전에 끝났으면 null |
+| `cacheHit` | 답 단위 재사용이면 true |
+| `latencyMs` | 서버가 잰 요청 처리 시간(미들웨어 시작~끝). answer_log `latency_ms`(답변 파이프라인)보다 작지 않다 |
+| `promptVersion` | answer 활성 버전(`answer/v3`) |
+| `streamHash` | 활성 스트림 해시 앞 12자. 세션 없으면 null |
+| `rulesUnavailable` | 저하 ③ |
+| `tools` | 부른 툴 이름 배열 — 인자·결과 없음 |
+| `violations` | `{g1, g4, g5, g6}` — answer_log `violations` 각 배열의 **개수만**(토큰 값 없음) |
+
+- **`llm` 줄**: 폴백 체인이 공급자를 시도할 때마다 한 줄(예산이 거절해 건너뛴 공급자는 줄이 없다 — `/budget`이 센다).
+
+| 필드 | 값 |
+|---|---|
+| `provider`·`model`·`depth` | 공급자 · 모델 · 체인 순번(0 = groq) |
+| `ok` | 성공 여부 |
+| `httpStatus` | 실패의 `ProviderError.status`(0 = 타임아웃·네트워크, 502 = 빈 응답·JSON 아님·Workers AI 바인딩 오류). 성공이면 null |
+| `kind` | 실패 종류 — `failureKind`, `stat:err:<공급자>:<종류>`와 같은 값. 성공이면 null |
+| `ms` | 그 시도의 시간 |
+| `retryAfterS` | 실패 응답의 retry-after |
+| `gatewayCache`·`shape`·`viaGateway` | cf-aig-cache-status · Workers AI 응답 모양 · Workers AI 바인딩의 게이트웨이 경유(v0.1.35 `[llm] ok` 텍스트 줄의 값) |
+| `msg` | 실패의 `ProviderError.message` — 공급자·상태·코드만(v0.1.48 그대로, 4xx 본문 메시지는 `detail`에만), 200자 |
+
+- **싣지 않는 것**(시험으로 고정 — `worker/test/ask-log.test.ts`·`log.test.ts`): 질문 본문(정규화 전·후), 답 본문(거부 고정 문구 포함), 툴 인자·결과 값, 위반 토큰 값, IP·쿠키·세션 값, Turnstile 토큰, 시크릿, 공급자 4xx 응답 메시지·생성문(`failed_generation`). 오류 메시지(`msg`)는 잘라서 싣는다(게이트웨이·Turnstile 120자, 규정 검색·LLM·예외 200자) — 사용자 입력이 섞이는 문자열은 싣지 않는다. 질문·답은 answer_log에만 있고(재현·평가 — §9) 운영 로그에는 공개 데모의 자유 입력이 쌓이지 않는다.
+- **로그량**(시험에서 잰 줄 크기 — JSON UTF-8): `ask` 321~426B(툴 3개면 약 460B), `llm` 201~266B(실패 `msg` 200자면 약 420B), `gateway_direct` 103B(`msg` 120자면 약 210B), `rules_unavailable` 58B(`msg` 200자면 약 230B). 질문당 최악 = `ask` 1 + `llm` 4(단계 2 × 시도 2) + `gateway_direct` 4 + `rules_unavailable` 1 = 10줄 약 3.2KB, 보통(Groq 2단계 성공) 3줄 약 0.8KB. 질문 하루 상한 150(`BUDGET_GLOBAL` — 실효 75) × 3.2KB ≈ **0.48MB/일**, 이벤트 1,500개. 예산을 쓰지 않는 `ask` 줄(재사용·가드·분당 제한·400)은 IP당 분당 3회로 묶인다. Workers가 요청마다 붙이는 호출 로그(invocation log)와 자동 속성의 크기는 문서에 없다 — API 요청 5,000/일(§10.4) × 1KB로 잡아도 합 약 6MB/일.
+- **무료 한도 대비**: 2026-12-01부터 수집 0.5GB/일·7일 보존(§10.1 "로그·트레이스" 행 — 닿으면 그날 00:00 UTC까지 수집 중단, 과금 없음)의 약 1.2%. 그 전(11-30까지)은 Workers Logs Free 200,000 이벤트/일·3일 보존(https://developers.cloudflare.com/workers/observability/logs/workers-logs/ , 2026-11-20 열람) — 이벤트 약 6,500/일로 약 3%. `head_sampling_rate`는 기본 1(전부)로 둔다.
+
 ---
 
 ## 8. 화면 설계 (모바일 우선, 텍스트 와이어)
@@ -686,7 +724,7 @@ CREATE TABLE eval_case_result (
 | 스키마 | JSON Schema 2020-12 + ajv(TS) / networknt(Java) | 양쪽에서 같은 `contracts/`를 검증 |
 | 테스트 | Vitest + `@cloudflare/vitest-plugin` ^1.0(실제 런타임; 구 `@cloudflare/vitest-pool-workers`는 2026-08 대체됨), Playwright(E2E), JUnit 5(Java) | §13 |
 | 평가 | 자체 하네스(`evals/`): 골든 JSONL + 채점기 TS | 외부 eval 프레임워크는 v0.1에서 쓰지 않는다 — 채점 규칙(그라운딩·거부·툴)이 도메인 특화라 직접 쓰는 편이 짧다 |
-| 관측 | AI Gateway 분석·캐시, Workers Logs(무료 범위), `/budget` 자체 집계 | OpenTelemetry는 v0.1 제외 |
+| 관측 | AI Gateway 분석·캐시, Workers Logs(무료 범위 — v0.1.51: 구조화 JSON 운영 로그 `ask`·`llm` 등, §7 "운영 로그"), `/budget` 자체 집계(최근 7일) | OpenTelemetry는 v0.1 제외 |
 | 봇 방지 | Cloudflare Turnstile(무료) | `/ask`만 |
 | CI/CD | GitHub Actions: `ci.yml`(push·PR → `pnpm lint`(의존 방향, CLAUDE.md 규약 2)·`pnpm run build:replay`(v0.1.24 — 시험은 빌드하지 않는다)·`pnpm -r test`·`./gradlew test`), `deploy.yml`(main 푸시 → `wrangler deploy`), `weekly-generate.yml`(cron 일 03:00 KST), `daily-explain.yml`(v0.1.23 — 설명 재생성·원격 재검증·배치 90, 답변 녹화 → `bot/daily-explain` 브랜치에 커밋. cron 00:23 UTC(v0.1.26)는 v0.1.34에서 제거 — 배치 591/591 끝, **수동 실행만**, 재생성 시도 수 `regenerate_tries`), `eval-on-prompt-change.yml`(v0.1.50 — `PROMPT_VERSIONS`가 바뀌었거나 활성 프롬프트 파일이 바뀐 PR, 판정 불가는 돌린다 · `evals/scripts/should-eval.mjs`), `capture-local.yml`(v0.1.32 — 수동 실행, CI 안 `wrangler dev --env record` 대상 부록 A 12건 캡처 → `bot/capture-local`. 공개 URL 캡처가 아니다 — v0.1.25의 `capture-public.yml`은 Turnstile 뒤 403이라 바꿈) | 시크릿은 Actions Secrets |
 
