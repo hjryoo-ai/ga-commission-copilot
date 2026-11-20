@@ -1,6 +1,7 @@
 // 응답 공통(설계서 v0.1.12 §7 — 상위 §7 거부·캐시 규약 + 덧씌우기): problem+json, 공통 필드, ETag·304.
 import type { Context } from "hono";
 import type { ScopedQuery, StreamMeta } from "../db/ScopedQuery";
+import type { AskTrace } from "./ask";
 
 /** 설계서 §2.3·§7: 모든 응답의 고정 문구(web/src/disclaimer.ts와 같은 값). */
 export const DISCLAIMER = "가상 데모 데이터 · 설계사 참고용 · 비확정 · 고객 제시 불가";
@@ -13,7 +14,8 @@ export interface Scope {
   demoNo: 1 | 2 | 3;
 }
 
-export type AppEnv = { Bindings: Env; Variables: { scope: Scope } };
+/** askTrace: POST /me/ask 운영 로그 재료(api/ask.ts askLogging — 설계서 v0.1.51). */
+export type AppEnv = { Bindings: Env; Variables: { scope: Scope; askTrace: AskTrace } };
 
 type ProblemCode = "UNAUTHENTICATED" | "NOT_FOUND" | "INVALID_REQUEST" | "INTERNAL_ERROR" | "RATE_LIMITED" | "TURNSTILE_REQUIRED" | "PROVIDER_ERROR";
 

@@ -6,6 +6,7 @@
 // 게이트웨이 자체 오류(던짐·게이트웨이 형식 오류 본문·404 경로)면 그 공급자를 직접 한 번 더 — 게이트웨이 설정 때문에 /ask가 멈추지 않게.
 // LLM_TRACE=1(로컬 .dev.vars 전용)이면 traced()가 원문 요청·응답을 D1 llm_trace에 쓴다 — 답변 VCR 녹화(운영자 2026-11-01). 원격에는 그 env가 없다.
 import { insertLlmTrace } from "../db/ScopedQuery";
+import { errMsg, logEvent, MSG_MAX } from "../obs/log";
 import { render } from "./promptRegistry";
 
 export type ProviderName = "groq" | "workers-ai" | "openrouter";
@@ -190,10 +191,10 @@ function openAiCompatible(
           res = await gateway().run({ provider: name, endpoint: "chat/completions", headers: { ...hdrs, ...cache }, query: body }, { signal: AbortSignal.timeout(timeoutMs) });
         } catch (e) {
           if ((e as Error).name === "TimeoutError") throw failed(e);
-          console.warn(`[gateway] ${name} 게이트웨이 오류 — 직접 1회: ${String((e as Error).message).slice(0, 120)}`);
+          logEvent("warn", "gateway_direct", { provider: name, cause: "threw", httpStatus: null, msg: errMsg(e, MSG_MAX.short) });
         }
         if (res && !res.ok && (res.status === 404 || (await isGatewayErrorBody(res)))) {
-          console.warn(`[gateway] ${name} 게이트웨이 ${res.status} — 직접 1회`);
+          logEvent("warn", "gateway_direct", { provider: name, cause: "status", httpStatus: res.status, msg: null });
           res = null;
         }
       }
@@ -286,7 +287,7 @@ export function workersAi(ai: Pick<Ai, "run">, gatewayId: string | null = null, 
             r = await once({ gateway: req.skipCache ? { id: gatewayId, skipCache: true } : { id: gatewayId, cacheTtl: GATEWAY_CACHE_TTL_S, ...(req.cacheKey ? { cacheKey: `${gatewayCacheKey(req.cacheKey, "workers-ai")}${schemaHint ? `:sh${schemaHint.version}` : ""}` } : {}) } });
           } catch (e) {
             if (!isGatewayError(e)) throw e;
-            console.warn(`[gateway] workers-ai 게이트웨이 오류 — 직접 1회: ${String((e as Error).message).slice(0, 120)}`);
+            logEvent("warn", "gateway_direct", { provider: "workers-ai", cause: "threw", httpStatus: null, msg: errMsg(e, MSG_MAX.short) });
             r = await once();
           }
         }
@@ -370,13 +371,14 @@ export function fallbackChain(providers: readonly Provider[], reserve: (name: Pr
         const t0 = Date.now();
         try {
           const r = await p.structured(req);
-          // 성공 호출 한 줄(본문·키 없이) — 응답 시간·게이트웨이 캐시·Workers AI 모양(설계서 v0.1.35 완료 기준 3 기록용)
-          console.info(`[llm] ok ${p.name} depth=${i} ms=${Date.now() - t0}${r.gatewayCache ? ` cf-aig-cache-status=${r.gatewayCache}` : ""}${r.shape ? ` shape=${r.shape}` : ""}${r.viaGateway !== undefined ? ` gateway=${r.viaGateway}` : ""}`);
+          // 시도 한 줄(설계서 v0.1.51 운영 로그 llm — 본문·키 없이): 응답 시간·게이트웨이 캐시·Workers AI 모양(v0.1.35 완료 기준 3 기록용)
+          logEvent("info", "llm", { provider: p.name, model: r.model, depth: i, ok: true, httpStatus: null, kind: null, ms: Date.now() - t0, retryAfterS: null, gatewayCache: r.gatewayCache ?? null, shape: r.shape ?? null, viaGateway: r.viaGateway ?? null, msg: null });
           return { ...r, fallbackDepth: i };
         } catch (e) {
           if (!(e instanceof ProviderError)) throw e;
           failed.push({ provider: p.name, depth: i, model: modelOf(p.name, req.model), kind: failureKind(e) });
-          console.warn(`[fallback] ${p.name} ${e.status} ${failureKind(e)} ms=${Date.now() - t0}: ${e.message}`);
+          // 실패 시도 한 줄 — msg는 ProviderError.message(공급자·상태·코드만, 4xx 본문은 detail에만 — 운영 로그에 싣지 않는다)
+          logEvent("warn", "llm", { provider: p.name, model: modelOf(p.name, req.model), depth: i, ok: false, httpStatus: e.status, kind: failureKind(e), ms: Date.now() - t0, retryAfterS: e.retryAfterS, gatewayCache: null, shape: null, viaGateway: null, msg: errMsg(e) });
           // 4xx(요청 문제)는 다음 공급자로 넘기지 않는다 — 그래도 행은 남기게 시도 목록과 함께
           if (!isFallbackable(e)) throw new ProvidersFailed(e, failed);
           last = e;

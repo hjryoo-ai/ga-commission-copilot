@@ -8,6 +8,7 @@ import forbidden from "@copilot/grounding/forbidden.json";
 import { type RulebookChunkRow, rulebookChunks, type ScopedQuery } from "../db/ScopedQuery";
 import { InvalidToolCall, parseToolCall, rejectedResult, runTool, serialize, type ToolResult } from "../tools";
 import { estimateTokens, TOOL_RESULT_MAX_TOKENS, type ToolContext } from "../tools/result";
+import { errMsg, logEvent } from "../obs/log";
 import { activePrompt, render } from "./promptRegistry";
 import type { Provider } from "./providers";
 
@@ -302,7 +303,7 @@ export async function answerQuestion(deps: AnswerDeps, q: ScopedQuery, env: { PR
     matches = await deps.search(await deps.embed(qText), TOP_K);
   } catch (e) {
     rulesUnavailable = true;
-    console.warn(`[answer] 규정 검색 실패 — 규정 없이 툴만으로: ${(e as Error).message.slice(0, 200)}`);
+    logEvent("warn", "rules_unavailable", { msg: errMsg(e) });
   }
   const byId = new Map((await deps.chunks(matches.map((m) => m.id))).map((r) => [r.chunk_id, r]));
   const rows = matches.flatMap((m) => (byId.has(m.id) ? [byId.get(m.id)!] : []));

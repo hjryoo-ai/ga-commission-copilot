@@ -6,13 +6,16 @@
 // 저하 ①: 예산 소진(사용자·전역·시도할 공급자 전부) → LLM 없이 429 + BUDGET 고정 문구 + retryAfterSeconds(다음 00:00 UTC) — 거부도 answer_log에 남는다(§4.4).
 // 순서(설계서 v0.1.29): 사람 확인(Turnstile 쿠키) → 레이트 리밋(분당 3) → 답 단위 재사용(24시간 같은 키 — LLM·임베딩·예산 0) → 예산 → LLM(AI Gateway 경유).
 // 저하 ②: 시도한 공급자가 모두 429·5xx·타임아웃 → 503. 저하 ③: 규정 검색 불가 → 툴만으로 답하고 rulesUnavailable·dataStatus DEGRADED.
+// 운영 로그(설계서 v0.1.51): askLogging이 /ask 요청 하나가 끝날 때 `ask` 한 줄 — postAsk는 c.var.askTrace에 결과 분류만 적는다. 질문·답 본문은 싣지 않는다.
 import type { Context } from "hono";
 import { Hono } from "hono";
+import { createMiddleware } from "hono/factory";
 import { rulebookChunks, type ScopedQuery } from "../db/ScopedQuery";
 import { type AnswerResult, answerQuestion, cloudflareDeps, hash16, otherAgentIds, refuseWithoutLlm, reuseAnswer } from "../llm/answer";
 import { anyProviderLeft, budgetCaps, countStat, questionsLeft, reserveProvider, reserveQuestion, reserveRate, usageOn, userScope, utcDay, withKeys } from "../llm/budget";
 import { activePrompt } from "../llm/promptRegistry";
-import { fallbackChain, type GatewayRunner, groq, groq429Stub, openrouter, ProviderError, ProvidersExhausted, ProvidersFailed, traced, workersAi } from "../llm/providers";
+import { fallbackChain, type GatewayRunner, groq, groq429Stub, openrouter, type Provider, ProviderError, ProvidersExhausted, ProvidersFailed, traced, workersAi } from "../llm/providers";
+import { type AskLogFields, type AskOutcome, type LogLevel, logEvent } from "../obs/log";
 import { type AppEnv, common, DISCLAIMER, invalidRequest, notFound, problem } from "./http";
 import { InvalidToolCall, parseToolCall, runTool, serialize } from "../tools";
 import { requireSession } from "./session";
@@ -40,15 +43,112 @@ export function secondsToUtcMidnight(now: Date): number {
   return Math.ceil((next - now.getTime()) / 1000);
 }
 
+/** /ask 한 건의 운영 로그 재료(설계서 v0.1.51) — postAsk가 채우고 askLogging이 한 줄로 낸다. 본문은 담지 않는다(AnswerResult에서 필드만 뽑는다). */
+export interface AskTrace {
+  outcome: AskOutcome | null;
+  result: AnswerResult | null;
+  cacheHit: boolean | null;
+  /** LLM 단계 호출 수(공급자 체인에 들어가 답이나 ProviderError로 끝난 호출 — 시도 수는 llm 줄). 체인을 만들기 전에 끝났으면 null. */
+  calls: { n: number } | null;
+}
+
+const newTrace = (): AskTrace => ({ outcome: null, result: null, cacheHit: null, calls: null });
+
+/** 체인 호출을 센다(동작은 그대로 — 결과·오류를 그대로 넘긴다). ProvidersExhausted(시도 0)는 세지 않는다. */
+function counting(p: Provider, calls: { n: number }): Provider {
+  return {
+    name: p.name,
+    async structured(req) {
+      try {
+        const r = await p.structured(req);
+        calls.n++;
+        return r;
+      } catch (e) {
+        if (e instanceof ProviderError) calls.n++;
+        throw e;
+      }
+    },
+  };
+}
+
+const answerVersion = (env: { PROMPT_VERSIONS?: string }): string | null => {
+  try {
+    const p = activePrompt(env, "answer");
+    return `${p.name}/${p.version}`;
+  } catch {
+    return null;
+  }
+};
+
+/** 응답 상태 → 로그 수준. 저하 ②(503)는 예정된 저하라 warn, 처리 안 된 예외(500)만 error. */
+const levelOf = (status: number): LogLevel => (status < 400 ? "info" : status >= 500 && status !== 503 ? "error" : "warn");
+
+/** `ask` 한 줄의 필드(설계서 v0.1.51 표). 결과가 없으면(입력 오류·사람 확인·분당 제한·세션 없음) 결과 필드는 null. */
+export function askFields(t: AskTrace, o: { status: number; errored: boolean; latencyMs: number; streamHash: string | null; promptVersion: string | null }): AskLogFields {
+  const r = t.result;
+  const g = r?.grounding;
+  const outcome: AskOutcome = o.errored ? "error" : (t.outcome ?? (o.status === 401 ? "unauthenticated" : o.status === 400 ? "bad_request" : "error"));
+  return {
+    status: o.status,
+    outcome,
+    refused: r ? r.refused : null,
+    reason: r?.reason ?? null,
+    groundingStatus: r?.groundingStatus ?? null,
+    provider: r?.provider ?? null,
+    model: r?.model ?? null,
+    fallbackDepth: r ? r.fallbackDepth : null,
+    llmCalls: t.calls ? t.calls.n : null,
+    cacheHit: t.cacheHit,
+    latencyMs: o.latencyMs,
+    promptVersion: r?.promptVersion ?? o.promptVersion,
+    streamHash: o.streamHash ? o.streamHash.slice(0, 12) : null,
+    rulesUnavailable: r ? r.rulesUnavailable : null,
+    tools: r ? r.toolCalls.map((x) => String(x.tool)) : null,
+    violations: g ? { g1: g.g1Shape.length, g4: g.g4Missing.length, g5: g.g5Unknown.length, g6: g.g6Words.length } : null,
+    answerId: r?.answerId ?? null,
+  };
+}
+
+/**
+ * POST /me/ask 운영 로그(설계서 v0.1.51): 세션 미들웨어보다 앞에 붙여 모든 종료 경로(401·400·403·429·503·200·처리 안 된 예외)에서 정확히 한 줄.
+ * latencyMs = 이 미들웨어가 잰 요청 처리 시간(answer_log.latency_ms는 답변 파이프라인 시간 — 그보다 작거나 같다). 로그가 실패해도 응답은 그대로.
+ */
+export const askLogging = createMiddleware<AppEnv>(async (c, next) => {
+  if (c.req.method !== "POST") return next();
+  const t0 = Date.now();
+  const trace = newTrace();
+  c.set("askTrace", trace);
+  let errored = false;
+  try {
+    await next();
+  } catch (e) {
+    errored = true;
+    throw e;
+  } finally {
+    try {
+      const status = errored ? 500 : c.res.status;
+      const fields = askFields(trace, { status, errored: errored || Boolean(c.error), latencyMs: Date.now() - t0, streamHash: c.get("scope")?.stream.streamHash ?? null, promptVersion: answerVersion(c.env) });
+      logEvent(levelOf(status), "ask", fields);
+    } catch {
+      // 운영 로그 실패는 응답을 바꾸지 않는다
+    }
+  }
+});
+
 /** POST /me/ask — me 라우터(세션 미들웨어 뒤)에 붙인다. */
 export async function postAsk(c: Context<AppEnv>): Promise<Response> {
+  const trace = c.get("askTrace") ?? newTrace();
+  const done = (outcome: AskOutcome, res: Response, result: AnswerResult | null = null, cacheHit: boolean | null = null) => {
+    Object.assign(trace, { outcome, result, cacheHit });
+    return res;
+  };
   const { q } = c.get("scope");
   const body = (await c.req.json().catch(() => null)) as { question?: unknown } | null;
   const question = typeof body?.question === "string" ? body.question.trim() : "";
-  if (!question || question.length > QUESTION_MAX || Object.keys(body ?? {}).some((k) => k !== "question")) return invalidRequest(c);
+  if (!question || question.length > QUESTION_MAX || Object.keys(body ?? {}).some((k) => k !== "question")) return done("bad_request", invalidRequest(c));
 
   // Turnstile(설계서 v0.1.29 §9): TURNSTILE_SECRET이 있는 환경이면 24시간 사람 확인 쿠키가 있어야 한다
-  if (!(await humanVerified(c))) return problem(c, 403, "TURNSTILE_REQUIRED");
+  if (!(await humanVerified(c))) return done("turnstile", problem(c, 403, "TURNSTILE_REQUIRED"));
   const now = new Date();
   const day = utcDay(now);
   const user = await userScope(c.env.SESSION_SECRET, clientIp(c), day);
@@ -57,7 +157,7 @@ export async function postAsk(c: Context<AppEnv>): Promise<Response> {
   const left = () => questionsLeft(c.env.DB, caps, user, day);
   // 레이트 리밋(설계서 v0.1.29 §7 — 예산과 별도, 맨 앞): IP당 분당 3회. 넘으면 answer_log 없이 429 RATE_LIMITED + Retry-After(다음 분까지)
   const rate = await reserveRate(c.env.DB, user, now);
-  if (!rate.ok) return problem(c, 429, "RATE_LIMITED", { "Retry-After": String(rate.retryAfterSeconds) }, { budget: await left() });
+  if (!rate.ok) return done("rate_limited", problem(c, 429, "RATE_LIMITED", { "Retry-After": String(rate.retryAfterSeconds) }, { budget: await left() }));
   // AI Gateway(설계서 v0.1.29 §6.4): AI_GATEWAY_ID가 있을 때만 — 바인딩 gateway()는 실제로 부를 때 만든다
   const gwId = c.env.AI_GATEWAY_ID || null;
   const gw: GatewayRunner | null = gwId ? () => c.env.AI.gateway(gwId) : null;
@@ -65,23 +165,24 @@ export async function postAsk(c: Context<AppEnv>): Promise<Response> {
   const fakeGroq429 = c.env.FAKE_GROQ_429 === "1" && !c.env.TURNSTILE_SECRET;
   const providers = [fakeGroq429 ? groq429Stub() : groq(c.env, fetch, undefined, gw), workersAi(c.env.AI, gwId, schemaHintOf(c.env)), openrouter(c.env, fetch, undefined, gw)];
   const chain = fallbackChain(providers, (name) => reserveProvider(c.env.DB, caps, name, day));
-  const deps = cloudflareDeps(c.env, traced(chain, c.env, c.env.DB));
+  trace.calls = { n: 0 };
+  const deps = cloudflareDeps(c.env, counting(traced(chain, c.env, c.env.DB), trace.calls));
   const budgetRefusal = async () => {
     const b = await refuseWithoutLlm(deps, q, c.env, question, "BUDGET");
     await countStat(c.env.DB, "refuse:BUDGET", day);
-    return answerJson(c, { answerId: b.answerId, refused: true, reason: "BUDGET", text: b.text, retryAfterSeconds: secondsToUtcMidnight(now), promptVersion: b.promptVersion, budget: await left() }, 429);
+    return done("budget", answerJson(c, { answerId: b.answerId, refused: true, reason: "BUDGET", text: b.text, retryAfterSeconds: secondsToUtcMidnight(now), promptVersion: b.promptVersion, budget: await left() }, 429), b, false);
   };
   // 다른 설계사 ID 가드(설계서 v0.1.44 §4.4·§6.2) — LLM·임베딩 없이 OTHER_AGENT. 질문 예산은 차감하지 않는다(분당 제한은 위에서 이미 셌다)
   if (otherAgentIds(question, q.agentId).length) {
     const g = await refuseWithoutLlm(deps, q, c.env, question, "OTHER_AGENT");
     await countStat(c.env.DB, "refuse:OTHER_AGENT", day);
-    return answerJson(c, { ...answerBody(g, false), budget: await left() });
+    return done("guard", answerJson(c, { ...answerBody(g, false), budget: await left() }), g, false);
   }
   // 답 단위 재사용 — 예산 검사보다 먼저(캐시 히트는 예산 미차감). 소진된 날에도 같은 질문의 원래 답은 돌려준다
   const reused = await reuseAnswer(deps, q, c.env, question);
   if (reused) {
     await countStat(c.env.DB, "cache:hit", day);
-    return answerJson(c, { ...answerBody(reused, true), budget: await left() });
+    return done("cache_hit", answerJson(c, { ...answerBody(reused, true), budget: await left() }), reused, true);
   }
   // 저하 ① — 시도할 공급자가 하나도 없으면 임베딩도 부르지 않는다(읽기만, 차감 없음 — 경합으로 그 뒤 소진되면 체인이 ProvidersExhausted)
   if (!anyProviderLeft(await usageOn(c.env.DB, caps, day))) return budgetRefusal();
@@ -94,14 +195,13 @@ export async function postAsk(c: Context<AppEnv>): Promise<Response> {
     // 저하 ① — 시도할 공급자가 모두 오늘 상한(Workers AI는 설명 배치 중 0)
     if (e instanceof ProvidersExhausted) return budgetRefusal();
     if (e instanceof ProviderError) {
-      // 저하 ② — 시도한 공급자가 모두 실패(상태·메시지만 로그, 키·본문 없음). v0.1.34: answer_log 거부 행 PROVIDER_ERROR(마지막 시도) +
+      // 저하 ② — 시도한 공급자가 모두 실패(시도마다 llm 줄, 이 요청은 ask 줄 outcome provider_error — 키·본문 없음). v0.1.34: answer_log 거부 행 PROVIDER_ERROR(마지막 시도) +
       // 공개 분포 stat:refuse:provider_error + 시도마다 stat:err:<공급자>:<종류>(D1로 진단). 질문 예산은 이미 1 차감(되돌리지 않는다)
-      console.warn(`[ask] provider error ${e.status}: ${e.message}`);
       const attempts = e instanceof ProvidersFailed ? e.attempts : [];
       const last = attempts.at(-1);
       const b = await refuseWithoutLlm(deps, q, c.env, question, "PROVIDER_ERROR", last && { provider: last.provider, model: last.model, fallbackDepth: last.depth });
       await Promise.all([countStat(c.env.DB, "refuse:PROVIDER_ERROR", day), ...attempts.map((a) => countStat(c.env.DB, `err:${a.provider}:${a.kind}`, day))]);
-      return problem(c, 503, "PROVIDER_ERROR", {}, { answerId: b.answerId, budget: await left() });
+      return done("provider_error", problem(c, 503, "PROVIDER_ERROR", {}, { answerId: b.answerId, budget: await left() }), b, false);
     }
     throw e;
   }
@@ -114,7 +214,8 @@ export async function postAsk(c: Context<AppEnv>): Promise<Response> {
     // 툴 결과 v2의 미등록 코드(설계서 v0.1.44 §4.3.2) — 답 하나에 1
     ...(r.unregisteredLabels ? [countStat(c.env.DB, "label:unregistered", day)] : []),
   ]);
-  return answerJson(c, { ...answerBody(r, false), budget: await left() }, 200, r.rulesUnavailable);
+  const outcome: AskOutcome = !r.refused ? "answered" : r.groundingStatus === "FAIL" ? "grounding_fail" : "refused";
+  return done(outcome, answerJson(c, { ...answerBody(r, false), budget: await left() }, 200, r.rulesUnavailable), r, false);
 }
 
 function answerBody(r: AnswerResult, cacheHit: boolean) {

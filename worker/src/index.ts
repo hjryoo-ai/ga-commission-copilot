@@ -8,6 +8,7 @@ import { me } from "./api/me";
 import { demo } from "./api/session";
 import { purgeRateLimitRows } from "./db/ScopedQuery";
 import { utcDay } from "./llm/budget";
+import { errMsg, logEvent } from "./obs/log";
 
 const app = new Hono<AppEnv>();
 
@@ -21,7 +22,8 @@ app.route("/api/v1/evals", evals);
 // 없는 경로·메서드 불일치는 같은 404(상위 §7 거부·형식). 정적 자산은 run_worker_first 밖이라 여기 오지 않는다.
 app.notFound((c) => notFound(c));
 app.onError((err, c) => {
-  console.error(err);
+  // 메시지만 잘라서(설계서 v0.1.51 운영 로그 unhandled) — 경로는 라우트 패턴(값 없이), 본문·쿼리는 싣지 않는다
+  logEvent("error", "unhandled", { method: c.req.method, route: c.req.routePath, name: err.name, msg: errMsg(err) });
   return problem(c, 500, "INTERNAL_ERROR");
 });
 
@@ -31,7 +33,7 @@ app.onError((err, c) => {
  */
 export async function scheduled(controller: ScheduledController, env: Env): Promise<void> {
   const n = await purgeRateLimitRows(env.DB, utcDay(new Date(controller.scheduledTime)));
-  console.log(`[cron] rl rows purged: ${n}`);
+  logEvent("info", "cron_purge", { rlRowsPurged: n });
 }
 
 export default { fetch: app.fetch, scheduled } satisfies ExportedHandler<Env>;
