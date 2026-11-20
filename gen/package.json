@@ -8,6 +8,7 @@
     "world:expand": "node world/expand.ts",
     "verify": "node verify/index.ts",
     "load:d1": "node load/d1.ts",
+    "rebuild": "node load/rebuild.ts",
     "fixture:plan": "node scripts/make-plan-fixture.ts",
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",

@@ -10,9 +10,9 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { REPO_ROOT } from "../providers/prompt.ts";
-import { type D1Exec, type ExecMeta, type ExplanationInput, loadExplanations, loadSlot, purgeInactive, rollback } from "./flow.ts";
+import { type D1Exec, type ExecMeta, type ExplanationInput, loadExplanations, loadSlot, purgeInactive, rollback, type StreamInfo } from "./flow.ts";
 import { loadMigration, sqlValue } from "./sql.ts";
-import { DATA_DIR, pickStream, readMeta, viewsOf } from "./views.ts";
+import { DATA_DIR, pickStream, readMeta, type StreamMeta, viewsOf } from "./views.ts";
 import { pickRulebook, readChunks, rulebookInserts } from "../rulebook/store.ts";
 import { TENANT } from "../world/rules/tables.ts";
 import { simStubInserts, simStubRows } from "./simStub.ts";
@@ -59,6 +59,45 @@ export function wranglerExec(target: Target): D1Exec {
   };
 }
 
+export const DATA_EXPLAIN_DIR = join(REPO_ROOT, "data/explain");
+
+/** data/explain/<hash>/*.jsonl(파일 이름 순) → 설명 레코드. load:d1 --explain과 rebuild가 같이 쓴다. */
+export function readExplanationRecords(dir: string): ExplanationInput[] {
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".jsonl"))
+    .sort()
+    .flatMap((f) => readFileSync(join(dir, f), "utf8").split("\n").filter((l) => l.trim() !== "").map((l) => JSON.parse(l) as ExplanationInput));
+}
+
+export function streamInfoOf(hash: string, meta: StreamMeta): StreamInfo {
+  return { hash, generatedAt: meta.generatedAt, eventCount: meta.eventCount, planPrompt: meta.plan.prompt, demoAgents: meta.demoAgents ?? [] };
+}
+
+/** 사규집 청크 적재(§4.1(c) — INSERT OR IGNORE). load:d1 --rulebook과 rebuild가 같이 쓴다. */
+export function loadRulebook(db: D1Exec, hash: string, log: (l: string) => void) {
+  const chunks = readChunks(hash);
+  const version = hash.slice(0, 12);
+  const before = Number(db.query(`SELECT COUNT(*) AS n FROM rulebook_chunk WHERE version = '${version}'`)[0]?.n ?? 0);
+  const meta = db.apply(rulebookInserts(chunks), `rulebook-${version}`);
+  const after = Number(db.query(`SELECT COUNT(*) AS n FROM rulebook_chunk WHERE version = '${version}'`)[0]?.n ?? 0);
+  log(`rulebook_chunk ${version}: 청크 ${chunks.length}, 적재 전 ${before} → 뒤 ${after}`);
+  return { rulebook: hash, version, chunks: chunks.length, before, after, meta };
+}
+
+/** 시뮬레이션 스텁 적재(§4.3 — contracts/sim 상위 샘플). load:d1 --sim-stub과 rebuild가 같이 쓴다. */
+export function loadSimStub(db: D1Exec, log: (l: string) => void) {
+  const rows = simStubRows();
+  // 스텁 설계사·증권번호가 활성 스트림에 있어야 한다(get_policy_event_sim은 그 설계사의 원장·라인에서 증권번호를 찾는다)
+  for (const r of rows) {
+    const n = Number(db.query(`SELECT COUNT(*) AS n FROM demo_agents WHERE tenant_id = '${TENANT}' AND agent_id = ${sqlValue(r.agentId)} AND stream_hash = (SELECT stream_hash FROM stream_meta WHERE active = 1)`)[0]?.n ?? 0);
+    if (n !== 1) throw new Error(`sim_stub ${r.agentId}: 활성 스트림 데모 설계사 아님`);
+  }
+  const meta = db.apply(simStubInserts(rows, TENANT), "sim-stub");
+  const after = db.query(`SELECT agent_id, policy_no, kind, rule_snapshot_id FROM sim_stub WHERE tenant_id = '${TENANT}' ORDER BY policy_no`);
+  log(`sim_stub: 샘플 ${rows.length} → 표 ${after.length}행 ${JSON.stringify(after)}`);
+  return { rows: rows.length, after, meta };
+}
+
 function writeReport(target: Target, kind: string, report: unknown): void {
   writeFileSync(join(OUT_DIR, `${kind}.${target.slice(2)}.report.json`), `${JSON.stringify(report, null, 2)}\n`);
 }
@@ -77,42 +116,23 @@ function main(): void {
 
   if (args.includes("--explain")) {
     const hash = pickStream(arg("--stream"));
-    const dir = join(arg("--dir") ?? join(REPO_ROOT, "data/explain"), hash);
+    const dir = join(arg("--dir") ?? DATA_EXPLAIN_DIR, hash);
     if (!existsSync(dir)) throw new Error(`${dir} 없음 — pnpm run explain 먼저`);
-    const records = readdirSync(dir)
-      .filter((f) => f.endsWith(".jsonl"))
-      .sort()
-      .flatMap((f) => readFileSync(join(dir, f), "utf8").split("\n").filter((l) => l.trim() !== "").map((l) => JSON.parse(l) as ExplanationInput));
-    const report = loadExplanations(db, hash, records, log);
+    const report = loadExplanations(db, hash, readExplanationRecords(dir), log);
     writeReport(target, "explain", report);
     log(`   실측 rows written(wrangler): ${report.meta.reduce((a, x) => a + (x.rows_written ?? 0), 0)}`);
     return;
   }
   if (args.includes("--rulebook")) {
-    const hash = pickRulebook(arg("--rulebook-hash"));
-    const chunks = readChunks(hash);
-    const version = hash.slice(0, 12);
-    const before = Number(db.query(`SELECT COUNT(*) AS n FROM rulebook_chunk WHERE version = '${version}'`)[0]?.n ?? 0);
-    const meta = db.apply(rulebookInserts(chunks), `rulebook-${version}`);
-    const after = Number(db.query(`SELECT COUNT(*) AS n FROM rulebook_chunk WHERE version = '${version}'`)[0]?.n ?? 0);
-    const report = { rulebook: hash, version, chunks: chunks.length, before, after, meta };
+    const report = loadRulebook(db, pickRulebook(arg("--rulebook-hash")), log);
     writeReport(target, "rulebook", report);
-    log(`rulebook_chunk ${version}: 청크 ${chunks.length}, 적재 전 ${before} → 뒤 ${after}`);
-    log(`   실측 rows written(wrangler): ${meta.reduce((a, x) => a + (x.rows_written ?? 0), 0)}`);
+    log(`   실측 rows written(wrangler): ${report.meta.reduce((a, x) => a + (x.rows_written ?? 0), 0)}`);
     return;
   }
   if (args.includes("--sim-stub")) {
-    const rows = simStubRows();
-    // 스텁 설계사·증권번호가 활성 스트림에 있어야 한다(get_policy_event_sim은 그 설계사의 원장·라인에서 증권번호를 찾는다)
-    for (const r of rows) {
-      const n = Number(db.query(`SELECT COUNT(*) AS n FROM demo_agents WHERE tenant_id = '${TENANT}' AND agent_id = ${sqlValue(r.agentId)} AND stream_hash = (SELECT stream_hash FROM stream_meta WHERE active = 1)`)[0]?.n ?? 0);
-      if (n !== 1) throw new Error(`sim_stub ${r.agentId}: 활성 스트림 데모 설계사 아님`);
-    }
-    const meta = db.apply(simStubInserts(rows, TENANT), "sim-stub");
-    const after = db.query(`SELECT agent_id, policy_no, kind, rule_snapshot_id FROM sim_stub WHERE tenant_id = '${TENANT}' ORDER BY policy_no`);
-    writeReport(target, "sim-stub", { rows: rows.length, after, meta });
-    log(`sim_stub: 샘플 ${rows.length} → 표 ${after.length}행 ${JSON.stringify(after)}`);
-    log(`   실측 rows written(wrangler): ${meta.reduce((a, x) => a + (x.rows_written ?? 0), 0)}`);
+    const report = loadSimStub(db, log);
+    writeReport(target, "sim-stub", report);
+    log(`   실측 rows written(wrangler): ${report.meta.reduce((a, x) => a + (x.rows_written ?? 0), 0)}`);
     return;
   }
   if (args.includes("--purge-inactive")) {
@@ -133,7 +153,7 @@ function main(): void {
   const meta = readMeta(hash);
   const views = viewsOf(hash, meta);
   try {
-    const report = loadSlot(db, { hash, generatedAt: meta.generatedAt, eventCount: meta.eventCount, planPrompt: meta.plan.prompt, demoAgents: meta.demoAgents ?? [] }, views, {
+    const report = loadSlot(db, streamInfoOf(hash, meta), views, {
       migrationSql: loadMigration(),
       log,
     });

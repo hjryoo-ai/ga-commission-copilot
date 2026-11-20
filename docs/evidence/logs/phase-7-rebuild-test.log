@@ -1,0 +1,131 @@
+# Phase 7 항목 3 — 결정론 시험·전체 시험·lint·typecheck · 2026-11-20T12:04:12Z
+# HEAD d1878d2 + 작업 트리(rebuild 코드 — 같은 내용을 phase-7 커밋에 넣는다) · node v25.5.0 · pnpm 10.28.2
+
+## 1. gen 결정론 시험 단독: pnpm --dir gen exec vitest run test/rebuild.test.ts --reporter verbose
+
+ RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9/gen
+
+(node:51124) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/rebuild.test.ts > 재구축 결정론(PHASES Phase 7 완료 기준 — 2회 적재 → 동일 체크섬) > 같은 스트림으로 2회 재구축하면 표별·전체 체크섬이 같다(적재 시각이 달라도) 215ms
+ ✓ test/rebuild.test.ts > 재구축 결정론(PHASES Phase 7 완료 기준 — 2회 적재 → 동일 체크섬) > 체크섬은 슬롯과 무관하다 — 슬롯 흐름으로 b에 적재한 같은 스트림과 재구축(a) 결과가 같다 199ms
+ ✓ test/rebuild.test.ts > 재구축 결정론(PHASES Phase 7 완료 기준 — 2회 적재 → 동일 체크섬) > 내용이 다르면 체크섬이 달라진다(라인 금액 1원) 109ms
+ ✓ test/rebuild.test.ts > 비우는 표·남기는 표 > 운영 기록 표(answer_log·budget_counter·eval_run·eval_case_result·llm_trace)는 재구축 뒤에도 그대로다 93ms
+ ✓ test/rebuild.test.ts > 비우는 표·남기는 표 > 비우기는 파생 표 21개 전부(stream_meta가 맨 앞), 테넌트 열이 있는 표는 테넌트 조건으로 3ms
+ ✓ test/rebuild.test.ts > 비우는 표·남기는 표 > 두 목록 밖의 표가 D1에 있으면 아무것도 지우기 전에 멈춘다 119ms
+ ✓ test/rebuild.test.ts > 실패 시 남는 상태 > 스트림 적재(④)에서 멈추면 파생 표는 빈 채로 남는다 — 활성 스트림 없음, 운영 기록 표 그대로, 다시 돌리면 같은 체크섬 189ms
+ ✓ test/rebuild.test.ts > 실패 시 남는 상태 > 설명 적재(전환 뒤)에서 멈추면 스트림은 활성이고 설명·사규집·스텁은 비어 있다 — 다시 돌리면 같은 체크섬 224ms
+ ✓ test/rebuild.test.ts > 실패 시 남는 상태 > 전수 재검증이 실패하면 던진다 — 활성 버전 PASS 설명에 컨텍스트 밖 숫자 87ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  21:04:12
+   Duration  2.40s (transform 63ms, setup 0ms, import 94ms, tests 2.20s, environment 0ms)
+
+exit=0 벽시계 3s
+
+## 2. 루트 pnpm -r test
+Scope: 5 of 6 workspace projects
+packages/grounding test$ vitest run
+web test$ vitest run
+packages/grounding test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9/packages/grounding
+packages/grounding test:  Test Files  2 passed (2)
+packages/grounding test:       Tests  86 passed (86)
+packages/grounding test:    Start at  21:04:15
+packages/grounding test:    Duration  160ms (transform 66ms, setup 0ms, import 89ms, tests 14ms, environment 0ms)
+packages/grounding test: Done
+web test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9/web
+web test:  Test Files  7 passed (7)
+web test:       Tests  73 passed (73)
+web test:    Start at  21:04:16
+web test:    Duration  290ms (transform 464ms, setup 0ms, import 746ms, tests 98ms, environment 0ms)
+web test: Done
+worker test$ vitest run
+evals test$ vitest run --passWithNoTests
+gen pretest$ pnpm -w run build:replay
+gen pretest: > ga-commission-copilot@ build:replay /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9
+gen pretest: > cd projection-java && ./gradlew -q --no-daemon installDist
+evals test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9/evals
+evals test: (node:51314) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+evals test: (Use `node --trace-warnings ...` to show where the warning was created)
+evals test:  Test Files  5 passed (5)
+evals test:       Tests  52 passed (52)
+evals test:    Start at  21:04:16
+evals test:    Duration  187ms (transform 116ms, setup 0ms, import 183ms, tests 44ms, environment 0ms)
+evals test: Done
+worker test: (node:51259) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+worker test: (Use `node --trace-deprecation ...` to show where the warning was created)
+worker test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9/worker
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+gen pretest: Done
+gen test$ vitest run
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.[0m
+worker test: [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mVectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.[0m
+gen test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9/gen
+gen test: (node:51374) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (Use `node --trace-warnings ...` to show where the warning was created)
+gen test: (node:51375) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (Use `node --trace-warnings ...` to show where the warning was created)
+gen test: (node:51377) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (Use `node --trace-warnings ...` to show where the warning was created)
+worker test:  Test Files  17 passed (17)
+worker test:       Tests  500 passed (500)
+worker test:    Start at  21:04:17
+worker test:    Duration  4.25s (transform 7.70s, setup 10.88s, import 7.74s, tests 3.70s, environment 1ms)
+worker test: Done
+gen test:  Test Files  13 passed (13)
+gen test:       Tests  221 passed (221)
+gen test:    Start at  21:04:19
+gen test:    Duration  3.01s (transform 1.19s, setup 0ms, import 2.48s, tests 6.32s, environment 1ms)
+gen test: Done
+exit=0 벽시계 7s
+
+## 3. pnpm lint
+
+> ga-commission-copilot@ lint /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9
+> eslint .
+
+exit=0
+
+## 4. typecheck(gen · worker)
+
+> @copilot/gen@ typecheck /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9/gen
+> tsc --noEmit -p .
+
+exit=0
+
+> @copilot/worker@ typecheck /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9/worker
+> tsc --noEmit
+
+exit=0

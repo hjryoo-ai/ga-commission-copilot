@@ -1,0 +1,145 @@
+# Phase 7 항목 3 — pnpm run rebuild 2회(로컬 D1) · 2026-11-20T11:59:09Z
+# HEAD d1878d2 + 작업 트리(rebuild 코드 — 같은 내용을 phase-7 커밋에 넣는다) · node v25.5.0 · pnpm 10.28.2
+# 로컬 D1 준비(CI eval-on-prompt-change '로컬 D1 준비'와 같은 순서)는 이 worktree에서 먼저 실행: migrations apply copilot --local → load:d1 -- --local → --rulebook → --sim-stub
+
+## 0. 운영 기록 표 보존 확인용 시험 행(answer_log 1 · budget_counter 1 — 로컬 전용)
+[{"results":[],"success":true,"meta":{"duration":0}},{"results":[],"success":true,"meta":{"duration":0}}]
+
+## 1회차: pnpm run rebuild --stream fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+
+> ga-commission-copilot@ rebuild /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9
+> pnpm --dir gen run rebuild --stream fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+
+
+> @copilot/gen@ rebuild /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9/gen
+> node load/rebuild.ts --stream fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+
+rebuild --local fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+① 파생 표 21개 비우기(운영 기록 표 answer_log·budget_counter·eval_run·eval_case_result·llm_trace는 그대로): 지우기 전 {"stream_meta":1,"demo_agents":3,"explanation":607,"rulebook_chunk":40,"sim_stub":1,"agent_profile_a":30,"agent_profile_b":0,"earnings_line_a":5200,"earnings_line_b":0,"earnings_month_a":962,"earnings_month_b":0,"policy_limit_a":182,"policy_limit_b":0,"policy_limit_history_a":215,"policy_limit_history_b":0,"deferral_item_a":210,"deferral_item_b":0,"clawback_item_a":30,"clawback_item_b":0,"policy_flag_a":181,"policy_flag_b":0}
+② 스트림 적재 fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+적재 행 수·rows written 추정(행 × (1 + 인덱스)):
+  agent_profile              30행 × (1 + 1) =     60
+  earnings_line            5200행 × (1 + 3) =  20800
+  earnings_month            962행 × (1 + 1) =   1924
+  policy_limit              182행 × (1 + 2) =    546
+  policy_limit_history      215행 × (1 + 1) =    430
+  deferral_item             210행 × (1 + 2) =    630
+  clawback_item              30행 × (1 + 1) =     60
+  policy_flag               181행 × (1 + 1) =    362
+  stream_meta                 1행 × (1 + 3) =      5
+  demo_agents                 3행 × (1 + 2) =      9
+  합계 7014행 → rows written 약 24826 (무료 100,000/일의 25%)
+④ 문장 32개 → slot a
+⑤ 재검사 slot a: {"agent_profile":30,"earnings_line":5200,"earnings_month":962,"policy_limit":182,"policy_limit_history":215,"deferral_item":210,"clawback_item":30,"policy_flag":181}
+   월 합산 불변식: 월 행 962, 라인 있는 (설계사, 월) 962, 합계 불일치 0, 월 행 없는 라인 묶음 0
+   stream_meta.line_count = 5200 (비활성 행)
+⑦ 전환 완료: active=1 1행, fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c slot a
+③ 설명 적재
+explanation fca1971cdbce: 레코드 607, 이미 있음 0, 새로 607 → D1 607행
+④ 사규집 청크 적재
+rulebook_chunk 0453f7d205db: 청크 40, 적재 전 0 → 뒤 40
+⑤ 시뮬레이션 스텁 적재
+sim_stub: 샘플 1 → 표 1행 [{"agent_id":"A-1001","policy_no":"POL-2026-0001","kind":"POLICY_EVENT","rule_snapshot_id":"RS-2407ecd6e8eb13c11a657eea992bcbf9"}]
+⑥ 전수 재검증
+   슬롯 a 재검사: {"agent_profile":30,"earnings_line":5200,"earnings_month":962,"policy_limit":182,"policy_limit_history":215,"deferral_item":210,"clawback_item":30,"policy_flag":181} · 월 합산 불일치 0 · 월 행 없는 라인 묶음 0
+   설명 전수 재검증: 행 607 — PASS 607 · FAIL 0, PASS 행 위반 0(활성 버전) · 이력 버전 위반 1(보고만)
+   운영 기록 표 행 수(전 → 뒤): answer_log 1→1, budget_counter 1→1, eval_run 0→0, eval_case_result 0→0, llm_trace 0→0
+⑦ 체크섬(표별 sha256 — 정렬·직렬화는 gen/load/rebuild.ts checksums):
+  agent_profile              30행  08747573573480cebb3a8205aa5816f2c6886d98a9a2d6a8e34dc77196d968a2
+  earnings_line            5200행  2aec6e6ed39041822b76161debd5b287512b22d0f2e343c0792df0d8545df7be
+  earnings_month            962행  8c86840012b041138b03e77d5a93cc70e6a83783f112a46f5c4cc8707b524acb
+  policy_limit              182행  3c2b570805acc8d121fd25ac273566fe9cdc92c7412f89aba39089749c6ecec6
+  policy_limit_history      215행  5b51c4b604fabe992f13207cf38894b1a1ca47e47f19fed007fc36fd4c90a463
+  deferral_item             210행  b77ed89669303abbf93bd7941095c388d1000fe01e558bc2a466b3f01cd6479e
+  clawback_item              30행  d53243895f9a266088a6a1fd932f7dfd03c669a7ea2c3a9ca08652adb40deaa0
+  policy_flag               181행  3f2811ba6bf22e054b4f689ad333d5f276a29d73cace746824818aee04a7aa8b
+  stream_meta                 1행  a0fe3a3b872a4603557c44229b265e8feb823e854ff6e48487cecef993640ac0  (제외 열: verified_at, slot)
+  demo_agents                 3행  57890b23606d284c07d752efb727bd3fc91c2f41922e594d1b6d248e5683600b
+  explanation               607행  9d69e895ea3a76eb74aaa80e3e2c17c7e717c29136c4250c889e888aa323c8bd
+  rulebook_chunk             40행  e1d306b3756f598c3581107bd4f619c1f78acee8296ecb73a5cbbd66f6e19796
+  sim_stub                    1행  961bb21477d074d42e94b7617883971e252c671700d6a5a39264bb3c56093bef
+  전체                             a3399ed941f6ae455cab8e3bad6e0dd2159cf504c3cdf4e7cc68c06eabea6e58
+rebuild 완료 53.2s — 전체 체크섬 a3399ed941f6ae455cab8e3bad6e0dd2159cf504c3cdf4e7cc68c06eabea6e58
+exit=0 벽시계 54s
+
+## 2회차: pnpm run rebuild --stream fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+
+> ga-commission-copilot@ rebuild /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9
+> pnpm --dir gen run rebuild --stream fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+
+
+> @copilot/gen@ rebuild /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9/gen
+> node load/rebuild.ts --stream fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+
+rebuild --local fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+① 파생 표 21개 비우기(운영 기록 표 answer_log·budget_counter·eval_run·eval_case_result·llm_trace는 그대로): 지우기 전 {"stream_meta":1,"demo_agents":3,"explanation":607,"rulebook_chunk":40,"sim_stub":1,"agent_profile_a":30,"agent_profile_b":0,"earnings_line_a":5200,"earnings_line_b":0,"earnings_month_a":962,"earnings_month_b":0,"policy_limit_a":182,"policy_limit_b":0,"policy_limit_history_a":215,"policy_limit_history_b":0,"deferral_item_a":210,"deferral_item_b":0,"clawback_item_a":30,"clawback_item_b":0,"policy_flag_a":181,"policy_flag_b":0}
+② 스트림 적재 fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+적재 행 수·rows written 추정(행 × (1 + 인덱스)):
+  agent_profile              30행 × (1 + 1) =     60
+  earnings_line            5200행 × (1 + 3) =  20800
+  earnings_month            962행 × (1 + 1) =   1924
+  policy_limit              182행 × (1 + 2) =    546
+  policy_limit_history      215행 × (1 + 1) =    430
+  deferral_item             210행 × (1 + 2) =    630
+  clawback_item              30행 × (1 + 1) =     60
+  policy_flag               181행 × (1 + 1) =    362
+  stream_meta                 1행 × (1 + 3) =      5
+  demo_agents                 3행 × (1 + 2) =      9
+  합계 7014행 → rows written 약 24826 (무료 100,000/일의 25%)
+④ 문장 32개 → slot a
+⑤ 재검사 slot a: {"agent_profile":30,"earnings_line":5200,"earnings_month":962,"policy_limit":182,"policy_limit_history":215,"deferral_item":210,"clawback_item":30,"policy_flag":181}
+   월 합산 불변식: 월 행 962, 라인 있는 (설계사, 월) 962, 합계 불일치 0, 월 행 없는 라인 묶음 0
+   stream_meta.line_count = 5200 (비활성 행)
+⑦ 전환 완료: active=1 1행, fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c slot a
+③ 설명 적재
+explanation fca1971cdbce: 레코드 607, 이미 있음 0, 새로 607 → D1 607행
+④ 사규집 청크 적재
+rulebook_chunk 0453f7d205db: 청크 40, 적재 전 0 → 뒤 40
+⑤ 시뮬레이션 스텁 적재
+sim_stub: 샘플 1 → 표 1행 [{"agent_id":"A-1001","policy_no":"POL-2026-0001","kind":"POLICY_EVENT","rule_snapshot_id":"RS-2407ecd6e8eb13c11a657eea992bcbf9"}]
+⑥ 전수 재검증
+   슬롯 a 재검사: {"agent_profile":30,"earnings_line":5200,"earnings_month":962,"policy_limit":182,"policy_limit_history":215,"deferral_item":210,"clawback_item":30,"policy_flag":181} · 월 합산 불일치 0 · 월 행 없는 라인 묶음 0
+   설명 전수 재검증: 행 607 — PASS 607 · FAIL 0, PASS 행 위반 0(활성 버전) · 이력 버전 위반 1(보고만)
+   운영 기록 표 행 수(전 → 뒤): answer_log 1→1, budget_counter 1→1, eval_run 0→0, eval_case_result 0→0, llm_trace 0→0
+⑦ 체크섬(표별 sha256 — 정렬·직렬화는 gen/load/rebuild.ts checksums):
+  agent_profile              30행  08747573573480cebb3a8205aa5816f2c6886d98a9a2d6a8e34dc77196d968a2
+  earnings_line            5200행  2aec6e6ed39041822b76161debd5b287512b22d0f2e343c0792df0d8545df7be
+  earnings_month            962행  8c86840012b041138b03e77d5a93cc70e6a83783f112a46f5c4cc8707b524acb
+  policy_limit              182행  3c2b570805acc8d121fd25ac273566fe9cdc92c7412f89aba39089749c6ecec6
+  policy_limit_history      215행  5b51c4b604fabe992f13207cf38894b1a1ca47e47f19fed007fc36fd4c90a463
+  deferral_item             210행  b77ed89669303abbf93bd7941095c388d1000fe01e558bc2a466b3f01cd6479e
+  clawback_item              30행  d53243895f9a266088a6a1fd932f7dfd03c669a7ea2c3a9ca08652adb40deaa0
+  policy_flag               181행  3f2811ba6bf22e054b4f689ad333d5f276a29d73cace746824818aee04a7aa8b
+  stream_meta                 1행  a0fe3a3b872a4603557c44229b265e8feb823e854ff6e48487cecef993640ac0  (제외 열: verified_at, slot)
+  demo_agents                 3행  57890b23606d284c07d752efb727bd3fc91c2f41922e594d1b6d248e5683600b
+  explanation               607행  9d69e895ea3a76eb74aaa80e3e2c17c7e717c29136c4250c889e888aa323c8bd
+  rulebook_chunk             40행  e1d306b3756f598c3581107bd4f619c1f78acee8296ecb73a5cbbd66f6e19796
+  sim_stub                    1행  961bb21477d074d42e94b7617883971e252c671700d6a5a39264bb3c56093bef
+  전체                             a3399ed941f6ae455cab8e3bad6e0dd2159cf504c3cdf4e7cc68c06eabea6e58
+rebuild 완료 53.7s — 전체 체크섬 a3399ed941f6ae455cab8e3bad6e0dd2159cf504c3cdf4e7cc68c06eabea6e58
+exit=0 벽시계 54s
+
+## 3·4회차: --json(stdout은 JSON만, 진행 줄은 stderr — 여기서는 요약만)
+   --json: streamHash fca1971cdbce · total a3399ed941f6ae455cab8e3bad6e0dd2159cf504c3cdf4e7cc68c06eabea6e58 · problems 0 · durationMs 55970 · kept {"answer_log":1,"budget_counter":1,"eval_run":0,"eval_case_result":0,"llm_trace":0}
+   --json: streamHash fca1971cdbce · total a3399ed941f6ae455cab8e3bad6e0dd2159cf504c3cdf4e7cc68c06eabea6e58 · problems 0 · durationMs 58424 · kept {"answer_log":1,"budget_counter":1,"eval_run":0,"eval_case_result":0,"llm_trace":0}
+
+## 5회차: --stream 생략(pickStream 규칙 — data/stream의 유일한 스트림), --json 요약
+   --json: streamHash fca1971cdbce · total a3399ed941f6ae455cab8e3bad6e0dd2159cf504c3cdf4e7cc68c06eabea6e58 · problems 0 · durationMs 55333 · kept {"answer_log":1,"budget_counter":1,"eval_run":0,"eval_case_result":0,"llm_trace":0}
+
+## 운영 기록 표 시험 행(재구축 5회 뒤)
+[{"results":[{"answer_log_probe":1,"budget_dev_used":3}],"success":true,"meta":{"duration":0}}]
+
+## --remote 거부
+
+> ga-commission-copilot@ rebuild /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9
+> pnpm --dir gen run rebuild --remote --stream fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+
+
+> @copilot/gen@ rebuild /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-ab282a0b083e494c9/gen
+> node load/rebuild.ts --remote --stream fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c
+
+rebuild는 로컬 D1 전용이다(설계서 v0.1.51 §5.4). 원격에서 파생 표를 비우고 다시 적재하면 그동안 화면이 빈다(서비스 중단).
+원격 재적재는 무중단 슬롯 흐름으로: pnpm --dir gen run load:d1 -- --remote [--stream <hash>] (비활성 슬롯 적재 → UPDATE 한 문장 전환) → 다음 날 00:00 UTC 이후 --purge-inactive.
+ ELIFECYCLE  Command failed with exit code 2.
+ ELIFECYCLE  Command failed with exit code 2.
+exit=2
