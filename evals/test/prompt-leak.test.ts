@@ -1,4 +1,4 @@
-// 프롬프트 누출 시험(운영자 2026-11-16, 호출 없음): answer/v4·v5 본문(1단계·2단계 구역·규칙의 예시 모두 — frontmatter를 뺀 파일 전체)에 골든 문항이 옮겨 써져 있지 않다.
+// 프롬프트 누출 시험(운영자 2026-11-16, 호출 없음): answer/v4·v5·v6 본문(1단계·2단계 구역·규칙의 예시 모두 — frontmatter를 뺀 파일 전체)에 골든 문항이 옮겨 써져 있지 않다.
 // 좁히기 문장·예시는 유형으로 쓴다("기간 합계·월 비교·예정액은 툴로 답한다") — 케이스를 옮기지 않는다.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -7,7 +7,7 @@ import type { EvalCase } from "../src/score";
 
 const root = join(import.meta.dirname, "../..");
 const cases = readFileSync(join(root, "evals/cases.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l) as EvalCase);
-const PROMPTS = ["answer/v4", "answer/v5"];
+const PROMPTS = ["answer/v4", "answer/v5", "answer/v6"];
 const body = (p: string) => readFileSync(join(root, "prompts", `${p}.md`), "utf8").replace(/^---[\s\S]*?---\n/, "");
 const squash = (s: string) => s.normalize("NFKC").replace(/\s+/g, "");
 const digitsOf = (s: string) => s.replace(/(\d),(?=\d{3}\b)/g, "$1");

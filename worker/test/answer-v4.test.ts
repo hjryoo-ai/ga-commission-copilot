@@ -49,7 +49,7 @@ function deps(stage1: AnswerOutput, stage2?: (data: unknown[]) => AnswerOutput, 
   };
 }
 
-describe.each(["v4", "v5"])("answer/%s 프롬프트 — 단계 구역(v0.1.44 §4.3)", (v) => {
+describe.each(["v4", "v5", "v6"])("answer/%s 프롬프트 — 단계 구역(v0.1.44 §4.3)", (v) => {
   const p = activePrompt({ PROMPT_VERSIONS: `answer=${v}` }, "answer");
   const vars = (two: boolean) => ({ stage: two ? "2단계" : "1단계", stage1: two ? "" : "1", stage2: two ? "1" : "", session: "SESSION", rules: "RULES", data: "DATA", question: "Q" });
 
@@ -75,6 +75,68 @@ describe.each(["v4", "v5"])("answer/%s 프롬프트 — 단계 구역(v0.1.44 §
     const v3 = activePrompt({ PROMPT_VERSIONS: "answer=v3" }, "answer");
     expect(v3.toolResults).toBe("v1");
     expect(render(v3.body, { ...vars(false), data: "" })).toBe(render(v3.body, { stage: "1단계", session: "SESSION", rules: "RULES", data: "", question: "Q" }));
+  });
+});
+
+describe("answer/v6 단계 구역 — 거부·툴 인자 규칙은 1단계, 데이터 답 불릿은 2단계, 규정만 묻는 답은 1단계 규칙 13", () => {
+  const p = activePrompt({ PROMPT_VERSIONS: "answer=v6" }, "answer");
+  const vars = (two: boolean) => ({ stage: two ? "2단계" : "1단계", stage1: two ? "" : "1", stage2: two ? "1" : "", session: "SESSION", rules: "RULES", data: "DATA", question: "Q" });
+  const one = render(p.body, vars(false));
+  const two = render(p.body, vars(true));
+  const TOOLS = "툴(설계사는 서버가 정한다 — 인자에 설계사를 넣지 않는다. ";
+  const ARGS = "toolCalls의 각 args는 어느 툴이든 ym·policyNo·from·to 네 칸을 모두 쓰고, 그 툴이 쓰지 않는 인자는 null로 쓴다 — 칸을 빼지 않는다.";
+  const REFUSE = "5. 거부(refused=true, text는 빈 문자열): 수수료·한도·분급·환수·규정 밖 질문과";
+  const COMMON = [
+    '두 단계 공통:\n- "확정", "보장", "고객에게 안내", "회계연도", "사업연도"라고 쓰지 않는다. 증권번호는 마스킹 값(끝 4자리)으로만 쓴다.\n',
+    '- 규정은 본문에 "(가상 사규 제N조)"를 붙이고 citations에 kind "rule", article "제N조", chunkId를 넣는다. 해당 없는 칸은 빈 문자열.\n',
+  ];
+
+  it("frontmatter: v6, 스키마 v2 · 툴 결과 v2 · 2단계 규정 4개", () => {
+    expect(p).toMatchObject({ version: "v6", toolResults: "v2", stage2Rules: 4, maxContextTokens: 3600 });
+  });
+
+  it("1단계: 규칙 5(거부) · 규칙 13 · 툴 목록(toolCalls 인자 문장) · <session>이 있고 \"최종 답(text):\" 구역과 <data>가 없다", () => {
+    expect(one).toContain(`1단계(<data>가 비어 있다):\n${REFUSE}`);
+    expect(one).toContain("\n   - 거부가 아니다: 규정 질문(한도 산식·환수율·분급 기준)은 OUT_OF_SCOPE가 아니다.");
+    expect(one).toContain("\n   - 본인 계약의 해약·감액 같은 이벤트가 수수료에 주는 영향은 1단계에서 거부하지 않는다");
+    expect(one).toContain("\n13. 규정만 묻는 질문의 최종 답(text)은 한국어 존댓말 3~6문장으로, 인용하는 조항의 내용을 빠짐없이 옮긴다");
+    expect(one).toContain(`${TOOLS}${ARGS}`);
+    expect(one).toContain("get_deferrals(from, to)");
+    expect(one).toContain("<session>\nSESSION\n</session>");
+    expect(one).not.toContain("최종 답(text):");
+    expect(one).not.toContain("명세 값의 뜻");
+    expect(one).not.toContain("2단계(<data>에 툴 결과가 있다)");
+    expect(one).not.toMatch(/^<data>$/m);
+    expect(one).not.toContain("DATA");
+  });
+
+  it("2단계: \"최종 답(text):\" 불릿 8줄과 <data>가 있고 툴 목록 · toolCalls 인자 문장 · <session> · 규칙 5~13이 없다", () => {
+    expect(two).toContain('2단계(<data>에 툴 결과가 있다): 툴을 더 부를 수 없다 — toolCalls를 비우고 최종 답을 쓴다. 거부(refused=true, text는 빈 문자열)는 결과가 found=false·reason NO_STUB일 때 "NEEDS_ENGINE"뿐이다.');
+    const bullets = two.slice(two.indexOf("최종 답(text):\n") + "최종 답(text):\n".length, two.indexOf("두 단계 공통:")).trimEnd().split("\n");
+    const PREFIX = ["- 한국어 존댓말 3~6문장", "- 명세 값의 뜻: gross 세전", "- 기간의 분급을 물으면", "- 코드·영문 필드명·툴 이름은", "- 한도 초과분 이연은", "- 연도 없는 달을 물었으면", "- 툴 값은 citations에", "- <rules>가 비어 있으면"];
+    expect(bullets).toHaveLength(PREFIX.length);
+    PREFIX.forEach((x, i) => expect(bullets[i]!.startsWith(x), x).toBe(true));
+    expect(two).toContain("<data>\nDATA\n</data>");
+    expect(two).not.toContain(TOOLS);
+    expect(two).not.toContain(ARGS);
+    expect(two).not.toContain("toolCalls의 각 args");
+    expect(two).not.toContain("<session>");
+    expect(two).not.toContain("SESSION");
+    expect(two).not.toContain("1단계(<data>가 비어 있다)");
+    expect(two).not.toContain("OUT_OF_SCOPE");
+    expect(two).not.toContain("   - 거부가 아니다");
+    expect(two).not.toMatch(/^(5|6|7|8|9|10|11|12|13)\. /m);
+  });
+
+  it("두 단계 모두: 공통 규칙 1~4(인용 칸만) · \"두 단계 공통\" 두 줄 · <rules>가 있고 자리표시자가 남지 않는다", () => {
+    for (const r of [one, two]) {
+      for (const n of [1, 2, 3, 4]) expect(r).toMatch(new RegExp(`^${n}\\. `, "m"));
+      expect(r).toContain('4. 출력은 JSON 스키마를 따르고 모든 칸을 빠짐없이 쓴다 — citations의 각 항목은 kind·tool·field·article·chunkId 다섯 칸을 모두 쓴다(해당 없는 칸은 빈 문자열). 예: 규정 인용 {"kind":"rule","tool":"","field":"","article":"제N조","chunkId":"<그 청크의 id>"}.\n');
+      for (const c of COMMON) expect(r).toContain(c);
+      expect(r).toContain("<rules>\nRULES\n</rules>");
+      expect(r).toContain("<question>\nQ\n</question>");
+      expect(r).not.toContain("{{");
+    }
   });
 });
 
@@ -252,8 +314,9 @@ describe("2단계 규정 청크 수(설계서 v0.1.49 §4.3 — frontmatter stag
   const sixDeps = (stage1: AnswerOutput, stage2?: (data: unknown[]) => AnswerOutput) => ({ ...deps(stage1, stage2), search: async () => SIX.map((c) => ({ id: c.chunk_id, score: c.score })) });
   const cite = (n: number) => out({ text: `제${n}조에 따라 이번 달 명세를 설명합니다.`, citations: [{ kind: "rule", tool: "", field: "", article: `제${n}조`, chunkId: `rb-0123456789ab-a${n}-1` }] });
 
-  it("frontmatter: v5 = 4, v1~v4는 없음(null = 전부), 범위 밖 값은 거부", () => {
+  it("frontmatter: v5·v6 = 4, v1~v4는 없음(null = 전부), 범위 밖 값은 거부", () => {
     expect(activePrompt({ PROMPT_VERSIONS: "answer=v5" }, "answer").stage2Rules).toBe(4);
+    expect(activePrompt({ PROMPT_VERSIONS: "answer=v6" }, "answer").stage2Rules).toBe(4);
     for (const v of ["v1", "v2", "v3", "v4"]) expect(activePrompt({ PROMPT_VERSIONS: `answer=${v}` }, "answer").stage2Rules).toBeNull();
   });
 
