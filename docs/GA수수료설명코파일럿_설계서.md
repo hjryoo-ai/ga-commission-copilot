@@ -1,6 +1,7 @@
-# GA 수수료 설명 코파일럿 설계서 (v0.1.51)
+# GA 수수료 설명 코파일럿 설계서 (v0.1.52)
 
 > 변경 이력
+> - v0.1.52 (2026-11-20, Phase 7 항목 3 — 운영자 일임 2026-11-20): §5.4 **재구축** — `pnpm run rebuild [--stream <hash>] [--json]`는 **로컬 D1 전용**(`--remote`는 이유를 찍고 exit 2 — 원격에서 비우고 다시 적재하면 서비스 중단이고, 원격 무중단 재적재는 슬롯 흐름이 맡는다) · 비우는 표 = 파생 표 21개(읽기 모델 8표 × 슬롯 a·b + `stream_meta`·`demo_agents`·`explanation`·`rulebook_chunk`·`sim_stub`), 남기는 표 = 운영 기록 5개(`answer_log`·`budget_counter`·`eval_run`·`eval_case_result`·`llm_trace`) · 다시 적재는 `load:d1`과 같은 함수 → 전수 재검증(슬롯 재검사 · 설명 전수 재검증) → 표별·전체 sha256(제외 열 `stream_meta.verified_at`·`stream_meta.slot`) · 결정론 시험(2회 → 동일 체크섬) · 도중 실패 시 남는 상태 · §12 Phase 7 한 줄 · §14.1-6 결정(DECISIONS 2026-12-04)
 > - v0.1.51 (2026-11-20, Phase 7 항목 4 — 운영자 일임 2026-11-20): §7 **운영 로그** 절 — Workers Logs에 구조화 JSON(객체 하나를 `console`에 그대로 — 공식 문서 권장), 이벤트 닫힌 목록 7개(`ask` /ask 한 건 한 줄 · `llm` 공급자 시도 한 줄 · `gateway_direct` · `rules_unavailable` · `turnstile` · `cron_purge` · `unhandled`), `ask` 필드(`outcome` 닫힌 값 12개 · 지연 · 폴백 · 거부 · 위반 개수)와 `llm` 필드(`[llm] ok`·`[fallback]` 텍스트 줄 대체), 싣지 않는 것(질문·답 본문, 툴 인자·결과, IP·쿠키·시크릿, 공급자 4xx 메시지 — 시험으로 고정), 로그량(질문 150 × 최악 약 3.2KB ≈ 0.48MB/일, 호출 로그 포함 약 6MB/일 — 0.5GB/일의 약 1.2%) · §11 관측 행. 응답·상태 코드·예산·answer_log·카운터·캐시 키는 그대로, `/budget` 7일 집계는 v0.1.28 그대로
 > - v0.1.50 (2026-12-04, 감독 세션 제안, 운영자 승인 2026-12-04): §6.3 · §11 `eval-on-prompt-change` **실행 조건**을 "`prompts/**`가 바뀐 PR"에서 "평가 대상 구성이 바뀐 PR"로 — ⓐ PR 머리와 기준의 `PROMPT_VERSIONS`(`worker/wrangler.jsonc` 안의 모든 값, 지금 두 곳 — 순서대로 비교)가 하나라도 다르거나 ⓑ 머리에서 활성인 프롬프트 파일(`prompts/<이름>/<버전>.md` 중 머리 `PROMPT_VERSIONS`에 든 이름=버전, 모든 값의 합집합)이 추가·수정·삭제·이름 변경됐을 때만 실호출. 그 밖(비활성 프롬프트 파일 추가, CHANGELOG, 코드만 바뀐 PR)은 평가 없이 통과, 판정을 못 하면(`PROMPT_VERSIONS`를 못 읽음·형식 오류) 돌리고, 판정 스크립트가 실패하거나 출력이 없어도 돌린다. 이유: 이미 main에 있는 미평가 버전을 `PROMPT_VERSIONS`만 바꿔 켜는 PR이 평가 없이 통과하던 구멍, 비활성 파일을 더하기만 하는 PR이 활성 버전을 다시 평가하느라 실호출을 쓰던 것(v4 · v5 · v6이 모두 관문에 막혀 코드가 프롬프트 관문에 함께 묶였다). 판정은 `evals/scripts/should-eval.mjs`(시험 `evals/test/should-eval.test.ts`). R1 · R2 · R3과 임계치는 그대로.
 > - v0.1.49 (2026-11-19, 운영자 결정 — v5 푸시 전; 운영자는 v0.1.47로 지시했으나 v0.1.47·v0.1.48이 먼저 쓰여 v0.1.49): §6.2 4xx 중 **`json_validate_failed`(모델 출력이 응답 스키마 검증에 걸림)는 공급자 실패로 보고 다음 공급자로 넘긴다** — 그 밖의 4xx는 넘기지 않는다, 시도 2개 상한·공급자 호출 예산 차감·`stat:err` 기록 그대로, answer_log `fallback_depth`에 반영 · §10.2 Groq 행 실측(strict 구조화 출력에서도 json_validate_failed — 2026-11-18) · §13.1 평가: json_validate_failed는 그 케이스의 **실패로 채점**(검증기 NOT_GROUNDED와 같은 자리 — 그라운딩·내용 축 실패, 같은 공급자로 다시 부르지 않는다), R3 판정 불가는 인프라 오류만(재시도 뒤에도 남은 429·5xx·타임아웃·네트워크·예산 미실행), `/evals` 실패 종류에 구분 표시 · §4.3·§10.2 2단계 규정 청크 수를 프롬프트 frontmatter `stage2_rules`로(answer/v5 = 점수 상위 4개, 1단계는 topK 6 그대로, 값이 없는 v1~v4는 6 — 60문항 오프라인 측정에서 상한 넘는 케이스 0, G-18 질문 합 7,420)
@@ -441,6 +442,15 @@ CREATE TABLE eval_case_result (
 - `explanation.grounding_status='PASS'`인 행의 `numbers_used` ⊆ 해당 subject의 컨텍스트 숫자 집합 — 적재 후 전수 재검증(검증기 버그 방어). v0.1.21: 실패로 치는 것은 활성 프롬프트 버전(화면에 나가는 행)의 위반이고, 이력 버전 행의 위반은 보고만 한다. 검증기가 바뀌면 저장된 FAIL 행을 `verify:explain --regrade`로 다시 판정한다(통과하면 PASS, LLM 호출 없음).
 - `answer_log.refused=0`이면 `grounding_status='PASS'`여야 한다.
 - `stream_meta.active=1`인 행은 정확히 1개(첫 적재 뒤). 부분 유일 인덱스가 2개 이상을 막고, 전환이 `UPDATE` 한 문장이라 0개인 순간이 없다. 적재기가 전환 직후 `COUNT(*)`로 확인한다. 부분 유일 인덱스는 UPDATE가 행을 하나씩 바꿀 때마다 검사되므로(SQLite) 전환 대상은 활성 행보다 나중에 들어간 행(rowid 큼)이어야 한다 — 새로 적재한 행은 늘 그렇고, 적재기가 전환 전에 확인한다. 먼저 들어간 행으로 되돌리는 같은 문장은 문장 전체가 실패하고 아무것도 바뀌지 않는다**되돌리기(v0.1.10)**: 문장은 INSERT + UPDATE 두 개다 — INSERT(새 rowid로 다시 넣기)는 활성 상태를 바꾸지 않으므로 둘 사이 어느 시점에도 active=1은 정확히 1행이다(v0.1.11). 이전 스트림이 비활성 슬롯에 그대로 있을 때(이전 슬롯을 비우기 전 — §14.1-10의 지연 덕에 전환 다음 날 00:00 UTC 전까지)는 재적재 없이 되돌린다 — `load:d1 --rollback <hash>`가 ① 그 슬롯 표를 재검사(표별 COUNT·월 합산)하고 ② `INSERT OR REPLACE INTO stream_meta … SELECT … FROM stream_meta WHERE stream_hash = ? AND active = 0` 한 문장으로 같은 해시·같은 슬롯 행을 새 rowid로 다시 넣고(REPLACE가 옛 행을 지운다 — 활성 행은 건드리지 않는다) ③ 같은 `UPDATE` 한 문장으로 전환하고 ④ `COUNT(*) … active = 1`이 1인지 확인한다. 이전 슬롯이 이미 비었으면 그 스트림을 다시 적재한다.
+- **재구축(v0.1.52)**: `pnpm run rebuild [--stream <hash>] [--json]`(저장소 루트 → `gen/load/rebuild.ts`). `--stream`을 생략하면 `load:d1`과 같은 규칙(`data/stream`의 유일한 스트림).
+  - 대상은 로컬 D1뿐이다. `--remote`는 이유를 찍고 exit 2로 끝난다. 원격에서 비우고 다시 적재하면 그동안 화면이 빈다(서비스 중단). 원격의 무중단 재적재는 이미 있는 슬롯 흐름(비활성 슬롯 적재 → `UPDATE` 한 문장 전환 → 다음 날 `--purge-inactive`)이 맡는다.
+  - 비우는 표(파생 표 21개 — 스트림·생성물에서 온다): 읽기 모델 8표 × 슬롯 a·b, `stream_meta`, `demo_agents`, `explanation`, `rulebook_chunk`, `sim_stub`. 남기는 표(운영 기록 5개): `answer_log`, `budget_counter`, `eval_run`, `eval_case_result`, `llm_trace`. 목록은 코드 한 곳(`DERIVED_TABLES`·`KEPT_TABLES`)에 둔다. D1의 표(`d1_migrations`·`_cf_*`·`sqlite_*` 제외)가 두 목록의 합과 다르면 지우기 전에 멈춘다 — 새 표는 어느 쪽인지 먼저 정한다. `tenant_id` 열이 있는 표는 테넌트 조건으로 지우고, 비운 뒤 남은 행이 있으면 멈춘다. `stream_meta`를 맨 먼저 지운다. Vectorize는 건드리지 않는다.
+  - 다시 적재는 `load:d1`과 같은 함수를 부른다(SQL 생성 로직을 따로 두지 않는다): 스트림(projection-java 리플레이 → 뷰 해시 대조 → 빈 D1이라 슬롯 a → ⑤ 재검사 → 전환) → 설명(`data/explain/<hash>/`가 있으면) → 사규집 청크 → 시뮬레이션 스텁.
+  - 전수 재검증: 슬롯 재검사(표별 COUNT = 뷰 행 수 · 월 합산 · 라벨 표 밖 코드), 비활성 슬롯 0행, `stream_meta` 1행이 활성, 설명 전수 재검증(`verify:explain` 로컬 경로 — 활성 버전 PASS 행 위반 0, D1 행 수 = 레코드 수), 사규집 행 수 = 청크 수, 운영 기록 표 행 수 그대로. 하나라도 어긋나면 exit 1.
+  - 체크섬: 표마다 열(제외 열 뺀 것)을 이름 순으로, 행을 PK 순(PK가 없으면 전체 열 순)으로 읽어 sha256(`<표>\n` + 열 이름 JSON + 행마다 값 배열 JSON 한 줄). 전체 = 표별 값(`<표> <sha256>` 줄, 고정 순서)의 sha256. 슬롯 표는 활성 슬롯 것을 슬롯 이름 없이(`earnings_line` 등) 센다. 제외 열은 코드에 명시한 둘뿐이다: `stream_meta.verified_at`(적재 시각 — 벽시계), `stream_meta.slot`(어느 슬롯에 들어갔는지 — 체크섬은 슬롯과 무관해야 한다). 나머지 열은 스트림 meta·뷰·`data/explain`·`data/rulebook`·`contracts/sim`에서 온다(`explanation.created_at`도 레코드 값). 값은 정수·TEXT·NULL만 받는다 — REAL이 나오면 멈춘다(규약 8).
+  - 결정론 시험 `gen/test/rebuild.test.ts`(node:sqlite에 마이그레이션 전부, 실제 스트림·설명·사규집·스텁): 같은 스트림으로 2회 재구축 → 표별·전체 체크섬 동일(적재 시각을 달리 줘도), 슬롯 흐름으로 b에 적재한 같은 스트림과 체크섬 동일, 운영 기록 표 보존, 도중 실패 상태.
+  - 도중에 실패하면 이미 반영된 단계까지 남는다(적재 호출 사이는 트랜잭션이 아니다). 비우기·스트림 적재에서 멈추면 `stream_meta`가 비어 활성 스트림이 없다(첫 적재 전과 같은 상태). 전환 뒤 설명·사규집·스텁에서 멈추면 스트림은 활성이고 그 뒤 표가 비어 있다. 어느 쪽이든 운영 기록 표는 그대로이고, 다시 돌리면 같은 체크섬으로 돌아온다.
+  - 재구축은 같은 스트림에서 표 전체를 다시 만드는 일이다. 마감월(`CONFIRMED`·`PAID`) 행을 고치는 경로가 아니다(규약 9) — 스트림에 있는 값이 그대로 다시 들어간다.
 
 ---
 
@@ -762,6 +772,7 @@ CREATE TABLE eval_case_result (
 8. **Phase 7 — 주간 배치·재구축·관측** (1일)
    - `weekly-generate.yml` 전체 체인, 스트림 교체 시 설명 무효화·재생성, Workers Logs 확인. 설명 배치·녹화·재검증 부분은 `daily-explain.yml`로 먼저 만들었다(v0.1.23) — 주간 체인은 그 단계를 다시 쓴다
    - 단계별 실패 시 이전 `stream_meta.active`를 유지한다. 전환 뒤 문제가 드러나면 복구 수단은 `load:d1 --rollback <이전 hash>`(§5.4 되돌리기 — 재적재 없음)
+   - 재구축(v0.1.52 §5.4): `pnpm run rebuild --stream <hash>` — 로컬 D1의 파생 표를 비우고 다시 적재 → 전수 재검증 → 표별 체크섬. 원격 재적재는 슬롯 흐름. 결정론 시험은 `gen/test/rebuild.test.ts`(2회 → 동일 체크섬)
    - *완료 기준*: 배치 1회 완주 로그, 새 `stream_hash`로 교체 후 화면 정상, 구 설명 미노출
 9. **Phase 8 — README·데모 정리·E2E** (1일)
    - 포트폴리오 README(부록 C), 데모 설계사 소개 카드, Playwright 전 화면, 번들 상한
@@ -844,7 +855,7 @@ CREATE TABLE eval_case_result (
 3. **Workers AI 호출당 뉴런 실측** — 대시보드 값으로 §10.1 표의 계산값을 교체.
 4. **AI Gateway 캐시 키에 `agentId` 포함 시 적중률** — 데모 설계사 3명이라 적중률이 높을 것으로 보지만, 낮으면 정규화 규칙 강화.
 5. ~~**사규집 조항 수·청크 크기**~~ — v0.1.17에서 "조항 단위 1청크, 상한 600토큰"으로 확정(§14.0).
-6. **스트림 교체 주기** — 주 1회가 기본이나, 설명 약 600건(데모 3명, v0.1.14) 재생성이 무료 한도를 넘으면 월 1회로 늦추고 변경분만 재생성(diff 기반).
+6. **스트림 교체 주기** — 주 1회가 기본이나, 설명 약 600건(데모 3명, v0.1.14) 재생성이 무료 한도를 넘으면 월 1회로 늦추고 변경분만 재생성(diff 기반). → DECISIONS 2026-12-04: (c)
 7. **Turnstile 도입 시 UX 마찰** — 평가자가 한 번만 통과하면 되도록 토큰 TTL 24시간.
 8. ~~**상위 저장소와의 subtree vs 복사**~~ — v0.1.6에서 "복사 + CHECKSUMS 고정"으로 확정(§14.0).
 9. **공개 도메인** — `*.workers.dev`로 충분한지, 보유 도메인 연결 시 DNS 무료 범위 확인.
