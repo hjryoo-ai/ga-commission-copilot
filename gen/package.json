@@ -15,6 +15,8 @@
     "explain": "node explain/run.ts",
     "verify:explain": "node explain/verify-explanations.ts",
     "explain:check": "node explain/check-bodies.ts",
+    "explain:diff": "node explain/diff.ts",
+    "stream:variant": "node scripts/stream-variant.ts",
     "rulebook": "node rulebook/run.ts",
     "rulebook:embed": "node rulebook/embed.ts",
     "rulebook:vectorize-check": "node rulebook/vectorize-check.ts",

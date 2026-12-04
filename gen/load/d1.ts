@@ -1,5 +1,7 @@
 // D1 적재 CLI(설계서 v0.1.11 §5.1·§5.4, PHASES Phase 1 항목 6). 흐름은 flow.ts, 여기는 wrangler 실행기와 projection-java 뷰 재생성.
 //   pnpm run load:d1 -- --local|--remote [--stream <sha256>]     비활성 슬롯에 적재 → SQL 재검사 → UPDATE 한 문장으로 전환
+//                                                                --no-switch면 재검사까지만(설명을 채운 뒤 같은 명령을 다시 부르면 재개 → 전환, v0.1.53)
+//                                                                --stream 생략 시 data/stream의 ACTIVE(여러 개일 때) 또는 유일한 스트림(views.ts pickStream)
 //   pnpm run load:d1 -- --local|--remote --rollback <sha256>      비활성 슬롯에 남은 이전 스트림으로 재적재 없이 되돌리기
 //   pnpm run load:d1 -- --local|--remote --purge-inactive         비활성 슬롯 비우기(§14.1-10: 전환 다음 날 00:00 UTC 이후)
 //   pnpm run load:d1 -- --local|--remote --explain [--stream <sha256>] [--dir <dir>]   설명 적재(v0.1.14 §4.1(b) — 기본 data/explain, 없는 키만)
@@ -156,6 +158,7 @@ function main(): void {
     const report = loadSlot(db, streamInfoOf(hash, meta), views, {
       migrationSql: loadMigration(),
       log,
+      switch: !args.includes("--no-switch"),
     });
     writeReport(target, "load", report);
     const written = (report.applyMeta ?? []).reduce((a, x) => a + (x.rows_written ?? 0), 0);
