@@ -8,10 +8,11 @@ import answerV3 from "../../../prompts/answer/v3.md";
 import answerV4 from "../../../prompts/answer/v4.md";
 import answerV5 from "../../../prompts/answer/v5.md";
 import answerV6 from "../../../prompts/answer/v6.md";
+import answerV7 from "../../../prompts/answer/v7.md";
 import schemaHintV1 from "../../../prompts/schema_hint/v1.md";
 import { promptVersions } from "../api/explain";
 
-const FILES: Readonly<Record<string, string>> = { "answer/v1": answerV1, "answer/v2": answerV2, "answer/v3": answerV3, "answer/v4": answerV4, "answer/v5": answerV5, "answer/v6": answerV6, "schema_hint/v1": schemaHintV1 };
+const FILES: Readonly<Record<string, string>> = { "answer/v1": answerV1, "answer/v2": answerV2, "answer/v3": answerV3, "answer/v4": answerV4, "answer/v5": answerV5, "answer/v6": answerV6, "answer/v7": answerV7, "schema_hint/v1": schemaHintV1 };
 const SCHEMAS: Readonly<Record<string, object>> = { "contracts/answer/v1/answer.schema.json": answerSchema, "contracts/answer/v2/answer.schema.json": answerSchemaV2 };
 
 export interface PromptFile {
