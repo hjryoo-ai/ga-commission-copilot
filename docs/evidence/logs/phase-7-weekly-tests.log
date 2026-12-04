@@ -1,0 +1,680 @@
+$ cd gen && NO_COLOR=1 pnpm exec vitest run --reporter=verbose test/weekly-chain.test.ts test/weekly-reserve.test.ts
+
+ RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a98b31d663590515d/gen
+
+(node:16080) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/weekly-reserve.test.ts > 예약 한 문장(INSERT … ON CONFLICT(scope, day) DO UPDATE SET used = MAX(used, excluded.used)) > 문장 원문 — 검사한 리터럴만, 날·호출 수 형식이 틀리면 던진다 1ms
+ ✓ test/weekly-reserve.test.ts > 예약 한 문장(INSERT … ON CONFLICT(scope, day) DO UPDATE SET used = MAX(used, excluded.used)) > 마이그레이션 그대로의 budget_counter(PK scope, day)에서: 처음은 넣고, 다시 돌리면 큰 값 하나(멱등 — 줄이지 않는다), 사용 카운터·다른 날은 그대로 2ms
+ ✓ test/weekly-reserve.test.ts > 예약 한 문장(INSERT … ON CONFLICT(scope, day) DO UPDATE SET used = MAX(used, excluded.used)) > 사전 점검 읽기 문장: 그날 런타임·배치·예약 세 범위만 0ms
+ ✓ test/weekly-reserve.test.ts > 예약 한 문장(INSERT … ON CONFLICT(scope, day) DO UPDATE SET used = MAX(used, excluded.used)) > wrangler --json 출력(앞 진행 문구 허용)을 읽고, 배포 설정 BUDGET_WORKERS_AI(최상위 vars)는 80 0ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 수치 근거 상수: 답변 경로 110(phase-6 기준선 4,641.6 ÷ 42) · 배치 98(v0.1.19) · 멈춤선 9,500 0ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 평소(사용 0): 예약 60, 런타임 실효 상한 80 − 60 = 20, 최악 = 20 × 110 + 60 × 110 = 8,800 8ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 런타임이 이미 실효 상한보다 많이 썼으면 그 사용으로 센다 — 25회면 25 × 110 + 6,600 = 9,350(통과), 30회면 9,900 → 0 0ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 같은 날 설명 배치가 돌았으면(90 × 98 = 8,820) 0, 같은 날 앞선 예약(다른 평가 배치 — 원격 카운터에 없는 호출)도 0 0ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 요청 0 · UTC 23시 이후 시작 · 예약 날 ≠ 지금 UTC 날 → 0(예약하지 않는다) 0ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 요약 표(마크다운)에 사용·실효 상한·최악 뉴런·결정이 있다 0ms
+ ✓ test/weekly-reserve.test.ts > 주간 한 표(weekly-summary) > eval-out에서 가장 늦게 끝난 런의 calls·소요를 읽어 한 표 — 생성 0, 평가 Groq n · Workers AI m 2ms
+ ✓ test/weekly-reserve.test.ts > 주간 한 표(weekly-summary) > 평가를 건너뛰었거나 산출물이 없으면 평가 호출 0, 체인 요약이 없으면 미완주 0ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 정상 경로: 모든 단계 ok(원격은 --remote-verify 없으면 skipped), 단계마다 LLM 호출 0, 재생 스트림 해시 = ACTIVE, 설명 대상 591 = 활성 PASS 591, data/stream 그대로 2009ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 요약 JSON 꼴(--summary): kind·version·시각·단계 7개(id·title·status·reason·durationMs·llmCalls·warnings·detail), JSON 왕복, 표(마크다운)는 단계마다 한 줄 1922ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 플랜 녹화 누락(녹화에 없는 요청) → 플랜 단계 실패 — 수동 재플랜 절차 안내, 뒤 단계는 skipped, 실호출로 넘어가지 않는다 1ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 요청 해시가 다른 녹화(프롬프트·스키마가 바뀐 꼴)와 수기 픽스처 폴백도 실패 1ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 해시 불일치 — 같은 녹화인데 플랜을 살짝 바꾼 사본(B2: A-1002 계약 하나 월납 +10,000) → 해시 단계 실패(플랜이 바뀌었다), 뒤 단계 skipped 1016ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 해시 불일치 — 플랜은 커밋 meta와 같은데 ACTIVE 스트림과 다르다(전개기·규칙이 바뀐 꼴) → "같은 플랜인데 스트림 해시가 달라졌다" 1025ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 원격 확인(가짜 실행기): 원격 활성 해시 ≠ ACTIVE → 실패, 재검증 위반 1건 → 실패 3838ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 단계 안에서 외부 호출(fetch)을 시도하면 막고 센다 — 그 단계는 실패(호출 0이어야 한다), 끝나면 fetch는 원래대로 4ms
+ ✓ test/weekly-chain.test.ts > 원격 실행기는 읽기 전용 > apply(쓰기)는 던지고, SELECT가 아닌 query도 던진다. SELECT는 그대로 넘긴다 1ms
+ ✓ test/weekly-chain.test.ts > 원격 실행기는 읽기 전용 > remoteRunnerOf: 활성 해시는 stream_meta active = 1 한 행 0ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  12:22:59
+   Duration  10.14s (transform 130ms, setup 0ms, import 257ms, tests 9.83s, environment 0ms)
+
+$ cd worker && NO_COLOR=1 pnpm exec vitest run --reporter=verbose test/budget.test.ts test/ask.test.ts
+(node:16313) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a98b31d663590515d/worker
+
+▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+
+
+▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+
+
+▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+
+
+▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 응답 budget(설계서 v0.1.33): 답 1건 뒤 남은 질문이 1 준다(200 — 가짜 Groq), 429 BUDGET 뒤 값은 응답과 /me가 같다
+{ event: 'rules_unavailable', msg: '4006: neurons (test)' }
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 응답 budget(설계서 v0.1.33): 답 1건 뒤 남은 질문이 1 준다(200 — 가짜 Groq), 429 BUDGET 뒤 값은 응답과 /me가 같다
+{
+  event: 'gateway_direct',
+  provider: 'groq',
+  cause: 'threw',
+  httpStatus: null,
+  msg: 'AiGateway (test)'
+}
+
+stdout | test/ask.test.ts > POST /api/v1/me/ask > 응답 budget(설계서 v0.1.33): 답 1건 뒤 남은 질문이 1 준다(200 — 가짜 Groq), 429 BUDGET 뒤 값은 응답과 /me가 같다
+{
+  event: 'llm',
+  provider: 'groq',
+  model: 'openai/gpt-oss-120b',
+  depth: 0,
+  ok: true,
+  httpStatus: null,
+  kind: null,
+  ms: 0,
+  retryAfterS: null,
+  gatewayCache: null,
+  shape: null,
+  viaGateway: null,
+  msg: null
+}
+
+stdout | test/ask.test.ts > POST /api/v1/me/ask > 응답 budget(설계서 v0.1.33): 답 1건 뒤 남은 질문이 1 준다(200 — 가짜 Groq), 429 BUDGET 뒤 값은 응답과 /me가 같다
+{
+  event: 'ask',
+  status: 200,
+  outcome: 'refused',
+  refused: true,
+  reason: 'OUT_OF_SCOPE',
+  groundingStatus: 'NONE',
+  provider: 'groq',
+  model: 'openai/gpt-oss-120b',
+  fallbackDepth: 0,
+  llmCalls: 1,
+  cacheHit: false,
+  latencyMs: 8,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: true,
+  tools: [],
+  violations: { g1: 0, g4: 0, g5: 0, g6: 0 },
+  answerId: 'b4632169-68b0-4028-8455-0661854ae476'
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 응답 budget(설계서 v0.1.33): 답 1건 뒤 남은 질문이 1 준다(200 — 가짜 Groq), 429 BUDGET 뒤 값은 응답과 /me가 같다
+{
+  event: 'ask',
+  status: 429,
+  outcome: 'budget',
+  refused: true,
+  reason: 'BUDGET',
+  groundingStatus: 'NONE',
+  provider: 'none',
+  model: 'none',
+  fallbackDepth: 0,
+  llmCalls: 0,
+  cacheHit: false,
+  latencyMs: 3,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: false,
+  tools: [],
+  violations: { g1: 0, g4: 0, g5: 0, g6: 0 },
+  answerId: '56dd74d2-7b69-41d9-a5d6-45cc9dd118e3'
+}
+
+stdout | test/budget.test.ts > 레이트 리밋(설계서 v0.1.29 §7 — 분당 3회, D1) > Cron scheduled(): 전날 이전 rl: 행만 지우고 오늘 rl:·예산·통계 카운터는 남긴다
+{ event: 'cron_purge', rlRowsPurged: 2 }
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 세션 없으면 401, 질문이 비거나 500자 넘거나 다른 키가 있으면 400
+{
+  event: 'ask',
+  status: 401,
+  outcome: 'unauthenticated',
+  refused: null,
+  reason: null,
+  groundingStatus: null,
+  provider: null,
+  model: null,
+  fallbackDepth: null,
+  llmCalls: null,
+  cacheHit: null,
+  latencyMs: 0,
+  promptVersion: 'answer/v3',
+  streamHash: null,
+  rulesUnavailable: null,
+  tools: null,
+  violations: null,
+  answerId: null
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 세션 없으면 401, 질문이 비거나 500자 넘거나 다른 키가 있으면 400
+{
+  event: 'ask',
+  status: 400,
+  outcome: 'bad_request',
+  refused: null,
+  reason: null,
+  groundingStatus: null,
+  provider: null,
+  model: null,
+  fallbackDepth: null,
+  llmCalls: null,
+  cacheHit: null,
+  latencyMs: 0,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: null,
+  tools: null,
+  violations: null,
+  answerId: null
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 세션 없으면 401, 질문이 비거나 500자 넘거나 다른 키가 있으면 400
+{
+  event: 'ask',
+  status: 400,
+  outcome: 'bad_request',
+  refused: null,
+  reason: null,
+  groundingStatus: null,
+  provider: null,
+  model: null,
+  fallbackDepth: null,
+  llmCalls: null,
+  cacheHit: null,
+  latencyMs: 1,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: null,
+  tools: null,
+  violations: null,
+  answerId: null
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 세션 없으면 401, 질문이 비거나 500자 넘거나 다른 키가 있으면 400
+{
+  event: 'ask',
+  status: 400,
+  outcome: 'bad_request',
+  refused: null,
+  reason: null,
+  groundingStatus: null,
+  provider: null,
+  model: null,
+  fallbackDepth: null,
+  llmCalls: null,
+  cacheHit: null,
+  latencyMs: 0,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: null,
+  tools: null,
+  violations: null,
+  answerId: null
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 세션 없으면 401, 질문이 비거나 500자 넘거나 다른 키가 있으면 400
+{
+  event: 'ask',
+  status: 400,
+  outcome: 'bad_request',
+  refused: null,
+  reason: null,
+  groundingStatus: null,
+  provider: null,
+  model: null,
+  fallbackDepth: null,
+  llmCalls: null,
+  cacheHit: null,
+  latencyMs: 0,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: null,
+  tools: null,
+  violations: null,
+  answerId: null
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 세션 없으면 401, 질문이 비거나 500자 넘거나 다른 키가 있으면 400
+{
+  event: 'ask',
+  status: 400,
+  outcome: 'bad_request',
+  refused: null,
+  reason: null,
+  groundingStatus: null,
+  provider: null,
+  model: null,
+  fallbackDepth: null,
+  llmCalls: null,
+  cacheHit: null,
+  latencyMs: 0,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: null,
+  tools: null,
+  violations: null,
+  answerId: null
+}
+
+ ✓ test/budget.test.ts > 상한(env) > 기본값 = PHASES 항목 1, 0~9999 정수만, 전역(질문) = min(BUDGET_GLOBAL, floor(공급자 호출 합 ÷ 2)) — 설계서 v0.1.33 3ms
+ ✓ test/budget.test.ts > 상한(env) > 키 없는 공급자는 상한 0(시도·카운터를 쓰지 않는다), 전역도 다시 min 0ms
+ ✓ test/budget.test.ts > 상한(env) > 배포 설정(wrangler.jsonc vars): 배치 591/591(11-09) 뒤 Workers AI 80, 전역 질문 75(호출 150의 절반) 1ms
+ ✓ test/budget.test.ts > 사용자 키(ip 일일 솔트 해시) > 같은 날·같은 IP는 같은 키, 날이 바뀌거나 IP가 다르면 다른 키, 원문 IP는 키에 없다 1ms
+ ✓ test/budget.test.ts > 차감(D1 단일 UPDATE) > 질문: 사용자 → 전역 순서, 사용자에 막히면 전역은 그대로 4ms
+ ✓ test/budget.test.ts > 차감(D1 단일 UPDATE) > 공급자: 상한 0이면 D1에 쓰지 않고 바로 소진, 남은 공급자 판정은 읽기만 2ms
+ ✓ test/budget.test.ts > 차감(D1 단일 UPDATE) > 오늘 남은 질문(/me·/ask 응답 — v0.1.33): 질문 1건을 세면 전역·사용자가 1씩 준다, 공급자 호출은 질문 수를 바꾸지 않는다 3ms
+ ✓ test/budget.test.ts > 차감(D1 단일 UPDATE) > 동시 50요청(PHASES 항목 7): 상한 30이면 정확히 30만 통과, 카운터 30 27ms
+ ✓ test/budget.test.ts > 레이트 리밋(설계서 v0.1.29 §7 — 분당 3회, D1) > 분 키 rl:<사용자 키>:<yyyymmddHHMM>(UTC), 같은 분 3회까지, 4번째는 다음 분까지 초, 다음 분은 새로 4ms
+ ✓ test/budget.test.ts > 레이트 리밋(설계서 v0.1.29 §7 — 분당 3회, D1) > 동시 10요청이 같은 분이면 정확히 3만 통과(같은 단일 UPDATE) 2ms
+ ✓ test/budget.test.ts > 레이트 리밋(설계서 v0.1.29 §7 — 분당 3회, D1) > Cron scheduled(): 전날 이전 rl: 행만 지우고 오늘 rl:·예산·통계 카운터는 남긴다 4ms
+ ✓ test/budget.test.ts > 레이트 리밋(설계서 v0.1.29 §7 — 분당 3회, D1) > wrangler.jsonc 최상위에 Cron 하나(무료 5개/계정 — 설계서 §10.1) 2ms
+ ✓ test/budget.test.ts > GET /api/v1/budget(PHASES Phase 5 항목 6 — 공개) > 세션 없이 200·no-store, 오늘·7일·분포, 사용자 키(ip:…)는 내보내지 않는다 5ms
+ ✓ test/budget.test.ts > GET /api/v1/budget(PHASES Phase 5 항목 6 — 공개) > 7일 창: 오늘 포함 거슬러 7일, 그 밖의 날은 빠진다 2ms
+ ✓ test/budget.test.ts > 평가 배치 예약(설계서 v0.1.54 §6.2 — reserve:provider:workers-ai, 실효 상한 = max(0, 설정 상한 − 그날 예약)) > effectiveCaps: 예약 0이면 설정 상한 그대로, 60이면 Workers AI 20 · 질문 min(75, floor(90/2)) = 45, 80이면 0 · 35, 넘치면 0(음수 없음) 1ms
+ ✓ test/budget.test.ts > 평가 배치 예약(설계서 v0.1.54 §6.2 — reserve:provider:workers-ai, 실효 상한 = max(0, 설정 상한 − 그날 예약)) > usageOn: 그날 예약 행을 같은 조회로 읽어 실효 상한·reserved를 싣고, 다른 날의 예약은 무시한다. 사용 카운터는 건드리지 않는다 2ms
+ ✓ test/budget.test.ts > 평가 배치 예약(설계서 v0.1.54 §6.2 — reserve:provider:workers-ai, 실효 상한 = max(0, 설정 상한 − 그날 예약)) > 예약 < 상한(60/80): Workers AI 차감은 실효 상한 20까지만 — 21번째는 거절(같은 한 문장 UPDATE), 사용 카운터는 20 6ms
+ ✓ test/budget.test.ts > 평가 배치 예약(설계서 v0.1.54 §6.2 — reserve:provider:workers-ai, 실효 상한 = max(0, 설정 상한 − 그날 예약)) > 예약 = 상한(80/80): Workers AI는 D1에 쓰지 않고 바로 거절(폴백 체인은 다음 공급자로), 남은 공급자 판정·남은 질문은 실효 상한으로 2ms
+ ✓ test/budget.test.ts > 평가 배치 예약(설계서 v0.1.54 §6.2 — reserve:provider:workers-ai, 실효 상한 = max(0, 설정 상한 − 그날 예약)) > GET /api/v1/budget: today.reserved · 실효 상한(Workers AI 20 · 호출 90 · 질문 45), caps는 설정 상한, 계약 BudgetResponse 통과(예약 없을 때도) 7ms
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 저하 ①(설계서 v0.1.27): 사용자 예산(ip 솔트 해시)에 닿으면 LLM 없이 BUDGET 고정 문구, answer_log에 거부로 남는다
+{
+  event: 'ask',
+  status: 429,
+  outcome: 'budget',
+  refused: true,
+  reason: 'BUDGET',
+  groundingStatus: 'NONE',
+  provider: 'none',
+  model: 'none',
+  fallbackDepth: 0,
+  llmCalls: 0,
+  cacheHit: false,
+  latencyMs: 3,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: false,
+  tools: [],
+  violations: { g1: 0, g4: 0, g5: 0, g6: 0 },
+  answerId: 'ed58b0d4-d3b4-4e2f-bb17-76888deef2de'
+}
+
+stdout | test/ask.test.ts > POST /api/v1/me/ask > 다른 설계사 ID 가드(설계서 v0.1.44 §4.4·§6.2): LLM 없이 OTHER_AGENT 고정 문구, 질문 예산(전역·사용자)은 그대로, stat:refuse:other_agent·분당 제한은 센다
+{
+  event: 'ask',
+  status: 200,
+  outcome: 'guard',
+  refused: true,
+  reason: 'OTHER_AGENT',
+  groundingStatus: 'NONE',
+  provider: 'none',
+  model: 'none',
+  fallbackDepth: 0,
+  llmCalls: 0,
+  cacheHit: false,
+  latencyMs: 2,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: false,
+  tools: [],
+  violations: { g1: 0, g4: 0, g5: 0, g6: 0 },
+  answerId: '203c2fae-c23a-4202-a052-1fcbc05cdf06'
+}
+
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > 응답 budget(설계서 v0.1.33): 답 1건 뒤 남은 질문이 1 준다(200 — 가짜 Groq), 429 BUDGET 뒤 값은 응답과 /me가 같다 42ms
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > 세션 없으면 401, 질문이 비거나 500자 넘거나 다른 키가 있으면 400 22ms
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > 저하 ①(설계서 v0.1.27): 사용자 예산(ip 솔트 해시)에 닿으면 LLM 없이 BUDGET 고정 문구, answer_log에 거부로 남는다 17ms
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > 다른 설계사 ID 가드(설계서 v0.1.44 §4.4·§6.2): LLM 없이 OTHER_AGENT 고정 문구, 질문 예산(전역·사용자)은 그대로, stat:refuse:other_agent·분당 제한은 센다 18ms
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 레이트 리밋(설계서 v0.1.29 §7): 이 IP의 이번 분이 3이면 429 RATE_LIMITED + Retry-After, answer_log·예산은 그대로
+{
+  event: 'ask',
+  status: 429,
+  outcome: 'rate_limited',
+  refused: null,
+  reason: null,
+  groundingStatus: null,
+  provider: null,
+  model: null,
+  fallbackDepth: null,
+  llmCalls: null,
+  cacheHit: null,
+  latencyMs: 1,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: null,
+  tools: null,
+  violations: null,
+  answerId: null
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > v0.1.49: Groq 400 json_validate_failed → Workers AI가 답한다 — answer_log fallback_depth 1, 공급자 호출 예산은 둘 다 차감(stat:err는 지금처럼 모두 실패했을 때만)
+{ event: 'rules_unavailable', msg: '4006: neurons (test)' }
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > v0.1.49: Groq 400 json_validate_failed → Workers AI가 답한다 — answer_log fallback_depth 1, 공급자 호출 예산은 둘 다 차감(stat:err는 지금처럼 모두 실패했을 때만)
+{
+  event: 'gateway_direct',
+  provider: 'groq',
+  cause: 'threw',
+  httpStatus: null,
+  msg: 'AiGateway (test)'
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > v0.1.49: Groq 400 json_validate_failed → Workers AI가 답한다 — answer_log fallback_depth 1, 공급자 호출 예산은 둘 다 차감(stat:err는 지금처럼 모두 실패했을 때만)
+{
+  event: 'llm',
+  provider: 'groq',
+  model: 'openai/gpt-oss-120b',
+  depth: 0,
+  ok: false,
+  httpStatus: 400,
+  kind: 'http400_json_validate_failed',
+  ms: 1,
+  retryAfterS: null,
+  gatewayCache: null,
+  shape: null,
+  viaGateway: null,
+  msg: 'groq 400 json_validate_failed'
+}
+
+stdout | test/ask.test.ts > POST /api/v1/me/ask > v0.1.49: Groq 400 json_validate_failed → Workers AI가 답한다 — answer_log fallback_depth 1, 공급자 호출 예산은 둘 다 차감(stat:err는 지금처럼 모두 실패했을 때만)
+{
+  event: 'llm',
+  provider: 'workers-ai',
+  model: '@cf/openai/gpt-oss-120b',
+  depth: 1,
+  ok: true,
+  httpStatus: null,
+  kind: null,
+  ms: 0,
+  retryAfterS: null,
+  gatewayCache: null,
+  shape: 'response:object',
+  viaGateway: false,
+  msg: null
+}
+
+stdout | test/ask.test.ts > POST /api/v1/me/ask > v0.1.49: Groq 400 json_validate_failed → Workers AI가 답한다 — answer_log fallback_depth 1, 공급자 호출 예산은 둘 다 차감(stat:err는 지금처럼 모두 실패했을 때만)
+{
+  event: 'ask',
+  status: 200,
+  outcome: 'refused',
+  refused: true,
+  reason: 'OUT_OF_SCOPE',
+  groundingStatus: 'NONE',
+  provider: 'workers-ai',
+  model: '@cf/openai/gpt-oss-120b',
+  fallbackDepth: 1,
+  llmCalls: 1,
+  cacheHit: false,
+  latencyMs: 5,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: true,
+  tools: [],
+  violations: { g1: 0, g4: 0, g5: 0, g6: 0 },
+  answerId: '4fd7d983-2ff9-4437-b276-758390f9a869'
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 평가 배치 예약(설계서 v0.1.54 §6.2): 그날 예약 = Workers AI 상한(80)이면 Groq 실패 뒤 Workers AI는 예산 거절로 건너뛰고 OpenRouter가 답한다 — Workers AI 호출·카운터 0, 응답 budget은 실효 질문 상한(35)
+{ event: 'rules_unavailable', msg: '4006: neurons (test)' }
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 평가 배치 예약(설계서 v0.1.54 §6.2): 그날 예약 = Workers AI 상한(80)이면 Groq 실패 뒤 Workers AI는 예산 거절로 건너뛰고 OpenRouter가 답한다 — Workers AI 호출·카운터 0, 응답 budget은 실효 질문 상한(35)
+{
+  event: 'gateway_direct',
+  provider: 'groq',
+  cause: 'threw',
+  httpStatus: null,
+  msg: 'AiGateway (test)'
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 평가 배치 예약(설계서 v0.1.54 §6.2): 그날 예약 = Workers AI 상한(80)이면 Groq 실패 뒤 Workers AI는 예산 거절로 건너뛰고 OpenRouter가 답한다 — Workers AI 호출·카운터 0, 응답 budget은 실효 질문 상한(35)
+{
+  event: 'llm',
+  provider: 'groq',
+  model: 'openai/gpt-oss-120b',
+  depth: 0,
+  ok: false,
+  httpStatus: 400,
+  kind: 'http400_json_validate_failed',
+  ms: 0,
+  retryAfterS: null,
+  gatewayCache: null,
+  shape: null,
+  viaGateway: null,
+  msg: 'groq 400 json_validate_failed'
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 평가 배치 예약(설계서 v0.1.54 §6.2): 그날 예약 = Workers AI 상한(80)이면 Groq 실패 뒤 Workers AI는 예산 거절로 건너뛰고 OpenRouter가 답한다 — Workers AI 호출·카운터 0, 응답 budget은 실효 질문 상한(35)
+{
+  event: 'gateway_direct',
+  provider: 'openrouter',
+  cause: 'threw',
+  httpStatus: null,
+  msg: 'AiGateway (test)'
+}
+
+stdout | test/ask.test.ts > POST /api/v1/me/ask > 평가 배치 예약(설계서 v0.1.54 §6.2): 그날 예약 = Workers AI 상한(80)이면 Groq 실패 뒤 Workers AI는 예산 거절로 건너뛰고 OpenRouter가 답한다 — Workers AI 호출·카운터 0, 응답 budget은 실효 질문 상한(35)
+{
+  event: 'llm',
+  provider: 'openrouter',
+  model: 'openrouter/free',
+  depth: 2,
+  ok: true,
+  httpStatus: null,
+  kind: null,
+  ms: 0,
+  retryAfterS: null,
+  gatewayCache: null,
+  shape: null,
+  viaGateway: null,
+  msg: null
+}
+
+stdout | test/ask.test.ts > POST /api/v1/me/ask > 평가 배치 예약(설계서 v0.1.54 §6.2): 그날 예약 = Workers AI 상한(80)이면 Groq 실패 뒤 Workers AI는 예산 거절로 건너뛰고 OpenRouter가 답한다 — Workers AI 호출·카운터 0, 응답 budget은 실효 질문 상한(35)
+{
+  event: 'ask',
+  status: 200,
+  outcome: 'refused',
+  refused: true,
+  reason: 'OUT_OF_SCOPE',
+  groundingStatus: 'NONE',
+  provider: 'openrouter',
+  model: 'openrouter/free',
+  fallbackDepth: 2,
+  llmCalls: 1,
+  cacheHit: false,
+  latencyMs: 5,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: true,
+  tools: [],
+  violations: { g1: 0, g4: 0, g5: 0, g6: 0 },
+  answerId: '6a416b7c-6abd-4ad6-8195-ffed4b52f317'
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 저하 ②(설계서 v0.1.34): Groq 429 → Workers AI 실패면 503 PROVIDER_ERROR + answerId·budget, answer_log 거부 행(마지막 시도), stat:refuse·stat:err
+{ event: 'rules_unavailable', msg: '4006: neurons (test)' }
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 저하 ②(설계서 v0.1.34): Groq 429 → Workers AI 실패면 503 PROVIDER_ERROR + answerId·budget, answer_log 거부 행(마지막 시도), stat:refuse·stat:err
+{
+  event: 'gateway_direct',
+  provider: 'groq',
+  cause: 'threw',
+  httpStatus: null,
+  msg: 'AiGateway (test)'
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 저하 ②(설계서 v0.1.34): Groq 429 → Workers AI 실패면 503 PROVIDER_ERROR + answerId·budget, answer_log 거부 행(마지막 시도), stat:refuse·stat:err
+{
+  event: 'llm',
+  provider: 'groq',
+  model: 'openai/gpt-oss-120b',
+  depth: 0,
+  ok: false,
+  httpStatus: 429,
+  kind: 'rate_limit',
+  ms: 0,
+  retryAfterS: 7,
+  gatewayCache: null,
+  shape: null,
+  viaGateway: null,
+  msg: 'groq 429'
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 저하 ②(설계서 v0.1.34): Groq 429 → Workers AI 실패면 503 PROVIDER_ERROR + answerId·budget, answer_log 거부 행(마지막 시도), stat:refuse·stat:err
+{
+  event: 'llm',
+  provider: 'workers-ai',
+  model: '@cf/openai/gpt-oss-120b',
+  depth: 1,
+  ok: false,
+  httpStatus: 502,
+  kind: 'ai_5006',
+  ms: 0,
+  retryAfterS: null,
+  gatewayCache: null,
+  shape: null,
+  viaGateway: null,
+  msg: "workers-ai: 5006: Error: oneOf at '/' not met (test)"
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 저하 ②(설계서 v0.1.34): Groq 429 → Workers AI 실패면 503 PROVIDER_ERROR + answerId·budget, answer_log 거부 행(마지막 시도), stat:refuse·stat:err
+{
+  event: 'ask',
+  status: 503,
+  outcome: 'provider_error',
+  refused: true,
+  reason: 'PROVIDER_ERROR',
+  groundingStatus: 'NONE',
+  provider: 'workers-ai',
+  model: '@cf/openai/gpt-oss-120b',
+  fallbackDepth: 1,
+  llmCalls: 1,
+  cacheHit: false,
+  latencyMs: 4,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: false,
+  tools: [],
+  violations: { g1: 0, g4: 0, g5: 0, g6: 0 },
+  answerId: 'b968b8b8-3083-40bd-ae86-bd3ffd22b117'
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 저하 ①: 전역 예산(min(BUDGET_GLOBAL, floor(공급자 호출 합 ÷ 2)) — floor(150/2) = 75)에 닿아도 429 BUDGET
+{
+  event: 'ask',
+  status: 429,
+  outcome: 'budget',
+  refused: true,
+  reason: 'BUDGET',
+  groundingStatus: 'NONE',
+  provider: 'none',
+  model: 'none',
+  fallbackDepth: 0,
+  llmCalls: 0,
+  cacheHit: false,
+  latencyMs: 3,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: false,
+  tools: [],
+  violations: { g1: 0, g4: 0, g5: 0, g6: 0 },
+  answerId: '503e3a24-b5e4-450c-add6-90f4d6972e3e'
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > 저하 ①: 시도할 공급자가 모두 오늘 상한이면(Groq·Workers AI·OpenRouter 소진) LLM 없이 429 BUDGET — 공급자 카운터는 그대로
+{
+  event: 'ask',
+  status: 429,
+  outcome: 'budget',
+  refused: true,
+  reason: 'BUDGET',
+  groundingStatus: 'NONE',
+  provider: 'none',
+  model: 'none',
+  fallbackDepth: 0,
+  llmCalls: 0,
+  cacheHit: false,
+  latencyMs: 2,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: false,
+  tools: [],
+  violations: { g1: 0, g4: 0, g5: 0, g6: 0 },
+  answerId: '757541ef-9396-45b4-b3fa-ec9dcc7ca09c'
+}
+
+stderr | test/ask.test.ts > POST /api/v1/me/ask > PHASES Phase 5 항목 7: 소진 뒤에도 설명·명세 API는 200(저하 모드는 자유 질문만), /me 남은 질문 0·DEGRADED
+{
+  event: 'ask',
+  status: 429,
+  outcome: 'budget',
+  refused: true,
+  reason: 'BUDGET',
+  groundingStatus: 'NONE',
+  provider: 'none',
+  model: 'none',
+  fallbackDepth: 0,
+  llmCalls: 0,
+  cacheHit: false,
+  latencyMs: 2,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: false,
+  tools: [],
+  violations: { g1: 0, g4: 0, g5: 0, g6: 0 },
+  answerId: '8ef4f48d-a599-4459-bc38-43cb51715a49'
+}
+
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > 레이트 리밋(설계서 v0.1.29 §7): 이 IP의 이번 분이 3이면 429 RATE_LIMITED + Retry-After, answer_log·예산은 그대로 13ms
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > v0.1.49: Groq 400 json_validate_failed → Workers AI가 답한다 — answer_log fallback_depth 1, 공급자 호출 예산은 둘 다 차감(stat:err는 지금처럼 모두 실패했을 때만) 16ms
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > 평가 배치 예약(설계서 v0.1.54 §6.2): 그날 예약 = Workers AI 상한(80)이면 Groq 실패 뒤 Workers AI는 예산 거절로 건너뛰고 OpenRouter가 답한다 — Workers AI 호출·카운터 0, 응답 budget은 실효 질문 상한(35) 16ms
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > 저하 ②(설계서 v0.1.34): Groq 429 → Workers AI 실패면 503 PROVIDER_ERROR + answerId·budget, answer_log 거부 행(마지막 시도), stat:refuse·stat:err 18ms
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > 저하 ①: 전역 예산(min(BUDGET_GLOBAL, floor(공급자 호출 합 ÷ 2)) — floor(150/2) = 75)에 닿아도 429 BUDGET 15ms
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > 저하 ①: 시도할 공급자가 모두 오늘 상한이면(Groq·Workers AI·OpenRouter 소진) LLM 없이 429 BUDGET — 공급자 카운터는 그대로 14ms
+stderr | test/ask.test.ts > GET /api/v1/answers/{id} > 자기 답변만 재현, 남의 답변·형식 틀린 id는 404
+{
+  event: 'ask',
+  status: 429,
+  outcome: 'budget',
+  refused: true,
+  reason: 'BUDGET',
+  groundingStatus: 'NONE',
+  provider: 'none',
+  model: 'none',
+  fallbackDepth: 0,
+  llmCalls: 0,
+  cacheHit: false,
+  latencyMs: 4,
+  promptVersion: 'answer/v3',
+  streamHash: 'eeeeeeeeeeee',
+  rulesUnavailable: false,
+  tools: [],
+  violations: { g1: 0, g4: 0, g5: 0, g6: 0 },
+  answerId: 'bbc08188-17d2-44a7-a483-c2c587030668'
+}
+
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > PHASES Phase 5 항목 7: 소진 뒤에도 설명·명세 API는 200(저하 모드는 자유 질문만), /me 남은 질문 0·DEGRADED 20ms
+ ✓ test/ask.test.ts > POST /api/v1/me/ask > retryAfterSeconds = 다음 00:00 UTC까지 9ms
+ ✓ test/ask.test.ts > GET /api/v1/answers/{id} > 자기 답변만 재현, 남의 답변·형식 틀린 id는 404 17ms
+ ✓ test/ask.test.ts > GET /api/v1/answers/{id} > 재현(LLM 없음): 정규화 질문, 툴은 저장된 인자로 다시 실행해 결과·resultHash 일치, 청크는 agent 본문만 14ms
+
+ Test Files  2 passed (2)
+      Tests  33 passed (33)
+   Start at  12:23:15
+   Duration  1.16s (transform 466ms, setup 497ms, import 658ms, tests 330ms, environment 1ms)
+
+$ cd web && NO_COLOR=1 pnpm exec vitest run --reporter=verbose test/budget.test.tsx
+
+ RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a98b31d663590515d/web
+
+ ✓ test/budget.test.tsx > 화면 6 예산·관측 > 경로 /budget(공개 — 세션 없이), 설계사 선택에서 링크 5ms
+ ✓ test/budget.test.tsx > 화면 6 예산·관측 > 오늘: 질문·호출 열을 나눠(설계서 v0.1.33) — 전체 질문 12/35·전체 호출 23/70·공급자는 호출 열만, Workers AI 0이면 배치 중 안내, 막대 길이 = 사용/상한 3ms
+ ✓ test/budget.test.tsx > 화면 6 예산·관측 > 평가 배치 예약(설계서 v0.1.54): Workers AI 줄 옆에 "평가 배치 예약 N"(상한은 API가 뺀 실효 상한 그대로), 예약 0이거나 칸이 없으면 안 보인다 8ms
+ ✓ test/budget.test.tsx > 화면 6 예산·관측 > 7일 표·폴백 깊이(합 대비)·캐시 적중·거부 사유(영문 코드 없이)·저하 3ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  12:23:16
+   Duration  222ms (transform 74ms, setup 0ms, import 110ms, tests 19ms, environment 0ms)
+
