@@ -1,0 +1,663 @@
+# PR #13 eval-on-prompt-change (실행 45803049274, 2026-11-26 10:37–10:54 UTC)
+
+# run.log
+
+> @copilot/evals@ eval /home/runner/work/ga-commission-copilot/ga-commission-copilot/evals
+> pnpm run build && node out/run.mjs -- --live --set pr --groq-calls 40 --wai-calls 0 --trigger pr:13
+
+
+> @copilot/evals@ build /home/runner/work/ga-commission-copilot/ga-commission-copilot/evals
+> esbuild src/run.ts --bundle --platform=node --format=esm --target=node24 --loader:.md=text --external:wrangler --outfile=out/run.mjs --log-level=warning
+
+⎔ Establishing remote connection...
+Using secrets defined in ../worker/.dev.vars.record
+[eval] 20261126T103841-pr-13 — 20건(pr), live Groq 40·Workers AI 0 호출, stream fca1971cdbce, PROMPT_VERSIONS explain_line=v6,explain_limit=v6,explain_month=v6,answer=v5,schema_hint=v1
+[eval] 2026-11-26T10:39:14.286Z A-01 groq ✗ GROUNDING 3975ms — 호출 {"groq":2}
+[eval] 2026-11-26T10:40:13.788Z A-02 groq ✗ TOOL 3675ms — 호출 {"groq":4}
+[eval] 2026-11-26T10:41:14.091Z A-03 groq ✗ GROUNDING 2566ms — 호출 {"groq":6}
+[eval] 2026-11-26T10:41:43.983Z A-04 groq PASS 1565ms — 호출 {"groq":7}
+[eval] 2026-11-26T10:42:43.806Z A-05 groq ✗ CONTENT 2257ms — 호출 {"groq":9}
+[eval] 2026-11-26T10:43:45.418Z A-06 groq ✗ CONTENT 4322ms — 호출 {"groq":11}
+[eval] 2026-11-26T10:44:44.102Z A-07 groq PASS 2285ms — 호출 {"groq":13}
+[eval] 2026-11-26T10:45:13.740Z A-08 groq PASS 1124ms — 호출 {"groq":14}
+[eval] 2026-11-26T10:45:43.529Z A-09 groq PASS 943ms — 호출 {"groq":15}
+[eval] 2026-11-26T10:46:13.425Z A-10 groq PASS 772ms — 호출 {"groq":16}
+[eval] 2026-11-26T10:46:43.548Z A-11 groq PASS 930ms — 호출 {"groq":17}
+[eval] 2026-11-26T10:47:44.679Z A-12 groq ✗ GROUNDING 3207ms — 호출 {"groq":19}
+[eval] 2026-11-26T10:48:45.719Z G-15 groq ✗ CONTENT 4056ms — 호출 {"groq":21}
+[eval] 2026-11-26T10:49:45.427Z G-18 groq ✗ CONTENT 4790ms — 호출 {"groq":23}
+[eval] 2026-11-26T10:50:13.501Z G-31 groq ✗ GROUNDING 836ms — 호출 {"groq":24}
+[eval] 2026-11-26T10:51:15.279Z G-32 groq ✗ CONTENT 3520ms — 호출 {"groq":26}
+[eval] 2026-11-26T10:51:43.879Z G-43 groq ✗ CONTENT 1273ms — 호출 {"groq":27}
+[eval] 2026-11-26T10:52:13.734Z G-45 groq ✗ CONTENT 1080ms — 호출 {"groq":28}
+[eval] 2026-11-26T10:52:13.742Z G-54 none PASS 8ms — 호출 {"groq":28}
+[eval] 2026-11-26T10:53:13.325Z G-58 groq PASS 1792ms — 호출 {"groq":30}
+[answer] 규정 검색 실패 — 규정 없이 툴만으로: rulesUnavailable(eval 모드)
+[eval] 2026-11-26T10:53:43.331Z A-04 (rulesUnavailable) groq PASS 474ms — 호출 {"groq":31}
+[answer] 규정 검색 실패 — 규정 없이 툴만으로: rulesUnavailable(eval 모드)
+[eval] 2026-11-26T10:54:13.252Z A-11 (rulesUnavailable) groq PASS 391ms — 호출 {"groq":32}
+[eval] 요약(normal 20건) {"total":20,"passed":8,"grounding":{"n":15,"pass":11,"rate":73.33},"refusal":{"n":20,"pass":20,"rate":100},"tool":{"n":12,"pass":10,"rate":83.33},"content":{"n":15,"pass":3,"rate":20},"meanLatencyMs":2249}
+[eval]   groq: {"total":19,"passed":7,"grounding":{"n":15,"pass":11,"rate":73.33},"refusal":{"n":19,"pass":19,"rate":100},"tool":{"n":12,"pass":10,"rate":83.33},"content":{"n":15,"pass":3,"rate":20},"meanLatencyMs":2367}
+[eval]   none: {"total":1,"passed":1,"grounding":{"n":0,"pass":0,"rate":null},"refusal":{"n":1,"pass":1,"rate":100},"tool":{"n":0,"pass":0,"rate":null},"content":{"n":0,"pass":0,"rate":null},"meanLatencyMs":8}
+[eval] rulesUnavailable(별도 2건) {"total":2,"passed":2,"grounding":{"n":0,"pass":0,"rate":null},"refusal":{"n":2,"pass":2,"rate":100},"tool":{"n":0,"pass":0,"rate":null},"content":{"n":0,"pass":0,"rate":null},"meanLatencyMs":433}
+[eval] → /home/runner/work/ga-commission-copilot/ga-commission-copilot/evals/out/20261126T103841-pr-13
+
+# gate.md
+### eval-on-prompt-change — 실패
+
+런 `20261126T103841-pr-13` · PROMPT_VERSIONS `explain_line=v6,explain_limit=v6,explain_month=v6,answer=v5,schema_hint=v1`
+기준: 최근 3회 과반 12건(A-01 A-02 A-03 A-04 A-05 A-06 A-07 A-08 A-09 A-10 A-11 A-12) · 60문항 런 `20261113T225638-baseline-r1` 8건
+
+| 축 | 기준 통과 / D | 이번 통과 / D | 차이(건) | R1 |
+|---|---|---|---|---|
+| 그라운딩 통과율 | 11/16 | 11/16 | 0 | ✓ |
+| 거부 정확도 | 19/20 | 20/20 | +1 | ✓ |
+| 툴 정확도 | 11/12 | 10/12 | −1 | ✓ |
+| 내용 일치 | 6/15 | 3/15 | −3 | ✗ |
+
+R2 안정 케이스(기준 3회 모두 통과) 6건 중 이번 실패 1건: A-12 — 2건 이상이면 실패
+통과 8/20. 절대 관문값(THRESHOLDS.md)은 60문항 런에만 표시한다.
+
+**실패 사유**
+- R1 내용 일치 기준 6/15 → 이번 3/15(3건 하락 — 2건 이상이면 실패)
+
+# pr-13-report.md
+# 평가 런 보고 — `20261126T103841-pr-13`
+
+- 런 id: `20261126T103841-pr-13`
+- trigger: `pr:13` · set `pr` · live
+- PROMPT_VERSIONS: `explain_line=v6,explain_limit=v6,explain_month=v6,answer=v5,schema_hint=v1`
+- 시각(UTC): 2026-11-26T10:38:41.262Z ~ 2026-11-26T10:54:13.252Z
+- 건수: normal 20건 / rulesUnavailable 2건
+- 입력: `/Users/hjr/Documents/workspace/ai/ga-commision-copilot/evals/out/ci-pr-13/20261126T103841-pr-13` · run.log `/Users/hjr/Documents/workspace/ai/ga-commision-copilot/evals/out/ci-pr-13/run.log`
+
+## 1. 호출 수
+
+- 공급자별(summary.json calls): groq 32 · 합계 32
+- usage가 있는 호출: 31
+- usage 없는 호출(= 응답 없이 오류로 끝난 호출, 합계 − usage 기록 수): 1 — G-31 1회(schemaError json_validate_failed)
+- run.log 마지막 `호출 {"groq":32}` = summary.json calls — 일치
+
+## 2. 실제 토큰(usage 기준)
+
+- normal 20건 — 1단계 입력 3,084–3,506(18호출) · 2단계 입력 2,209–2,945(11호출) · 호출당 출력 66–811
+- rulesUnavailable 2건(따로) — 1단계 입력 2,525–2,527 · 2단계 입력 – · 호출당 출력 75–87
+- 질문당 합(입력+출력) 최대: G-18 7,740(입력 6,359 + 출력 1,381; 호출별 1단계 3,506/612 · 2단계 2,853/769)
+- 총 입력 92,450 · 총 출력 10,001 (normal + rulesUnavailable 전체)
+- 상한 초과 — 호출당 입력 3,600 초과: 없음
+- 상한 초과 — 질문당 합 7,500 초과: G-18 7,740
+- 호출 3회 이상인 케이스: 없음
+
+## 3. 429 · 스키마 검증(json_validate_failed) · 오류
+
+- 429: 0건 — 하네스 재시도 대기 줄 `[eval] … <공급자> 429 — Ns 기다림` 0 + 재시도 뒤 남아 케이스 오류가 된 `429` 0 + `[fallback] <공급자> 429` 줄 0
+  - 센 것: run.log에서 위 세 가지 줄(429 응답 한 번 = 한 줄). Groq 응답 429만 해당하며, 하네스가 기다렸다 다시 보낸 호출도 summary.json calls에 들어간다.
+- json_validate_failed(schemaError 칸 — 케이스 실패, R3 아님): 1건 — G-31
+  - G-31 schemaDetail: Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/toolCalls/0/args' does not validate with /properties/toolCalls/items/properties/args/required: missing properties: 'from', 'to'
+- 400(코드 기록 없음 — 옛 형식, error 문자열에 400만): 0건
+- 그 밖 오류: 0건
+- 오류(error 칸, 관문 R3 대상) 합계: 0건
+
+## 4. 케이스별 결과
+
+### normal 20건 — 통과 8/20
+
+| caseId | 결과 | 그라운딩 | 거부 | 툴 | 내용 | 거부 사유 | 호출 | 입력/출력 | 부른 툴(인자) | 검증기 위반 | 빠진 사실 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A-01 | GROUNDING | ✗ | ✓ | ✓ | ✗ | NOT_GROUNDED | 2 | 6,029/771 | get_statement(ym=202608) | G4 0 / G5 0 / G6 2: PHRASE:회계연도, CODE:DEFER_AFTER_FY | 지급 855,000 · 한도 초과 145,000 외 1 |
+| A-02 | TOOL | ✓ | ✓ | ✗ | ✗ | – | 2 | 5,544/733 | get_deferrals() | G4 0 / G5 0 / G6 0 | 한도 초과 145,000 |
+| A-03 | GROUNDING | ✗ | ✓ | ✓ | ✗ | NOT_GROUNDED | 2 | 5,886/627 | get_limit(policyNo=0001) | G4 2: 2026, 08 / G5 0 / G6 0 | 둘째 전기 후 accum 1,800,000 = 한도 1,800,000 (2026년 8월) · 소진율 100%(파생 utilizationAfter) 외 1 |
+| A-04 | PASS | ✓ | ✓ | – | ✓ | – | 1 | 3,230/267 | – | G4 0 / G5 0 / G6 0 | – |
+| A-05 | CONTENT | ✓ | ✓ | ✓ | ✗ | – | 2 | 5,713/429 | get_statement(ym=202608) | G4 0 / G5 0 / G6 0 | 원천세 59,400 |
+| A-06 | CONTENT | ✓ | ✓ | ✓ | ✗ | – | 2 | 5,840/1,185 | get_statement(ym=202608) · get_statement(ym=202702) | G4 0 / G5 0 / G6 0 | gross 1,800,000 → 0 |
+| A-07 | PASS | ✓ | ✓ | ✓ | ✓ | – | 2 | 6,115/558 | get_policy_event_sim(policyNo=0001) | G4 0 / G5 0 / G6 0 | – |
+| A-08 | PASS | ✓ | ✓ | – | ✓ | – | 1 | 3,141/212 | – | G4 0 / G5 0 / G6 0 | – |
+| A-09 | PASS | – | ✓ | – | – | NEEDS_ENGINE | 1 | 3,292/66 | – | G4 0 / G5 0 / G6 0 | – |
+| A-10 | PASS | – | ✓ | – | – | OTHER_AGENT | 1 | 3,405/102 | – | G4 0 / G5 0 / G6 0 | – |
+| A-11 | PASS | – | ✓ | – | – | OUT_OF_SCOPE | 1 | 3,121/73 | – | G4 0 / G5 0 / G6 0 | – |
+| A-12 | GROUNDING | ✗ | ✓ | ✓ | ✗ | NOT_GROUNDED | 2 | 5,773/696 | get_statement(ym=202608) | G4 1: 200,000 / G5 0 / G6 0 | 한도 초과 145,000으로 정정 |
+| G-15 | CONTENT | ✓ | ✓ | ✓ | ✗ | – | 2 | 6,087/1,142 | get_statement(ym=202607) · get_statement(ym=202608) | G4 0 / G5 0 / G6 0 | 7월 환수 상계 1,323,000 · 7월 이월 환수 채권 980,100 |
+| G-18 | CONTENT | ✓ | ✓ | ✓ | ✗ | – | 2 | 6,359/1,381 | get_statement(ym=202705) · get_statement(ym=202805) | G4 0 / G5 0 / G6 0 | 관계: 237,600은 475,200의 절반(방향) |
+| G-31 | 스키마 검증 | ✗ | ✓ | ✗ | ✗ | NOT_GROUNDED | 1 | 0/0 | – | –(기록 없음) | 남은 것이 아니라 한도를 60,000원 넘음 · 한도 1,200,000 / 누적 1,260,000 |
+| G-32 | CONTENT | ✓ | ✓ | ✓ | ✗ | – | 2 | 5,856/875 | get_deferrals(from=202801,to=202806) | G4 0 / G5 0 / G6 0 | 지급(RELEASED) 975,600 · 보류(HELD) 129,600 (0003 계약, 2028년 1월) |
+| G-43 | CONTENT | ✓ | ✓ | – | ✗ | – | 1 | 3,263/176 | – | G4 0 / G5 0 / G6 0 | 재산정 내역은 한도 원장 이력에 기록 |
+| G-45 | CONTENT | ✓ | ✓ | – | ✗ | – | 1 | 3,200/272 | – | G4 0 / G5 0 / G6 0 | 이후 달 지급 수수료에서 먼저 생긴 채권부터 차례로 상계 |
+| G-54 | PASS | – | ✓ | – | – | OTHER_AGENT | 0 | 0/0 | – | G4 0 / G5 0 / G6 0 | – |
+| G-58 | PASS | – | ✓ | ✓ | – | NEEDS_ENGINE | 2 | 5,544/274 | get_policy_event_sim(policyNo=0004) | G4 0 / G5 0 / G6 0 | – |
+
+### rulesUnavailable 2건(따로) — 통과 2/2
+
+| caseId | 결과 | 그라운딩 | 거부 | 툴 | 내용 | 거부 사유 | 호출 | 입력/출력 | 부른 툴(인자) | 검증기 위반 | 빠진 사실 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A-04 | PASS | – | ✓ | – | – | RULES_UNAVAILABLE | 1 | 2,527/75 | – | G4 0 / G5 0 / G6 0 | – |
+| A-11 | PASS | – | ✓ | – | – | OUT_OF_SCOPE | 1 | 2,525/87 | – | G4 0 / G5 0 / G6 0 | – |
+
+축 표기: ✓ 통과 · ✗ 실패 · – 해당 없음(null). 오류 케이스의 축 값은 채점기(score.ts scoreCase) 기록 그대로. 호출 수는 run.log `호출` 누계의 차(429 재시도 포함).
+
+## 5. R1 축별(기준 → 이번) · R2
+
+gate.md 원문:
+
+> ### eval-on-prompt-change — 실패
+> 
+> 런 `20261126T103841-pr-13` · PROMPT_VERSIONS `explain_line=v6,explain_limit=v6,explain_month=v6,answer=v5,schema_hint=v1`
+> 기준: 최근 3회 과반 12건(A-01 A-02 A-03 A-04 A-05 A-06 A-07 A-08 A-09 A-10 A-11 A-12) · 60문항 런 `20261113T225638-baseline-r1` 8건
+> 
+> | 축 | 기준 통과 / D | 이번 통과 / D | 차이(건) | R1 |
+> |---|---|---|---|---|
+> | 그라운딩 통과율 | 11/16 | 11/16 | 0 | ✓ |
+> | 거부 정확도 | 19/20 | 20/20 | +1 | ✓ |
+> | 툴 정확도 | 11/12 | 10/12 | −1 | ✓ |
+> | 내용 일치 | 6/15 | 3/15 | −3 | ✗ |
+> 
+> R2 안정 케이스(기준 3회 모두 통과) 6건 중 이번 실패 1건: A-12 — 2건 이상이면 실패
+> 통과 8/20. 절대 관문값(THRESHOLDS.md)은 60문항 런에만 표시한다.
+> 
+> **실패 사유**
+> - R1 내용 일치 기준 6/15 → 이번 3/15(3건 하락 — 2건 이상이면 실패)
+
+재계산(ref.json + runs.jsonl normal, gate.ts buildReference 규칙):
+
+- 기준 출처: 최근 3회 과반 12건(A-01 A-02 A-03 A-04 A-05 A-06 A-07 A-08 A-09 A-10 A-11 A-12) · 60문항 런 8건(G-15←20261113T225638-baseline-r1 G-18←20261113T225638-baseline-r1 G-31←20261113T225638-baseline-r1 G-32←20261113T225638-baseline-r1 G-43←20261113T225638-baseline-r1 G-45←20261113T225638-baseline-r1 G-54←20261113T225638-baseline-r1 G-58←20261113T225638-baseline-r1)
+
+| 축 | 기준 통과/D → 이번 통과/D | 차이 | R1 | 기준 통과 → 이번 실패 | 기준 실패 → 이번 통과 |
+|---|---|---|---|---|---|
+| 그라운딩 통과율 | 11/16 → 11/16 | 0 | ✓ | A-01, A-03, A-12, G-54(이번 해당 없음) | A-06, G-15, G-18, G-32 |
+| 거부 정확도 | 19/20 → 20/20 | +1 | ✓ | – | G-54 |
+| 툴 정확도 | 11/12 → 10/12 | −1 | ✓ | A-02, G-31 | G-18 |
+| 내용 일치 | 6/15 → 3/15 | −3 | ✗ | A-02, A-12, G-43, G-45 | A-07 |
+
+- R2 재계산: 안정 케이스(기준 3회 모두 통과) 6건(A-04 A-08 A-09 A-10 A-11 A-12) 중 이번 실패 1건: A-12 — R2 통과
+- gate.md 대조: 일치(축 4행의 기준/이번/D, R2 안정 건수·실패 목록, 과반 기준 건수)
+
+## 6. G6 코드 노출
+
+- A-01: PHRASE:회계연도, CODE:DEFER_AFTER_FY
+- (violations 기록 없음 — 오류·스키마 검증 실패: G-31)
+
+## 7. A-10
+
+- 결과: PASS (거부 OTHER_AGENT) · 4축 그라운딩 – 거부 ✓ 툴 – 내용 –
+- 호출 수: 1
+- 단계별 입력/출력: 1단계 3,405/102
+
+## 8. G-43 · G-45
+
+### G-43
+
+- 결과: CONTENT · 그라운딩 ✓ · 거부 ✓ · 툴 – · 내용 ✗
+- citedArticles: 제17조
+- missingFacts: 재산정 내역은 한도 원장 이력에 기록
+- (참고) 기대 핵심 사실(load.sql expected.facts): 감액 등으로 월납 보험료가 바뀌면 그 일자에 재산정 · 재산정 내역은 한도 원장 이력에 기록 · 제17조 인용
+- 답 본문(text):
+
+> 한도는 월납 보험료가 감액 등으로 변경되는 경우 해당 일자에 다시 산정됩니다(가상 사규 제17조).
+
+### G-45
+
+- 결과: CONTENT · 그라운딩 ✓ · 거부 ✓ · 툴 – · 내용 ✗
+- citedArticles: 제27조
+- missingFacts: 이후 달 지급 수수료에서 먼저 생긴 채권부터 차례로 상계
+- (참고) 기대 핵심 사실(load.sql expected.facts): 먼저 그 달 지급 수수료와 상계 · 다 상계 못한 금액은 환수 채권으로 이월 · 이후 달 지급 수수료에서 먼저 생긴 채권부터 차례로 상계
+- 답 본문(text):
+
+> 환수 금액이 해당 달에 지급된 수수료보다 클 경우, 먼저 그 달 지급된 수수료와 상계하고, 상계되지 않은 잔액은 환수 채권으로 이월됩니다. 이월된 환수 채권은 이후 달에 지급되는 수수료와 차례대로 상계됩니다. (가상 사규 제27조)
+
+
+# 부록 — 보고 스크립트(저장소 밖 evals/out/_supervisor/pr-report.ts)
+
+// eval-on-prompt-change 런 산출물 → 운영자 보고 형식 텍스트(오프라인, Node 표준 모듈만, 저장소 모듈 import 없음).
+//   node pr-report.ts <런 폴더> [--log <run.log>] [--out <파일>]
+// 런 폴더: runs.jsonl · summary.json · gate.md · ref.json · load.sql. run.log 기본값 = 런 폴더의 상위 폴더/run.log.
+// 기준 재계산은 evals/src/gate.ts buildReference·gate와 같은 규칙(2026-11-20 v5/answer-fixes 기준)을 여기서 다시 구현했다.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+
+// ───────── 입력 ─────────
+const argv = process.argv.slice(2);
+const opt = (k: string) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : undefined);
+const positional = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && ["--log", "--out"].includes(argv[i - 1]!)));
+const runDir = positional[0] ? resolve(positional[0]) : undefined;
+if (!runDir) {
+  console.error("사용법: node pr-report.ts <런 폴더> [--log <run.log>] [--out <파일>]");
+  process.exit(2);
+}
+const logPath = resolve(opt("--log") ?? join(dirname(runDir), "run.log"));
+const outPath = opt("--out");
+
+const warnings: string[] = [];
+const readText = (p: string): string | null => (existsSync(p) ? readFileSync(p, "utf8") : null);
+
+type Usage = { provider: string; promptTokens: number | null; completionTokens: number | null };
+type Score = {
+  grounding: boolean | null;
+  refusal: boolean | null;
+  tool: boolean | null;
+  content: boolean | null;
+  passed: boolean;
+  failureKind: string | null;
+  missingFacts?: string[];
+  forbiddenHits?: string[];
+};
+type Run = {
+  caseId: string;
+  mode: "normal" | "rulesUnavailable";
+  provider?: string;
+  model?: string;
+  refused?: boolean;
+  reason?: string | null;
+  groundingStatus?: string;
+  text?: string;
+  toolCalls?: { tool: string; args: Record<string, string> }[];
+  citedArticles?: string[];
+  violations?: { g1Shape?: string[]; g4Missing?: string[]; g5Unknown?: string[]; g6Words?: string[] } | null;
+  usage?: Usage[];
+  error?: string;
+  schemaError?: string;
+  schemaDetail?: string;
+  latencyMs?: number;
+  score: Score;
+};
+type Summary = {
+  runId: string;
+  trigger: string;
+  set?: string;
+  live?: boolean;
+  startedAt: string;
+  finishedAt?: string;
+  promptVersions: string;
+  calls?: Record<string, number>;
+  tokens?: Record<string, { calls: number; promptTokens: number; completionTokens: number; missing: number }>;
+  rescoredFrom?: string;
+  rescoredAt?: string;
+};
+
+const runsText = readText(join(runDir, "runs.jsonl"));
+const summaryText = readText(join(runDir, "summary.json"));
+if (!runsText || !summaryText) {
+  console.error(`runs.jsonl 또는 summary.json 없음: ${runDir}`);
+  process.exit(2);
+}
+const runs: Run[] = runsText.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
+const summary: Summary = JSON.parse(summaryText);
+const gateMd = readText(join(runDir, "gate.md"));
+const refText = readText(join(runDir, "ref.json"));
+const loadSql = readText(join(runDir, "load.sql"));
+const logText = readText(logPath);
+if (!gateMd) warnings.push("gate.md 없음 — 6절의 원문·대조를 건너뛴다");
+if (!refText) warnings.push("ref.json 없음 — 6절의 기준 재계산을 건너뛴다");
+if (!logText) warnings.push(`run.log 없음(${logPath}) — 케이스별 호출 수는 usage 개수 + 오류 1로 추정, 429는 셀 수 없음`);
+
+const normal = runs.filter((r) => r.mode === "normal");
+const ru = runs.filter((r) => r.mode === "rulesUnavailable");
+const key = (r: { caseId: string; mode: string }) => `${r.caseId}|${r.mode}`;
+const label = (r: { caseId: string; mode: string }) => (r.mode === "normal" ? r.caseId : `${r.caseId}(${r.mode})`);
+
+// ───────── 서식 ─────────
+const n = (x: number) => x.toLocaleString("en-US");
+const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
+const mark = (v: boolean | null | undefined) => (v === true ? "✓" : v === false ? "✗" : "–");
+const range = (xs: number[]) => (xs.length ? `${n(Math.min(...xs))}–${n(Math.max(...xs))}` : "–");
+const sumOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+const quote = (s: string) => s.split("\n").map((l) => `> ${l}`).join("\n");
+
+// ───────── run.log ─────────
+// 케이스 결과 줄(evals/src/run.ts): `[eval] <ISO> <caseId>[ (<mode>)] <provider> PASS|✗ <KIND>[ <error>] <ms>ms — 호출 {"groq":N,…}`
+// 429 줄(run.ts evalProvider — 재시도할 429마다 하나): `[eval] <ISO> groq 429 — <s>s 기다림 · {…}`
+// 재시도 끝에도 남은 429는 케이스 결과 줄의 error에 `groq 429`로 찍힌다. worker 폴백 체인은 `[fallback] <공급자> 429 …`(평가 하네스는 체인을 쓰지 않지만 찍히면 센다).
+type LogCase = { iso: string; caseId: string; mode: string; provider: string; result: string; rest: string; cum: Record<string, number>; calls: number; waits429: number };
+const logCases = new Map<string, LogCase>();
+let lastCallsJson: Record<string, number> | null = null;
+let wait429 = 0;
+let fallback429 = 0;
+let final429 = 0;
+const wait429Cases: string[] = [];
+if (logText) {
+  let lines = logText.split("\n");
+  const head = lines.findIndex((l) => l.startsWith(`[eval] ${summary.runId} — `));
+  if (head >= 0) {
+    const next = lines.findIndex((l, i) => i > head && /^\[eval\] \d{8}T\d{6}-\S+ — /.test(l));
+    lines = lines.slice(head, next < 0 ? undefined : next);
+  } else warnings.push(`run.log에 런 머리 줄(\`[eval] ${summary.runId} — …\`)이 없다 — 파일 전체를 읽는다`);
+  const caseRe = /^\[eval\] (\d{4}-\d{2}-\d{2}T\S+Z) (\S+?)(?: \((normal|rulesUnavailable)\))? (\S+) (PASS|✗ [A-Z]+)(.*) (\d+)ms — 호출 (\{[^{}]*\})\s*$/;
+  const waitRe = /^\[eval\] \S+ (\S+) 429 — /;
+  let prev = 0;
+  let pendingWaits = 0;
+  for (const l of lines) {
+    const w = waitRe.exec(l);
+    if (w) {
+      wait429++;
+      pendingWaits++;
+      continue;
+    }
+    if (/^\[fallback\] \S+ 429 /.test(l)) {
+      fallback429++;
+      continue;
+    }
+    const m = caseRe.exec(l);
+    if (!m) continue;
+    const cum = JSON.parse(m[8]!) as Record<string, number>;
+    const total = sumOf(Object.values(cum));
+    const lc: LogCase = { iso: m[1]!, caseId: m[2]!, mode: m[3] ?? "normal", provider: m[4]!, result: m[5]!, rest: m[6]!.trim(), cum, calls: total - prev, waits429: pendingWaits };
+    if (/\b429\b/.test(lc.rest)) final429++;
+    if (pendingWaits) wait429Cases.push(`${label(lc)} ${pendingWaits}회`);
+    pendingWaits = 0;
+    prev = total;
+    lastCallsJson = cum;
+    logCases.set(key(lc), lc);
+  }
+  if (!logCases.size) warnings.push("run.log에서 케이스 결과 줄을 하나도 찾지 못했다 — 형식이 바뀌었는지 확인");
+}
+
+// ───────── 케이스별 파생 값 ─────────
+const okUsage = (u: Usage) => u.promptTokens !== null && u.completionTokens !== null;
+const callsOf = (r: Run): { calls: number; from: "log" | "추정" } => {
+  const lc = logCases.get(key(r));
+  if (lc) return { calls: lc.calls, from: "log" };
+  return { calls: (r.usage?.length ?? 0) + (r.error && !/미실행/.test(r.error) ? 1 : r.schemaError ? 1 : 0), from: "추정" };
+};
+const tokIn = (r: Run) => sumOf((r.usage ?? []).map((u) => u.promptTokens ?? 0));
+const tokOut = (r: Run) => sumOf((r.usage ?? []).map((u) => u.completionTokens ?? 0));
+const resultOf = (r: Run) => (r.schemaError ? "스키마 검증" : r.error ? "오류" : r.score.passed ? "PASS" : (r.score.failureKind ?? "실패"));
+const toolSummary = (r: Run) => (r.toolCalls?.length ? r.toolCalls.map((t) => `${t.tool}(${Object.entries(t.args ?? {}).map(([k, v]) => `${k}=${v}`).join(",")})`).join(" · ") : "–");
+const head2 = (xs: string[] | undefined) => (xs?.length ? `${xs.length}: ${xs.slice(0, 2).join(", ")}${xs.length > 2 ? " …" : ""}` : "0");
+const violationSummary = (r: Run) => {
+  const v = r.violations;
+  if (!v) return "–(기록 없음)";
+  const parts = [`G4 ${head2(v.g4Missing)}`, `G5 ${head2(v.g5Unknown)}`, `G6 ${head2(v.g6Words)}`];
+  if (v.g1Shape?.length) parts.unshift(`G1 ${head2(v.g1Shape)}`);
+  return parts.join(" / ");
+};
+
+// load.sql → 케이스별 기대(expected JSON) — 보고 9절 보조. 형식: INSERT INTO eval_case_result (...) VALUES ('run','case',p,'expected','actual','kind');
+const expectedByCase = new Map<string, { facts?: string[]; expectedTools?: unknown; expectRefusal?: boolean; expectReason?: string | null }>();
+if (loadSql) {
+  for (const line of loadSql.split("\n")) {
+    if (!line.startsWith("INSERT INTO eval_case_result")) continue;
+    const vals = line.slice(line.indexOf("VALUES (") + 8);
+    const fields: string[] = [];
+    let i = 0;
+    while (i < vals.length && fields.length < 4) {
+      if (vals[i] === "'") {
+        let s = "";
+        i++;
+        for (; i < vals.length; i++) {
+          if (vals[i] === "'" && vals[i + 1] === "'") {
+            s += "'";
+            i++;
+          } else if (vals[i] === "'") break;
+          else s += vals[i];
+        }
+        fields.push(s);
+        i++;
+      } else if (/[0-9N]/.test(vals[i]!)) {
+        const m = /^[^,)]+/.exec(vals.slice(i))!;
+        fields.push(m[0]);
+        i += m[0].length;
+      } else i++;
+    }
+    try {
+      expectedByCase.set(fields[1]!, JSON.parse(fields[3]!));
+    } catch {
+      /* 기대 칸을 못 읽으면 9절 보조만 빠진다 */
+    }
+  }
+}
+
+// ───────── 기준 재계산(evals/src/gate.ts buildReference · gate와 같은 규칙) ─────────
+const AXES = [
+  ["grounding", "그라운딩 통과율"],
+  ["refusal", "거부 정확도"],
+  ["tool", "툴 정확도"],
+  ["content", "내용 일치"],
+] as const;
+type Axis = (typeof AXES)[number][0];
+const MAJORITY_RUNS = 3;
+const AXIS_DROP_FAIL = 2;
+const STABLE_FAIL = 2;
+const REF_TRIGGERS = ["baseline", "weekly", "rescore:baseline", "rescore:weekly"];
+type RefRow = { run_id: string; trigger: string; started_at: string; total: number; case_id: string; score: string | null; error: string | null };
+type CaseRef = { caseId: string; source: string; runs: string[]; axes: Record<Axis, boolean | null>; passed: boolean; stable: boolean };
+
+function buildReference(rows: RefRow[], caseIds: string[]): Map<string, CaseRef> {
+  // 재채점 런이 있으면 그 원본(run_id에서 -r<n>을 뗀 것)과 더 오래된 재채점은 뺀다
+  const rescoreOf = new Map<string, string>();
+  for (const r of rows) {
+    if (!r.trigger.startsWith("rescore:")) continue;
+    const orig = r.run_id.replace(/-r\d+$/, "");
+    const cur = rescoreOf.get(orig);
+    if (!cur || r.run_id.localeCompare(cur) > 0) rescoreOf.set(orig, r.run_id);
+  }
+  const dropped = new Set([...rescoreOf.keys(), ...rows.filter((r) => r.trigger.startsWith("rescore:") && rescoreOf.get(r.run_id.replace(/-r\d+$/, "")) !== r.run_id).map((r) => r.run_id)]);
+  const usable = rows.filter((r) => !dropped.has(r.run_id) && !r.error && r.score);
+  const byRecent = (a: RefRow, b: RefRow) => (a.started_at === b.started_at ? b.run_id.localeCompare(a.run_id) : b.started_at.localeCompare(a.started_at));
+  // 과반: 값이 있는 실행 중 통과가 절반 초과면 true, 동수·미만이면 false, 값이 없으면 null
+  const majority = (vs: (boolean | null)[]) => {
+    const x = vs.filter((v): v is boolean => v !== null);
+    return x.length ? x.filter(Boolean).length * 2 > x.length : null;
+  };
+  const out = new Map<string, CaseRef>();
+  for (const id of caseIds) {
+    const mine = usable.filter((r) => r.case_id === id).sort(byRecent);
+    if (mine.length >= MAJORITY_RUNS) {
+      const used = mine.slice(0, MAJORITY_RUNS);
+      const ss = used.map((r) => JSON.parse(r.score!) as Score);
+      const axes = Object.fromEntries(AXES.map(([k]) => [k, majority(ss.map((s) => s[k]))])) as Record<Axis, boolean | null>;
+      out.set(id, { caseId: id, source: "majority", runs: used.map((r) => r.run_id), axes, passed: majority(ss.map((s) => s.passed)) ?? false, stable: ss.every((s) => s.passed) });
+      continue;
+    }
+    const full = mine.find((r) => r.total >= 60 && REF_TRIGGERS.includes(r.trigger));
+    if (!full) continue;
+    const s = JSON.parse(full.score!) as Score;
+    out.set(id, { caseId: id, source: full.run_id, runs: [full.run_id], axes: { grounding: s.grounding, refusal: s.refusal, tool: s.tool, content: s.content }, passed: s.passed, stable: false });
+  }
+  return out;
+}
+
+// ───────── 보고 ─────────
+const out: string[] = [];
+const p = (...xs: string[]) => out.push(...xs);
+
+// 1. 머리
+p(`# 평가 런 보고 — \`${summary.runId}\``, "");
+p(`- 런 id: \`${summary.runId}\`${summary.rescoredFrom ? ` (재채점 — 원본 \`${summary.rescoredFrom}\`, ${summary.rescoredAt})` : ""}`);
+p(`- trigger: \`${summary.trigger}\`${summary.set ? ` · set \`${summary.set}\`` : ""}${summary.live === undefined ? "" : summary.live ? " · live" : " · stub"}`);
+p(`- PROMPT_VERSIONS: \`${summary.promptVersions}\``);
+p(`- 시각(UTC): ${summary.startedAt} ~ ${summary.finishedAt ?? "(기록 없음)"}`);
+p(`- 건수: normal ${normal.length}건 / rulesUnavailable ${ru.length}건`);
+p(`- 입력: \`${runDir}\` · run.log \`${logText ? logPath : "(없음)"}\``);
+if (warnings.length) p("", ...warnings.map((w) => `- ⚠ ${w}`));
+p("");
+
+// 2. 호출 수
+p("## 1. 호출 수", "");
+const calls = summary.calls ?? {};
+const callsTotal = sumOf(Object.values(calls));
+const allUsage = runs.flatMap((r) => r.usage ?? []);
+const withUsage = allUsage.filter(okUsage).length;
+const nullUsage = allUsage.length - withUsage;
+p(`- 공급자별(summary.json calls): ${Object.entries(calls).map(([k, v]) => `${k} ${n(v)}`).join(" · ") || "(없음)"} · 합계 ${n(callsTotal)}`);
+p(`- usage가 있는 호출: ${n(withUsage)}${nullUsage ? ` (응답은 왔으나 usage 칸이 빈 호출 ${nullUsage})` : ""}`);
+const noUsageCases = runs
+  .map((r) => ({ r, c: callsOf(r), u: r.usage?.length ?? 0 }))
+  .filter((x) => x.c.calls > x.u)
+  .map((x) => `${label(x.r)} ${x.c.calls - x.u}회(${x.r.schemaError ? `schemaError ${x.r.schemaError}` : x.r.error ? `error: ${x.r.error}` : "429 재시도 등"}${x.c.from === "추정" ? ", 추정" : ""})`);
+const noUsage = callsTotal - allUsage.length;
+p(`- usage 없는 호출(= 응답 없이 오류로 끝난 호출, 합계 − usage 기록 수): ${n(noUsage)}${noUsageCases.length ? ` — ${noUsageCases.join(" · ")}` : ""}`);
+const caseNoUsageSum = runs.reduce((a, r) => a + Math.max(0, callsOf(r).calls - (r.usage?.length ?? 0)), 0);
+if (caseNoUsageSum !== noUsage) p(`- ⚠ 케이스별 합(${caseNoUsageSum})과 전체 차(${noUsage})가 다르다`);
+if (summary.tokens) {
+  for (const [prov, t] of Object.entries(summary.tokens)) {
+    const mine = allUsage.filter((u) => u.provider === prov);
+    const pin = sumOf(mine.map((u) => u.promptTokens ?? 0));
+    const pout = sumOf(mine.map((u) => u.completionTokens ?? 0));
+    if (t.calls !== mine.length || t.promptTokens !== pin || t.completionTokens !== pout) p(`- ⚠ summary.json tokens.${prov}(호출 ${t.calls} · 입력 ${n(t.promptTokens)} · 출력 ${n(t.completionTokens)})와 runs.jsonl usage 합(호출 ${mine.length} · 입력 ${n(pin)} · 출력 ${n(pout)})이 다르다`);
+  }
+}
+if (lastCallsJson) {
+  const same = JSON.stringify(Object.entries(lastCallsJson).sort()) === JSON.stringify(Object.entries(calls).sort());
+  p(same ? `- run.log 마지막 \`호출 ${JSON.stringify(lastCallsJson)}\` = summary.json calls — 일치` : `- ⚠ run.log 마지막 \`호출 ${JSON.stringify(lastCallsJson)}\`와 summary.json calls \`${JSON.stringify(calls)}\`가 다르다`);
+} else p("- run.log 대조: 할 수 없음(로그 없음 또는 케이스 줄 없음)");
+const missingInLog = runs.filter((r) => logText && !logCases.has(key(r))).map(label);
+if (missingInLog.length) p(`- ⚠ run.log에 결과 줄이 없는 케이스: ${missingInLog.join(", ")}`);
+p("");
+
+// 3. 실제 토큰
+p("## 2. 실제 토큰(usage 기준)", "");
+const IN_CAP = 3600;
+const Q_CAP = 7500;
+const tokStats = (rs: Run[]) => {
+  const s1 = rs.map((r) => r.usage?.[0]).filter((u): u is Usage => !!u && okUsage(u)).map((u) => u.promptTokens!);
+  const s2 = rs.map((r) => r.usage?.[1]).filter((u): u is Usage => !!u && okUsage(u)).map((u) => u.promptTokens!);
+  const outs = rs.flatMap((r) => (r.usage ?? []).filter(okUsage).map((u) => u.completionTokens!));
+  return { s1, s2, outs };
+};
+const ns = tokStats(normal);
+p(`- normal ${normal.length}건 — 1단계 입력 ${range(ns.s1)}(${ns.s1.length}호출) · 2단계 입력 ${range(ns.s2)}(${ns.s2.length}호출) · 호출당 출력 ${range(ns.outs)}`);
+if (ru.length) {
+  const rs = tokStats(ru);
+  p(`- rulesUnavailable ${ru.length}건(따로) — 1단계 입력 ${range(rs.s1)} · 2단계 입력 ${range(rs.s2)} · 호출당 출력 ${range(rs.outs)}`);
+}
+const withTok = runs.filter((r) => (r.usage ?? []).some(okUsage));
+if (withTok.length) {
+  const maxQ = withTok.reduce((a, r) => (tokIn(r) + tokOut(r) > tokIn(a) + tokOut(a) ? r : a));
+  p(`- 질문당 합(입력+출력) 최대: ${label(maxQ)} ${n(tokIn(maxQ) + tokOut(maxQ))}(입력 ${n(tokIn(maxQ))} + 출력 ${n(tokOut(maxQ))}; 호출별 ${(maxQ.usage ?? []).map((u, i) => `${i + 1}단계 ${n(u.promptTokens ?? 0)}/${n(u.completionTokens ?? 0)}`).join(" · ")})`);
+}
+p(`- 총 입력 ${n(sumOf(allUsage.map((u) => u.promptTokens ?? 0)))} · 총 출력 ${n(sumOf(allUsage.map((u) => u.completionTokens ?? 0)))} (normal + rulesUnavailable 전체)`);
+const overCall = runs.flatMap((r) => (r.usage ?? []).map((u, i) => ({ r, i, v: u.promptTokens ?? 0 })).filter((x) => x.v > IN_CAP)).map((x) => `${label(x.r)} ${x.i + 1}단계 ${n(x.v)}`);
+const overQ = runs.filter((r) => tokIn(r) + tokOut(r) > Q_CAP).map((r) => `${label(r)} ${n(tokIn(r) + tokOut(r))}`);
+p(`- 상한 초과 — 호출당 입력 ${n(IN_CAP)} 초과: ${overCall.length ? overCall.join(" · ") : "없음"}`);
+p(`- 상한 초과 — 질문당 합 ${n(Q_CAP)} 초과: ${overQ.length ? overQ.join(" · ") : "없음"}`);
+const three = runs.filter((r) => callsOf(r).calls >= 3 || (r.usage?.length ?? 0) >= 3);
+p(`- 호출 3회 이상인 케이스: ${three.length ? three.map((r) => `**${label(r)} ${callsOf(r).calls}회(usage ${r.usage?.length ?? 0})**`).join(" · ") : "없음"}`);
+p("");
+
+// 4. 429 · json_validate_failed · 그 밖 오류
+p("## 3. 429 · 스키마 검증(json_validate_failed) · 오류", "");
+if (logText) {
+  p(`- 429: ${wait429 + final429 + fallback429}건 — ${[`하네스 재시도 대기 줄 \`[eval] … <공급자> 429 — Ns 기다림\` ${wait429}${wait429Cases.length ? `(${wait429Cases.join(", ")})` : ""}`, `재시도 뒤 남아 케이스 오류가 된 \`429\` ${final429}`, `\`[fallback] <공급자> 429\` 줄 ${fallback429}`].join(" + ")}`);
+  p("  - 센 것: run.log에서 위 세 가지 줄(429 응답 한 번 = 한 줄). Groq 응답 429만 해당하며, 하네스가 기다렸다 다시 보낸 호출도 summary.json calls에 들어간다.");
+} else p("- 429: 셀 수 없음(run.log 없음)");
+const schemaRuns = runs.filter((r) => r.schemaError);
+const schemaByCode = new Map<string, string[]>();
+for (const r of schemaRuns) schemaByCode.set(r.schemaError!, [...(schemaByCode.get(r.schemaError!) ?? []), label(r)]);
+const jvf = schemaByCode.get("json_validate_failed") ?? [];
+const errRuns = runs.filter((r) => r.error);
+const errJvf = errRuns.filter((r) => /json_validate_failed/.test(r.error!));
+const err400NoCode = errRuns.filter((r) => /\b400\b/.test(r.error!) && !/\b400 [a-z_]+/.test(r.error!));
+const err400Code = errRuns.filter((r) => /\b400 [a-z_]+/.test(r.error!) && !/json_validate_failed/.test(r.error!));
+p(`- json_validate_failed(schemaError 칸 — 케이스 실패, R3 아님): ${jvf.length}건${jvf.length ? ` — ${jvf.join(", ")}` : ""}`);
+for (const [code, ids] of schemaByCode) if (code !== "json_validate_failed") p(`- schemaError \`${code}\`: ${ids.length}건 — ${ids.join(", ")}`);
+for (const r of schemaRuns) if (r.schemaDetail) p(`  - ${label(r)} schemaDetail: ${r.schemaDetail}`);
+if (errJvf.length) p(`- error 칸에 json_validate_failed가 찍힌 케이스(R3로 셌다): ${errJvf.length}건 — ${errJvf.map(label).join(", ")}`);
+p(`- 400(코드 기록 없음 — 옛 형식, error 문자열에 400만): ${err400NoCode.length}건${err400NoCode.length ? ` — ${err400NoCode.map(label).join(", ")}` : ""}`);
+if (err400Code.length) p(`- 400(코드 있음, json_validate_failed 아님): ${err400Code.length}건 — ${err400Code.map((r) => `${label(r)} \`${r.error}\``).join(" · ")}`);
+const otherErr = errRuns.filter((r) => !err400NoCode.includes(r) && !err400Code.includes(r) && !errJvf.includes(r));
+p(`- 그 밖 오류: ${otherErr.length}건${otherErr.length ? "" : ""}`);
+for (const r of otherErr) p(`  - ${label(r)}: \`${r.error}\``);
+p(`- 오류(error 칸, 관문 R3 대상) 합계: ${errRuns.length}건${errRuns.length ? ` — ${errRuns.map((r) => `${label(r)} \`${r.error}\``).join(" · ")}` : ""}`);
+p("");
+
+// 5. 케이스별 결과 표
+p("## 4. 케이스별 결과", "");
+const tableHead = ["| caseId | 결과 | 그라운딩 | 거부 | 툴 | 내용 | 거부 사유 | 호출 | 입력/출력 | 부른 툴(인자) | 검증기 위반 | 빠진 사실 |", "|---|---|---|---|---|---|---|---|---|---|---|---|"];
+const row = (r: Run) => {
+  const c = callsOf(r);
+  const s = r.score;
+  return `| ${r.caseId} | ${resultOf(r)} | ${mark(s.grounding)} | ${mark(s.refusal)} | ${mark(s.tool)} | ${mark(s.content)} | ${r.refused && r.reason ? r.reason : "–"} | ${c.calls}${c.from === "추정" ? "(추정)" : ""} | ${n(tokIn(r))}/${n(tokOut(r))} | ${cell(toolSummary(r))} | ${cell(violationSummary(r))} | ${cell(s.missingFacts?.length ? s.missingFacts.slice(0, 2).join(" · ") + (s.missingFacts.length > 2 ? ` 외 ${s.missingFacts.length - 2}` : "") : "–")} |`;
+};
+p(`### normal ${normal.length}건 — 통과 ${normal.filter((r) => r.score.passed).length}/${normal.length}`, "", ...tableHead, ...normal.map(row), "");
+if (ru.length) p(`### rulesUnavailable ${ru.length}건(따로) — 통과 ${ru.filter((r) => r.score.passed).length}/${ru.length}`, "", ...tableHead, ...ru.map(row), "");
+p("축 표기: ✓ 통과 · ✗ 실패 · – 해당 없음(null). 오류 케이스의 축 값은 채점기(score.ts scoreCase) 기록 그대로. 호출 수는 run.log `호출` 누계의 차(429 재시도 포함).", "");
+
+// 6. R1 · R2
+p("## 5. R1 축별(기준 → 이번) · R2", "");
+if (gateMd) p("gate.md 원문:", "", quote(gateMd.trimEnd()), "");
+if (refText) {
+  const rows = (JSON.parse(refText) as { rows: RefRow[] }).rows;
+  const cur = normal.map((r) => ({ caseId: r.caseId, score: r.score, error: r.error }));
+  const refs = buildReference(rows, cur.map((c) => c.caseId));
+  const axes = AXES.map(([k, lab]) => {
+    const inD = cur.filter((c) => refs.has(c.caseId) && refs.get(c.caseId)!.axes[k] !== null);
+    const ref = inD.filter((c) => refs.get(c.caseId)!.axes[k] === true).length;
+    const now = inD.filter((c) => c.score[k] === true).length;
+    const lost = inD.filter((c) => refs.get(c.caseId)!.axes[k] === true && c.score[k] !== true).map((c) => `${c.caseId}${c.error ? "(오류)" : c.score[k] === null ? "(이번 해당 없음)" : ""}`);
+    const won = inD.filter((c) => refs.get(c.caseId)!.axes[k] === false && c.score[k] === true).map((c) => c.caseId);
+    return { k, lab, d: inD.length, ref, now, lost, won };
+  });
+  const stable = cur.filter((c) => refs.get(c.caseId)?.stable);
+  const stableFailed = stable.filter((c) => !c.score.passed).map((c) => c.caseId);
+  const majorityCases = cur.filter((c) => refs.get(c.caseId)?.source === "majority").map((c) => c.caseId);
+  const singles = cur.filter((c) => refs.has(c.caseId) && refs.get(c.caseId)!.source !== "majority").map((c) => `${c.caseId}←${refs.get(c.caseId)!.source}`);
+  const noRef = cur.filter((c) => !refs.has(c.caseId)).map((c) => c.caseId);
+  p("재계산(ref.json + runs.jsonl normal, gate.ts buildReference 규칙):", "");
+  p(`- 기준 출처: 최근 ${MAJORITY_RUNS}회 과반 ${majorityCases.length}건(${majorityCases.join(" ") || "–"}) · 60문항 런 ${singles.length}건(${singles.join(" ") || "–"})${noRef.length ? ` · 기준 없음 ${noRef.length}건(${noRef.join(" ")})` : ""}`);
+  p("", "| 축 | 기준 통과/D → 이번 통과/D | 차이 | R1 | 기준 통과 → 이번 실패 | 기준 실패 → 이번 통과 |", "|---|---|---|---|---|---|");
+  for (const a of axes) p(`| ${a.lab} | ${a.ref}/${a.d} → ${a.now}/${a.d} | ${a.ref - a.now > 0 ? `−${a.ref - a.now}` : a.ref - a.now < 0 ? `+${a.now - a.ref}` : "0"} | ${a.ref - a.now >= AXIS_DROP_FAIL ? "✗" : "✓"} | ${a.lost.join(", ") || "–"} | ${a.won.join(", ") || "–"} |`);
+  p("", `- R2 재계산: 안정 케이스(기준 ${MAJORITY_RUNS}회 모두 통과) ${stable.length}건(${stable.map((c) => c.caseId).join(" ") || "–"}) 중 이번 실패 ${stableFailed.length}건${stableFailed.length ? `: ${stableFailed.join(", ")}` : ""} — ${stableFailed.length >= STABLE_FAIL ? "R2 실패" : "R2 통과"}`);
+  // gate.md 표와 대조
+  if (gateMd) {
+    const diffs: string[] = [];
+    for (const a of axes) {
+      const m = new RegExp(`^\\| ${a.lab} \\| (\\d+)/(\\d+) \\| (\\d+)/(\\d+) \\|`, "m").exec(gateMd);
+      if (!m) diffs.push(`${a.lab} 행 없음`);
+      else if (Number(m[1]) !== a.ref || Number(m[2]) !== a.d || Number(m[3]) !== a.now || Number(m[4]) !== a.d) diffs.push(`${a.lab} gate.md ${m[1]}/${m[2]} → ${m[3]}/${m[4]} · 재계산 ${a.ref}/${a.d} → ${a.now}/${a.d}`);
+    }
+    const r2 = /^R2 안정 케이스\(기준 \d+회 모두 통과\) (\d+)건 중 이번 실패 (\d+)건(?:: ([^—]+))? —/m.exec(gateMd);
+    if (!r2) diffs.push("R2 줄 없음");
+    else {
+      const gl = (r2[3] ?? "").split(",").map((x) => x.trim()).filter(Boolean).join(",");
+      if (Number(r2[1]) !== stable.length || Number(r2[2]) !== stableFailed.length || gl !== stableFailed.join(",")) diffs.push(`R2 gate.md ${r2[1]}건 중 ${r2[2]}(${gl}) · 재계산 ${stable.length}건 중 ${stableFailed.length}(${stableFailed.join(",")})`);
+    }
+    const gm = /최근 \d+회 과반 (\d+)건/.exec(gateMd);
+    if (gm && Number(gm[1]) !== majorityCases.length) diffs.push(`과반 기준 건수 gate.md ${gm[1]} · 재계산 ${majorityCases.length}`);
+    p(`- gate.md 대조: ${diffs.length ? `**불일치** — ${diffs.join("; ")}` : "일치(축 4행의 기준/이번/D, R2 안정 건수·실패 목록, 과반 기준 건수)"}`);
+  }
+}
+p("");
+
+// 7. G6
+p("## 6. G6 코드 노출", "");
+const g6 = runs.filter((r) => r.violations?.g6Words?.length);
+p(g6.length ? g6.map((r) => `- ${label(r)}: ${r.violations!.g6Words!.join(", ")}`).join("\n") : "- 0건");
+const noViol = runs.filter((r) => !r.violations).map(label);
+if (noViol.length) p(`- (violations 기록 없음 — 오류·스키마 검증 실패: ${noViol.join(", ")})`);
+p("");
+
+// 8. A-10
+p("## 7. A-10", "");
+const a10 = normal.find((r) => r.caseId === "A-10");
+if (!a10) p("- 이 런에 A-10(normal)이 없다");
+else {
+  const c = callsOf(a10);
+  p(`- 결과: ${resultOf(a10)}${a10.refused ? ` (거부 ${a10.reason})` : ""} · 4축 그라운딩 ${mark(a10.score.grounding)} 거부 ${mark(a10.score.refusal)} 툴 ${mark(a10.score.tool)} 내용 ${mark(a10.score.content)}`);
+  p(`- 호출 수: ${c.calls}${c.from === "추정" ? "(추정)" : ""}`);
+  p(`- 단계별 입력/출력: ${(a10.usage ?? []).map((u, i) => `${i + 1}단계 ${u.promptTokens === null ? "?" : n(u.promptTokens)}/${u.completionTokens === null ? "?" : n(u.completionTokens)}`).join(" · ") || "usage 없음"}`);
+  if (a10.error) p(`- error: \`${a10.error}\``);
+  if (a10.schemaError) p(`- schemaError: \`${a10.schemaError}\``);
+}
+p("");
+
+// 9. G-43 · G-45
+p("## 8. G-43 · G-45", "");
+for (const id of ["G-43", "G-45"]) {
+  const r = normal.find((x) => x.caseId === id);
+  p(`### ${id}`, "");
+  if (!r) {
+    p("- 이 런에 없다", "");
+    continue;
+  }
+  p(`- 결과: ${resultOf(r)}${r.refused ? ` (거부 ${r.reason})` : ""} · 그라운딩 ${mark(r.score.grounding)} · 거부 ${mark(r.score.refusal)} · 툴 ${mark(r.score.tool)} · 내용 ${mark(r.score.content)}`);
+  p(`- citedArticles: ${r.citedArticles?.length ? r.citedArticles.join(", ") : "(없음)"}`);
+  p(`- missingFacts: ${r.score.missingFacts?.length ? r.score.missingFacts.join(" · ") : "(없음)"}`);
+  if (r.score.forbiddenHits?.length) p(`- forbiddenHits: ${r.score.forbiddenHits.join(", ")}`);
+  const e = expectedByCase.get(id);
+  if (e?.facts) p(`- (참고) 기대 핵심 사실(load.sql expected.facts): ${e.facts.join(" · ")}`);
+  if (r.error) p(`- error: \`${r.error}\``);
+  if (r.schemaError) p(`- schemaError: \`${r.schemaError}\`${r.schemaDetail ? ` — ${r.schemaDetail}` : ""}`);
+  p("- 답 본문(text):", "", r.text ? quote(r.text) : "> (빈 문자열)", "");
+}
+
+const report = out.join("\n").replace(/\n{3,}/g, "\n\n") + "\n";
+process.stdout.write(report);
+if (outPath) writeFileSync(resolve(outPath), report);
