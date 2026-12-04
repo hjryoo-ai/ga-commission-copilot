@@ -1,7 +1,12 @@
 # 설계서 §6.3·§13·v0.1.37, PHASES Phase 6 항목 4 — 프롬프트 승격 관문 + 수동 평가 런(n=3 분산·Phase 7 주간 60문항).
-#   pull_request: prompts/**가 바뀐 PR만 실호출 — 20문항 표본(pr-sample.json, Groq 단독 40호출 상한) → 채점 → PR 코멘트 → 관문 미달이면 실패.
-#     prompts/**가 안 바뀐 PR도 이 잡은 돌고 곧바로 통과한다(필수 체크가 대기에 걸리지 않게 — paths 필터를 쓰지 않는 이유).
-#     새 프롬프트 버전은 같은 PR에서 worker/wrangler.jsonc PROMPT_VERSIONS도 바꿔야 그 버전이 평가된다(하네스는 PR 머리의 PROMPT_VERSIONS를 쓴다).
+#   pull_request: 평가 대상 구성이 바뀐 PR만 실호출(설계서 v0.1.50 — 판정 evals/scripts/should-eval.mjs, 시험 evals/test/should-eval.test.ts)
+#     — 20문항 표본(pr-sample.json, Groq 단독 40호출 상한) → 채점 → PR 코멘트 → 관문 미달이면 실패.
+#     돌리는 조건: ⓐ 기준과 머리의 PROMPT_VERSIONS(worker/wrangler.jsonc 안의 모든 값)가 하나라도 다르다, 또는
+#     ⓑ 머리에서 활성인 프롬프트 파일(prompts/<이름>/<버전>.md 중 머리 PROMPT_VERSIONS에 든 것)이 추가·수정·삭제·이름 변경됐다.
+#     판정을 못 하면(PROMPT_VERSIONS를 못 읽음·형식 오류, 판정 스크립트가 실패하거나 출력이 없음) 돌린다. 그 밖(비활성 프롬프트 파일 추가·CHANGELOG·코드만)은 평가하지 않고 통과 —
+#     비활성 파일은 런타임이 읽지 않고, 그 버전을 켜는 PR(ⓐ)에서 평가된다. 버전만 켜는 PR도 ⓐ로 평가된다.
+#     평가하지 않는 PR도 이 잡은 돌고 곧바로 통과한다(필수 체크가 대기에 걸리지 않게 — paths 필터를 쓰지 않는 이유).
+#     하네스는 PR 머리의 PROMPT_VERSIONS를 쓴다 — 새 프롬프트 버전은 같은 PR에서 PROMPT_VERSIONS를 바꿔야 평가된다.
 #     기준 = 기준 브랜치의 PROMPT_VERSIONS로 원격 eval_run을 찾아 케이스마다 최근 3회 과반, 모자라면 최신 60문항 런(설계서 v0.1.46 — 원격 읽기만).
 #     PR 표본 런은 자동 적재하지 않는다 — 산출물 load.sql을 운영자가 승인해 적재한 런만 기준 자료가 된다(디스패치 런은 load_remote).
 #   workflow_dispatch: set(appendix·pr·all)·상한·trigger를 골라 돌린다. 관문은 표만 남기고 실패시키지 않는다.
@@ -80,14 +85,26 @@ jobs:
           WAI_CALLS: ${{ inputs.wai_calls }}
         run: |
           if [ "$EVENT" = pull_request ]; then
-            if git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- prompts; then
-              echo "prompts/** 변경 없음 — 평가하지 않고 통과"
-              echo "run=false" >> "$GITHUB_OUTPUT"
-              exit 0
+            # 설계서 v0.1.50: PROMPT_VERSIONS가 바뀌었거나 활성 프롬프트 파일이 바뀐 PR만 실호출, 판정 불가는 돌린다(setup-node 전 — 러너 기본 node, 의존성 없음).
+            # 출력 run · reason · base_pv(직전 활성 버전 = 기준 브랜치의 첫 PROMPT_VERSIONS — 옛 grep | head -1과 같은 값)
+            # fail-closed: 평가 없이 통과하는 길은 "스크립트가 0으로 끝났고 run= 줄이 정확히 한 줄이며 그게 run=false"뿐이다. 그 밖(0이 아닌 종료·출력 없음·run 줄 0개나 2개 이상)은 돌린다.
+            p=$(mktemp -d)
+            git show "$BASE_SHA":worker/wrangler.jsonc > "$p/base.jsonc" 2>/dev/null || : > "$p/base.jsonc"
+            git show "$HEAD_SHA":worker/wrangler.jsonc > "$p/head.jsonc" 2>/dev/null || : > "$p/head.jsonc"
+            # diff를 못 내면 목록 파일을 지운다 — 스크립트가 "목록 없음 = 판정 불가"로 돌린다
+            git -c core.quotePath=false diff --name-status "$BASE_SHA" "$HEAD_SHA" > "$p/changes.txt" 2>/dev/null || rm -f "$p/changes.txt"
+            code=0
+            node evals/scripts/should-eval.mjs "$p/base.jsonc" "$p/head.jsonc" "$p/changes.txt" > "$p/plan.txt" || code=$?
+            runs=$(grep -cE '^run=(true|false)$' "$p/plan.txt" || true)
+            if [ "$code" -ne 0 ] || [ "$runs" != 1 ]; then
+              echo "판정 스크립트 실패(exit $code) 또는 run 줄 ${runs}개 — 출력:"
+              cat "$p/plan.txt"
+              { echo "run=true"; echo "reason=판정 스크립트 실패·출력 없음 — 돌린다"; echo "base_pv=$(grep -o '"PROMPT_VERSIONS": *"[^"]*"' "$p/base.jsonc" | head -1 | sed 's/.*: *"//; s/"$//' || true)"; } > "$p/plan.txt"
             fi
-            { echo "run=true"; echo "set=pr"; echo "trigger=pr:$PR"; echo "groq=40"; echo "wai=0"; echo "enforce=--enforce"; } >> "$GITHUB_OUTPUT"
-            # 직전 활성 버전 = 기준 브랜치 PROMPT_VERSIONS
-            echo "base_pv=$(git show "$BASE_SHA":worker/wrangler.jsonc | grep -o '"PROMPT_VERSIONS": *"[^"]*"' | head -1 | sed 's/.*: *"//; s/"$//')" >> "$GITHUB_OUTPUT"
+            cat "$p/plan.txt"
+            grep -E '^(run|reason|base_pv)=' "$p/plan.txt" >> "$GITHUB_OUTPUT"
+            grep -qx 'run=true' "$p/plan.txt" || exit 0
+            { echo "set=pr"; echo "trigger=pr:$PR"; echo "groq=40"; echo "wai=0"; echo "enforce=--enforce"; } >> "$GITHUB_OUTPUT"
           else
             [[ "$GROQ_CALLS" =~ ^[0-9]+$ && "$WAI_CALLS" =~ ^[0-9]+$ ]] || { echo "상한은 숫자"; exit 1; }
             [[ "$TRIGGER" =~ ^[a-z0-9:.-]+$ ]] || { echo "trigger 형식"; exit 1; }
