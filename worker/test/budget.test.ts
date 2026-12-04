@@ -2,7 +2,8 @@ import { env } from "cloudflare:test";
 import { exports } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { scheduled } from "../src/index";
-import { anyProviderLeft, BUDGET_DEFAULTS, budgetCaps, budgetReport, countStat, questionsLeft, rateScope, reserveProvider, reserveQuestion, reserveRate, usageOn, userScope, withKeys } from "../src/llm/budget";
+import { anyProviderLeft, BUDGET_DEFAULTS, budgetCaps, budgetReport, countStat, effectiveCaps, questionsLeft, rateScope, reserveProvider, reserveQuestion, reserveRate, usageOn, userScope, withKeys } from "../src/llm/budget";
+import { validate } from "./contract";
 
 // PHASES Phase 5 항목 1·7 — 예산(설계서 v0.1.27 §6.2). 카운터는 D1(규약 5), 갱신은 UPDATE … WHERE used < ? 한 문장.
 const DAY = "2026-11-06";
@@ -162,3 +163,75 @@ describe("GET /api/v1/budget(PHASES Phase 5 항목 6 — 공개)", () => {
     expect([r.days[0]!.day, r.days.at(-1)!.day, r.fallbackDepth["2"]]).toEqual(["2026-10-31", "2026-11-06", 2]);
   });
 });
+
+describe("평가 배치 예약(설계서 v0.1.54 §6.2 — reserve:provider:workers-ai, 실효 상한 = max(0, 설정 상한 − 그날 예약))", () => {
+  const configured = budgetCaps({}); // 55 · 80 · 15 → 질문 75
+  const reserve = (n: number, day = DAY) => env.DB.prepare("INSERT INTO budget_counter (scope, day, used) VALUES ('reserve:provider:workers-ai', ?, ?)").bind(day, n).run();
+
+  it("effectiveCaps: 예약 0이면 설정 상한 그대로, 60이면 Workers AI 20 · 질문 min(75, floor(90/2)) = 45, 80이면 0 · 35, 넘치면 0(음수 없음)", () => {
+    const r = (w: number) => ({ groq: 0, "workers-ai": w, openrouter: 0 });
+    expect(effectiveCaps(configured, r(0))).toEqual(configured);
+    expect(effectiveCaps(configured, r(60))).toEqual({ global: 45, user: 10, providers: { groq: 55, "workers-ai": 20, openrouter: 15 } });
+    expect(effectiveCaps(configured, r(80))).toMatchObject({ global: 35, providers: { "workers-ai": 0 } });
+    expect(effectiveCaps(configured, r(500)).providers["workers-ai"]).toBe(0);
+    // BUDGET_GLOBAL이 더 작으면 그대로(min)
+    expect(effectiveCaps(budgetCaps({ BUDGET_GLOBAL: "20" }), r(60)).global).toBe(20);
+  });
+
+  it("usageOn: 그날 예약 행을 같은 조회로 읽어 실효 상한·reserved를 싣고, 다른 날의 예약은 무시한다. 사용 카운터는 건드리지 않는다", async () => {
+    expect((await usageOn(env.DB, configured, DAY)).reserved).toEqual({ groq: 0, "workers-ai": 0, openrouter: 0 });
+    await reserve(80, "2026-11-05"); // 어제 예약 — 오늘은 무시
+    await reserve(80, "2026-11-07"); // 내일 예약 — 오늘은 무시
+    let u = await usageOn(env.DB, configured, DAY);
+    expect([u.providers["workers-ai"], u.global.cap, u.reserved["workers-ai"]]).toEqual([{ used: 0, cap: 80 }, 75, 0]);
+    await reserve(60);
+    u = await usageOn(env.DB, configured, DAY);
+    expect([u.providers["workers-ai"], u.global, u.reserved]).toEqual([{ used: 0, cap: 20 }, { used: 0, cap: 45 }, { groq: 0, "workers-ai": 60, openrouter: 0 }]);
+    expect(await env.DB.prepare("SELECT COUNT(*) AS n FROM budget_counter WHERE scope = 'provider:workers-ai'").first("n")).toBe(0);
+  });
+
+  it("예약 < 상한(60/80): Workers AI 차감은 실효 상한 20까지만 — 21번째는 거절(같은 한 문장 UPDATE), 사용 카운터는 20", async () => {
+    await reserve(60);
+    const caps = effectiveCaps(configured, (await usageOn(env.DB, configured, DAY)).reserved);
+    const got: boolean[] = [];
+    for (let i = 0; i < 21; i++) got.push(await reserveProvider(env.DB, caps, "workers-ai", DAY));
+    expect([got.filter(Boolean).length, got.at(-1)]).toEqual([20, false]);
+    expect(await env.DB.prepare("SELECT used FROM budget_counter WHERE scope = 'provider:workers-ai' AND day = ?").bind(DAY).first("used")).toBe(20);
+    expect(await env.DB.prepare("SELECT used FROM budget_counter WHERE scope = 'reserve:provider:workers-ai' AND day = ?").bind(DAY).first("used")).toBe(60);
+  });
+
+  it("예약 = 상한(80/80): Workers AI는 D1에 쓰지 않고 바로 거절(폴백 체인은 다음 공급자로), 남은 공급자 판정·남은 질문은 실효 상한으로", async () => {
+    await reserve(80);
+    const u = await usageOn(env.DB, configured, DAY);
+    const caps = effectiveCaps(configured, u.reserved);
+    expect(await reserveProvider(env.DB, caps, "workers-ai", DAY)).toBe(false);
+    expect(await env.DB.prepare("SELECT COUNT(*) AS n FROM budget_counter WHERE scope = 'provider:workers-ai'").first("n")).toBe(0);
+    expect(anyProviderLeft(u)).toBe(true); // Groq·OpenRouter
+    // /me·/ask 응답의 남은 질문: 질문 상한 35(floor((55+0+15)/2)) — questionsLeft는 설정 상한을 받아 예약을 직접 읽는다
+    expect(await questionsLeft(env.DB, configured, "ip:aaaaaaaaaaaaaaaa", DAY)).toEqual({ remainingToday: 35, userRemaining: 10 });
+  });
+
+  it("GET /api/v1/budget: today.reserved · 실효 상한(Workers AI 20 · 호출 90 · 질문 45), caps는 설정 상한, 계약 BudgetResponse 통과(예약 없을 때도)", async () => {
+    const day = new Date().toISOString().slice(0, 10);
+    const before = (await (await exports.default.fetch(new Request("https://example.com/api/v1/budget"))).json()) as BudgetReportJson;
+    expect(validate("BudgetResponse", before)).toEqual([]);
+    expect(before.today.reserved).toEqual({ groq: 0, "workers-ai": 0, openrouter: 0 });
+    await reserve(60, day);
+    await env.DB.prepare("INSERT INTO budget_counter (scope, day, used) VALUES ('provider:workers-ai', ?, 3)").bind(day).run();
+    const text = await (await exports.default.fetch(new Request("https://example.com/api/v1/budget"))).text();
+    const b = JSON.parse(text) as BudgetReportJson;
+    expect(validate("BudgetResponse", b)).toEqual([]);
+    expect(b.today.reserved).toEqual({ groq: 0, "workers-ai": 60, openrouter: 0 });
+    expect([b.today.providers["workers-ai"], b.today.calls, b.today.global]).toEqual([{ used: 3, cap: 20 }, { used: 3, cap: 90 }, { used: 0, cap: 45 }]);
+    expect(b.caps.providers["workers-ai"]).toBe(80);
+    // 7일 표의 공급자 사용은 사용 카운터 그대로(예약은 사용이 아니다), 예약 범위 이름은 내보내지 않는다
+    expect(b.days.at(-1)!.providers["workers-ai"]).toBe(3);
+    expect(text).not.toContain("reserve:");
+    // 계약: reserved 칸이 없거나 음수면 거부
+    const { reserved: _r, ...todayWithout } = b.today;
+    expect(validate("BudgetResponse", { ...b, today: todayWithout })).not.toEqual([]);
+    expect(validate("BudgetResponse", { ...b, today: { ...b.today, reserved: { ...b.today.reserved, "workers-ai": -1 } } })).not.toEqual([]);
+  });
+});
+
+type BudgetReportJson = Awaited<ReturnType<typeof budgetReport>> & { caps: { providers: Record<string, number> } };

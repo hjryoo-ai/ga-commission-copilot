@@ -12,7 +12,7 @@ import { Hono } from "hono";
 import { createMiddleware } from "hono/factory";
 import { rulebookChunks, type ScopedQuery } from "../db/ScopedQuery";
 import { type AnswerResult, answerQuestion, cloudflareDeps, hash16, otherAgentIds, refuseWithoutLlm, reuseAnswer } from "../llm/answer";
-import { anyProviderLeft, budgetCaps, countStat, questionsLeft, reserveProvider, reserveQuestion, reserveRate, usageOn, userScope, utcDay, withKeys } from "../llm/budget";
+import { anyProviderLeft, budgetCaps, countStat, effectiveCaps, questionsLeft, reserveProvider, reserveQuestion, reserveRate, usageOn, userScope, utcDay, withKeys } from "../llm/budget";
 import { activePrompt } from "../llm/promptRegistry";
 import { fallbackChain, type GatewayRunner, groq, groq429Stub, openrouter, type Provider, ProviderError, ProvidersExhausted, ProvidersFailed, traced, workersAi } from "../llm/providers";
 import { type AskLogFields, type AskOutcome, type LogLevel, logEvent } from "../obs/log";
@@ -152,9 +152,11 @@ export async function postAsk(c: Context<AppEnv>): Promise<Response> {
   const now = new Date();
   const day = utcDay(now);
   const user = await userScope(c.env.SESSION_SECRET, clientIp(c), day);
-  const caps = withKeys(budgetCaps(c.env), c.env);
-  // 응답마다 붙이는 오늘 남은 질문(설계서 v0.1.33 — 그 요청을 센 뒤 값, 화면 4 칩)
-  const left = () => questionsLeft(c.env.DB, caps, user, day);
+  // 설정 상한(env·키). 차감에 쓰는 상한은 아래 예산 조회 뒤 평가 배치 예약을 뺀 실효 상한으로 바꾼다(설계서 v0.1.54 §6.2)
+  const configured = withKeys(budgetCaps(c.env), c.env);
+  let caps = configured;
+  // 응답마다 붙이는 오늘 남은 질문(설계서 v0.1.33 — 그 요청을 센 뒤 값, 화면 4 칩). questionsLeft가 예약을 직접 읽어 실효 상한으로 센다(설정 상한을 넘긴다)
+  const left = () => questionsLeft(c.env.DB, configured, user, day);
   // 레이트 리밋(설계서 v0.1.29 §7 — 예산과 별도, 맨 앞): IP당 분당 3회. 넘으면 answer_log 없이 429 RATE_LIMITED + Retry-After(다음 분까지)
   const rate = await reserveRate(c.env.DB, user, now);
   if (!rate.ok) return done("rate_limited", problem(c, 429, "RATE_LIMITED", { "Retry-After": String(rate.retryAfterSeconds) }, { budget: await left() }));
@@ -164,6 +166,7 @@ export async function postAsk(c: Context<AppEnv>): Promise<Response> {
   // 설계서 v0.1.35 로컬 재현: env.record의 FAKE_GROQ_429=1이면 Groq 자리에 429 스텁 — 배포(TURNSTILE_SECRET 있음)에서는 무시
   const fakeGroq429 = c.env.FAKE_GROQ_429 === "1" && !c.env.TURNSTILE_SECRET;
   const providers = [fakeGroq429 ? groq429Stub() : groq(c.env, fetch, undefined, gw), workersAi(c.env.AI, gwId, schemaHintOf(c.env)), openrouter(c.env, fetch, undefined, gw)];
+  // 공급자 차감은 부를 때의 caps(실효 상한 — LLM은 아래 예산 조회 뒤에만 부른다)
   const chain = fallbackChain(providers, (name) => reserveProvider(c.env.DB, caps, name, day));
   trace.calls = { n: 0 };
   const deps = cloudflareDeps(c.env, counting(traced(chain, c.env, c.env.DB), trace.calls));
@@ -185,7 +188,11 @@ export async function postAsk(c: Context<AppEnv>): Promise<Response> {
     return done("cache_hit", answerJson(c, { ...answerBody(reused, true), budget: await left() }), reused, true);
   }
   // 저하 ① — 시도할 공급자가 하나도 없으면 임베딩도 부르지 않는다(읽기만, 차감 없음 — 경합으로 그 뒤 소진되면 체인이 ProvidersExhausted)
-  if (!anyProviderLeft(await usageOn(c.env.DB, caps, day))) return budgetRefusal();
+  const usage = await usageOn(c.env.DB, configured, day);
+  if (!anyProviderLeft(usage)) return budgetRefusal();
+  // 평가 배치 예약(v0.1.54): 같은 조회에 든 예약 행으로 실효 상한 — 이 뒤 질문·공급자 차감은 그 상한으로(한 문장 UPDATE 그대로).
+  // 예약이 이 조회 뒤에 들어오면 이 요청은 옛 상한으로 끝난다(진행 중인 요청 1건까지 허용 — 설계서 §6.2)
+  caps = effectiveCaps(configured, usage.reserved);
   // 저하 ① — 사용자·전역(질문 1건에 1)
   if (!(await reserveQuestion(c.env.DB, caps, user, day)).ok) return budgetRefusal();
   let r: AnswerResult;

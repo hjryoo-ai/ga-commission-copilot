@@ -256,8 +256,17 @@ export type BudgetProvider = "groq" | "workers-ai" | "openrouter";
 
 /** GET /api/v1/budget(화면 6 — 공개, 설계서 v0.1.28). */
 export interface BudgetReport {
-  /** global = 질문 단위, providers·calls = 호출 단위(설계서 v0.1.33 — 답 1건 = 호출 1~2회). */
-  today: { day: string; global: { used: number; cap: number }; calls: { used: number; cap: number }; providers: Record<BudgetProvider, { used: number; cap: number }> };
+  /**
+   * global = 질문 단위, providers·calls = 호출 단위(설계서 v0.1.33 — 답 1건 = 호출 1~2회). cap은 실효 상한(평가 배치 예약을 뺀 값),
+   * reserved = 그날 평가 배치 예약(설계서 v0.1.54 §6.2 — 예약 칸이 없던 배포에서는 없다).
+   */
+  today: {
+    day: string;
+    global: { used: number; cap: number };
+    calls: { used: number; cap: number };
+    providers: Record<BudgetProvider, { used: number; cap: number }>;
+    reserved?: Record<BudgetProvider, number>;
+  };
   days: { day: string; questions: number; calls: number; providers: Record<BudgetProvider, number> }[];
   fallbackDepth: Record<"0" | "1" | "2", number>;
   refusals: Record<string, number>;
