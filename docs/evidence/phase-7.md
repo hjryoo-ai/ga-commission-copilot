@@ -1,19 +1,81 @@
 # Phase 7 — 주간 배치·재구축·관측 증거(진행 중)
 
-- 수행일: 2026-11-20(항목 3·4 선행분, 로컬 브랜치 `phase-7/rebuild` · `phase-7/observability`) · 2026-12-04(새 기준 `b02a539` 위로 올려 `phase-7/integration`으로 합침)
-- 기준 문서: 설계서 v0.1.52 §5.4(재구축) · §7("운영 로그") · §11(관측 · CI/CD) · §14.1-6 · §14.1-10, PHASES.md Phase 7, DECISIONS 2026-12-04(§14.1-6 · §14.1-10)
+- 수행일: 2026-11-20(항목 3·4 선행분, 로컬 브랜치 `phase-7/rebuild` · `phase-7/observability`) · 2026-12-04(새 기준 `b02a539` 위로 올려 `phase-7/integration`으로 합침) · 2026-12-04(항목 2, 로컬 브랜치 `phase-7/stream-switch` — `phase-7/integration` 끝 `2ea89cf`에서)
+- 기준 문서: 설계서 v0.1.53 §4.1(b)(스트림이 바뀔 때) · §5.4(기본 스트림) · v0.1.52 §5.4(재구축) · §7("운영 로그") · §11(관측 · CI/CD) · §14.1-6 · §14.1-10, PHASES.md Phase 7, DECISIONS 2026-12-04(§14.1-6 · §14.1-10)
 - 도구 버전: node v25.5.0, pnpm 10.28.2, wrangler 4.153.0, openjdk 25.0.5
-- 상태: 항목 3(재구축) · 항목 4(운영 로그) 로컬 완료. 항목 1(weekly-generate.yml) · 항목 2(변경 subject만 재생성 · 구 해시 설명 제외) 미착수. Phase 6 종료 전 선행(운영자 일임 2026-11-20, 승인 2026-12-04).
+- 상태: 항목 2(스트림 교체 — 로컬 통합 시험) · 항목 3(재구축) · 항목 4(운영 로그) 로컬 완료. 항목 1(weekly-generate.yml) 미착수. Phase 6 종료 전 선행(운영자 일임 2026-11-20, 승인 2026-12-04).
 
 ## 완료 기준 대조
 
 | # | 완료 기준(PHASES.md 원문) | 결과 | 증거 |
 |---|---|---|---|
 | 1 | 배치 1회 완주 로그(각 단계 소요·LLM 호출 수) | 미착수 | 항목 1(weekly-generate.yml) 미착수 |
-| 2 | 새 해시 전환 후 화면 정상·구 설명 미노출 | 미착수 | 항목 2 미착수. 방법은 DECISIONS 2026-12-04 §14.1-6 (c) — 로컬 두 번째 시험용 스트림으로 통합 시험 |
+| 2 | 새 해시 전환 후 화면 정상·구 설명 미노출 | 통과(로컬 통합 시험 — 운영 전환은 하지 않았다) | 아래 "항목 2". DECISIONS 2026-12-04 §14.1-6 (c)대로 운영 스트림(`fca1971c…`)은 바꾸지 않고 시험용 스트림 B1·B2(커밋된 플랜을 계약 하나만 바꿔 전개 — LLM 호출 0)로 증명. gen `test/stream-switch.test.ts`(node:sqlite: A 적재 → B1 비활성 슬롯 적재·재검사 → 이월 설명 591건 → `UPDATE` 한 문장 전환 → 활성 1행·활성 슬롯 = B1 뷰·설명 표에 두 해시·설명 전수 재검증 위반 0 → `--rollback` A, 첫 활성화 뒤 모든 문장 직후 활성 행 정확히 1개) · worker `test/stream-switch.test.ts`(설명 API 세 곳이 활성 해시 설명만, 새 해시에 없는 대상은 null — 구 해시 것을 대신 내지 않음, 전환 뒤 같은 쿠키로 200·슬롯 b 값·ETag 바뀜, 되돌리면 반대). "화면"은 API 응답(계약 스키마 검증)으로 봤다 — 브라우저 캡처·원격 D1 전환은 하지 않았다 |
 | 3 | rebuild 결정론 테스트 통과 | 통과(로컬) | 아래 "항목 3" — `gen/test/rebuild.test.ts` 9건, 로컬 D1 재구축 6회(11-20 5회 + 12-04 통합 1회) 전체 체크섬 모두 `a3399ed9…` |
 
 ## 실행 명령과 출력
+
+### 항목 2 — 스트림 교체: 바뀐 subject 판정 · 이월 · 해시 전환(12-04, `phase-7/stream-switch`)
+
+**먼저 확인한 사실(설계서 v0.1.53 §4.1(b))**: 설명 컨텍스트(`gen/explain/context.ts`)에는 전역 seq·eventId·적재 시각이 없다 — `source_seq`는 라인·이력 정렬에만 쓰이고 값으로 들어가지 않는다(날짜는 `occurred_at`의 날짜 부분만). 실측: B1(다른 설계사 계약에 해약을 넣어 이벤트 9,439 → 9,417, 데모 설계사 선정 근거 seq가 HELD 6734 → 6718 · 재산정 3041 → 3036으로 밀림)에서 데모 3명 대상 591건이 **전부 그대로**였다. 판정 규칙은 느슨하게 하지 않았다(필드 제외 없음, 키 정렬 JSON 전체 비교).
+
+시험용 스트림(커밋된 플랜 = VCR 재생 → 계약 하나만 바꿈 → `world/expand.ts` → G1~G3, `gen/scripts/stream-variant.ts`, 금액은 전개기·규칙이 만든다):
+
+| 변형 | 바꾼 것 | 스트림 해시 | 이벤트 | G1 · G2 · G3 | 데모 설계사 |
+|---|---|---|---|---|---|
+| A(운영) | — | `fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c` | 9,439 | PASS · PASS · PASS | A-1001 · A-1002 · A-1003 |
+| B1 | A-1011(비데모 · 강제 케이스 없음)의 첫 계약 `POL-2025-11001`(2025-07-05)에 202510 해약 추가 | `93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7` | 9,417 | PASS · PASS · PASS | 그대로(선정 근거 seq만 밀림) |
+| B2 | A-1002(데모 2)의 강제 주입 아닌 첫 계약 `POL-2025-02001`(2025-07-05) 월납 120,000 → 130,000 | `4bd9f33e3a737a630b3562123e8c6bc519fc6b0fc6e8133dc28201289b31ebfc` | 9,439 | PASS · PASS · PASS | 그대로(근거 값까지 같음) |
+
+```bash
+$ pnpm --dir gen run stream:variant -- B1|B2 --out out/stream-switch/stream      # 같은 변형 2회 → 같은 해시(결정론)
+$ pnpm --dir gen run explain:diff -- --from <A> --to <B> --to-dir out/stream-switch/stream --carry --carry-dir out/stream-switch/explain
+```
+
+판정 결과(설명 대상마다 지금 설명 생성이 쓰는 컨텍스트 빌더로 옛·새 컨텍스트 → 키 정렬 JSON 동일 여부):
+
+| 전환 | 종류 | 그대로 | 바뀜 | 새로 생김 | 없어짐 |
+|---|---|---|---|---|---|
+| A → B1 | LINE | 482 | 0 | 0 | 0 |
+| | LIMIT | 21 | 0 | 0 | 0 |
+| | MONTH_DIFF | 88 | 0 | 0 | 0 |
+| A → B2 | LINE | 456 | 26 | 0 | 0 |
+| | LIMIT | 21 | 0 | 0 | 0 |
+| | MONTH_DIFF | 64 | 24 | 0 | 0 |
+
+- B2 바뀜 50건은 모두 A-1002. 라인 26 = 바꾼 계약의 라인 25(`line.amount` · `policySummary.monthlyPremium`) + 환수 채권 금액(`receivable.amount` — 월 합계에서 온다)이 바뀐 다른 계약 라인 1(`c-A1002-06-2`). 원장 없음(2025-07 체결 — 한도 시행 전)이라 LIMIT 0. 월비교 24 = 그 계약 라인이 있는 달과 그 다음 달(전월 비교).
+
+이월(`--carry` — 그대로인 대상의 활성 버전 PASS 레코드를 새 컨텍스트로 G4·G5·G6 재검증, LLM 호출 0):
+
+| 전환 | 그대로 | 옮김 | 재검증 탈락 | 이력 버전(옮기지 않음) | 생성 대상(캐시 없음) | 카세트로 재생 가능 | 실호출이 필요한 건수 |
+|---|---|---|---|---|---|---|---|
+| A → B1 | 591 | 591 | 0 | 16 | 0 | 0 | **0** |
+| A → B2 | 541 | 541 | 0 | 12 | 50(바뀜 50 — LINE 26 · MONTH_DIFF 24) | 0(`explain` · `explain.wai-gpt-oss-120b`) | **50** |
+
+- 실제 재생성 호출은 하지 않았다. 생성 대상 50건 목록은 로그에 있다.
+- 쓴 곳은 `gen/out/stream-switch/`(커밋 안 함) — `data/stream`·`data/explain`은 그대로(`git status --short data/` = `?? data/stream/ACTIVE`뿐, 로그 끝).
+
+시험(`pnpm -r test`에 포함):
+- `gen/test/stream-switch.test.ts` 12건 — B1·B2 생성·G1~G3·데모 설계사·seq 밀림 · 결정론(같은 변형 → 같은 해시) · 판정 표(위 수치 고정) · 정규화(키 순서 무시, 값·배열 순서·한쪽 키는 차이) · 1원 차이 → 바뀜 / 라인 삭제·추가 → 없어짐·새로 생김 · 이월 591 / 541 · 생성 대상 50 = 바뀜 전부 · 실호출 50 · 재검증에 걸리는 레코드(본문에 987,654,321원)는 옮기지 않음 · 멱등(다시 돌리면 이미 있음 591) · **해시 전환(node:sqlite, 마이그레이션 전부)** A → B1(`--no-switch` 적재·재검사 → 이월 설명 591 → 같은 적재 명령 재개 → `switch` 라벨 문장 하나 `UPDATE stream_meta SET active = CASE …`, `SET active` 문장은 그것뿐) → 확인(활성 1행 = B1 slot b · slot b 표 행 수 = B1 뷰 ≠ A 뷰 · slot a = A 뷰 · 설명 표 A 607 + B1 591 · `verify:explain` 경로 재검증 B1 591행 위반 0 · demo_agents 3명) → `rollback` A(재검증 607행 위반 0) · 첫 활성화 뒤 **모든 문장 직후 활성 행 = 1** · A → B2(B1 거쳐 비우기 `purgeInactive`가 B1 이월 설명도 지움 → B2 이월 541 → 전환 → 재검증 위반 0, 바뀜 50건은 B2 해시 행 0 · A 해시 행은 남음).
+- `worker/test/stream-switch.test.ts` 4건 — 슬롯 b에 새 해시(OTHER_HASH) 스트림을 두고 두 해시 설명이 함께 있을 때: 전환 전 라인 상세 · 한도 상세 · 월 비교가 구 해시 설명만(새 해시에만 있는 라인 c7은 null) → `UPDATE` 한 문장 전환 뒤 새 해시 설명만(새 해시에 없는 월비교 202609는 구 해시 행이 있어도 null) · 같은 쿠키로 200 · `/api/v1/me` 이름이 슬롯 b 값 · `asOf.streamHash` 새 해시 · 옛 ETag로 물어도 304가 아니라 200(새 ETag) · 공개 카드 `streamHash` 새 해시 → 되돌리기(다시 넣기 — 활성 그대로 — + 같은 UPDATE) 뒤 구 해시 설명만 · 활성 해시 행이 FAIL이면 구 해시 PASS 행을 대신 내지 않음. 활성이 아닌 해시 행 하나(c6)만 보는 기존 시험은 `worker/test/api.test.ts` "활성 프롬프트 버전·활성 스트림이 아닌 행은 null" — 중복하지 않고 전환 전/후 · 세 API만 더했다.
+- `gen/test/pick-stream.test.ts` 10건 — 아래 "기본 스트림".
+
+**기본 스트림 `data/stream/ACTIVE`**(설계서 v0.1.53 §5.4, `gen/load/views.ts` `pickStream`): `--stream` → ACTIVE(64자 해시 한 줄, 그 스트림의 `.jsonl`·`.meta.json`이 없으면 오류) → 스트림 1개면 그것 → 그 밖 오류(ACTIVE 안내). ACTIVE = `fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c` 커밋. 시험: `--stream` 우선 · 1개(ACTIVE 없음/있음) · 여러 개 + ACTIVE · 여러 개 + ACTIVE 없음 → 오류 · 0개 → 오류 · ACTIVE가 없는 해시(여러 개/1개) → 오류 · meta만 있고 `.jsonl` 없음 → 오류 · 형식 오류 · 커밋된 ACTIVE = 지금 고르는 스트림. 적재기·verify는 ACTIVE를 고치지 않는다(운영 재플랜 커밋에서 사람이 고친다).
+
+```bash
+$ NO_COLOR=1 pnpm -r test ; pnpm lint ; worker·gen·evals·packages/grounding typecheck
+```
+```
+packages/grounding  Tests  86 passed (86)
+web                 Tests  73 passed (73)
+evals               Tests  86 passed (86)
+worker              Tests 539 passed (539)   ← 535 + 스트림 전환 4(stream-switch.test.ts)
+gen                 Tests 243 passed (243)   ← 221 + 스트림 교체 12(stream-switch.test.ts) + 기본 스트림 10(pick-stream.test.ts)
+pnpm -r test exit=0 · pnpm lint exit=0 · typecheck exit=0
+gen vitest 벽시계 2.6s(새 시험 제외, 같은 기계 2회) → 7.4~7.9s(+약 5s — 변형 스트림 2개 생성·G2 리플레이·뷰 3개), worker 4.3s → 4.9s
+```
+로그: `docs/evidence/logs/phase-7-stream-switch-variants.log`(B1·B2 생성 · 결정론 · meta 요약), `phase-7-stream-switch-diff.log`(판정 · 이월 · 생성 대상 목록), `phase-7-stream-switch-integration.log`(새 시험 이름별), `phase-7-stream-switch-test.log`(`pnpm -r test`), `phase-7-stream-switch-lint.log`
+
 
 ### 통합 검증(12-04, `phase-7/integration`)
 
@@ -78,11 +140,21 @@ $ cd worker && NO_COLOR=1 pnpm exec vitest run test/log.test.ts test/ask-log.tes
 
 ## 산출물
 
+- 항목 2: `gen/explain/diff.ts`(`explain:diff` — 판정 · `--carry` · 생성 대상), `gen/scripts/stream-variant.ts`(`stream:variant` — 시험용 스트림 B1·B2), `gen/load/views.ts`(`pickStream` ACTIVE 규칙 · 스트림 폴더 인자 · 뷰 임시 폴더), `gen/load/flow.ts` · `d1.ts`(`--no-switch`), `data/stream/ACTIVE`, `gen/test/stream-switch.test.ts` · `pick-stream.test.ts`, `worker/test/stream-switch.test.ts`, 설계서 v0.1.53
 - `gen/load/rebuild.ts`, `gen/load/d1.ts`(설명 레코드 읽기·사규집·스텁 적재를 함수로 분리), `gen/test/rebuild.test.ts`, 루트·gen `package.json`의 `rebuild` 스크립트
 - `worker/src/obs/log.ts`, `worker/src/api/ask.ts`(askLogging), `worker/src/llm/providers.ts` · `answer.ts` · `api/http.ts` · `me.ts` · `turnstile.ts` · `index.ts`(텍스트 로그 → `logEvent`), `worker/test/log.test.ts` · `ask-log.test.ts` · `console.ts`
 - 설계서 v0.1.51(운영 로그) · v0.1.52(재구축 · §14.1-6 결정), `docs/DECISIONS.md` 2026-12-04 두 행, `docs/PHASES.md` Phase 7 cron 요일
 
 ## 결정·편차
+
+- 항목 2의 "라인 diff"는 **컨텍스트 diff**로 했다 — 설명 대상마다 설명 생성이 쓰는 컨텍스트 빌더로 옛·새 컨텍스트를 만들어 키 정렬 JSON이 같은지 본다(설명 본문이 기대는 값 전부가 대상, 감독 세션 설계).
+- B1은 지시 예시(월납 보험료) 대신 **해약 추가**로 했다 — 월납만 바꾸면 이벤트 수가 같아 전역 seq가 그대로라(첫 시도 `b926701d…` 9,439건, 데모 설계사 근거 seq 동일) "내용은 같은데 seq만 밀린" 경우를 시험할 수 없다. 해약 추가는 이벤트 수를 바꿔(9,417) 그 뒤 모든 설계사의 seq를 민다. 월납 변경은 B2에서 쓴다.
+- 시험용 스트림은 **커밋하지 않고 시험이 임시 폴더에 그때그때 만든다** — 스트림 하나 4.9MB(2개면 약 10MB), 생성은 플랜 재생 30ms · 전개 40ms · G1~G3 약 3s로 짧다. 플랜·규칙이 바뀌면 시험이 따라온다.
+- 이월 대상은 **활성 프롬프트 버전 · PASS 레코드만** — FAIL 레코드(지금 0건)와 이력 버전(v4 16건)은 옮기지 않는다. 그래서 새 해시에서는 옛 FAIL 대상이 생성 대상이 된다(옛 해시에서는 FAIL 레코드도 캐시라 배치가 건너뛰었다).
+- "실호출이 필요한 건수" = 생성 대상 중 카세트(`explain` · `explain.wai-gpt-oss-120b`)에 라벨이 있고 요청 해시가 지금 컨텍스트로 만든 해시와 같은 것을 뺀 수. 바뀐 대상은 컨텍스트가 달라 요청 해시도 달라서 카세트로 재생되지 않는다.
+- 적재 순서를 위해 `load:d1 --no-switch`를 더했다(재검사까지 하고 전환하지 않음 → 설명 적재 → 같은 명령 재개 → 전환). 기본 동작은 그대로.
+- `pickStream`: ACTIVE가 있으면 스트림이 1개여도 ACTIVE를 본다 — ACTIVE가 없는 해시를 가리키면 스트림이 1개여도 오류(지시의 "ACTIVE가 가리키는 해시의 스트림 파일이 없으면 오류"를 개수와 관계없이 적용 — 옛 스트림을 지우고 ACTIVE를 안 고친 커밋을 조용히 넘기지 않게).
+- `viewsOf`의 뷰 폴더를 부를 때마다 임시 폴더로 바꿨다 — 첫 전체 시험에서 `answer-fixture.test.ts` 1건이 `SyntaxError: Unterminated string in JSON`으로 실패(같은 스트림을 리플레이하는 시험 파일 셋이 `gen/out/views-fca1971cdbce`를 같이 써서 쓰는 중인 파일을 읽음 — 새 시험이 병렬 부하를 늘려 드러남). 고친 뒤 gen 3회 + 전체 2회 통과.
 
 - 재구축은 **로컬 D1 전용**(설계서 v0.1.52 §5.4). PHASES 항목 3의 "D1 비우고 다시 적재"를 원격에서 하면 그동안 화면이 비므로, 원격 재적재는 기존 슬롯 흐름이 맡는다.
 - Phase 6 종료 전에 Phase 7 항목 3·4를 선행했다 — 운영자 일임(2026-11-20 "프롬프트 문구나 다른 건 일임"), 승인(2026-12-04).
@@ -98,5 +170,7 @@ $ cd worker && NO_COLOR=1 pnpm exec vitest run test/log.test.ts test/ask-log.tes
 
 ## 남은 이슈
 
-- 항목 1(weekly-generate.yml) · 항목 2(변경 subject만 재생성 · 구 해시 설명 API 제외 · 다중 스트림) 미착수 — 완료 기준 1 · 2 미충족.
+- 항목 1(weekly-generate.yml) 미착수 — 완료 기준 1 미충족. 주간 체인에 넣을 때 스트림 교체 단계는 `explain:diff --carry` → `explain --batch`(생성 대상만) → `load:d1 --no-switch` → `--explain` → 전환 순서다(설계서 v0.1.53 §4.1(b)).
+- 완료 기준 2는 로컬 통합 시험으로만 확인했다 — 원격 D1 전환·브라우저 화면 캡처는 하지 않았다(운영 재플랜은 수동 작업, DECISIONS 2026-12-04 §14.1-6 (c)). 운영 재플랜 비용: 새 플랜이면 설명 거의 전부(591건 — 강제 주입 계약에서 온 것만 남을 가능성) ÷ 하루 90회 ≈ 7일, 골든 60문항 기대 사실 재도출.
+- 운영 재플랜 커밋에서 `data/stream/ACTIVE`를 새 해시로 같은 커밋에 고쳐야 한다 — 고치지 않으면 `--stream` 없는 워크플로(eval-on-prompt-change · daily-explain · capture-local)가 계속 옛 스트림을 쓴다.
 - 평가 하네스(`evals/src/run.ts`)가 worker 공급자 코드(`worker/src/llm/*`)를 Node에서 돌리므로, 운영 로그 변경 뒤 평가 실행 로그의 공급자 시도 줄이 `[llm] ok` · `[fallback]` 텍스트에서 JSON `llm` 줄로 바뀐다. 저장소 안에서 그 텍스트 줄을 읽는 코드는 없다(검색 확인) — 다음 평가 런 로그를 읽을 때 모양이 다르다는 점만 유의.

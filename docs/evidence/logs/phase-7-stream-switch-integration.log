@@ -1,0 +1,56 @@
+$ pnpm --dir gen exec vitest run --reporter=verbose test/stream-switch.test.ts test/pick-stream.test.ts && pnpm --dir worker exec vitest run --reporter=verbose test/stream-switch.test.ts
+
+ RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a7e8d36e68a508212/gen
+
+(node:98182) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/pick-stream.test.ts > pickStream > --stream이 있으면 그것(ACTIVE·개수와 무관) 1ms
+ ✓ test/pick-stream.test.ts > pickStream > 스트림 1개 · ACTIVE 없음 → 그 스트림(예전 동작) 0ms
+ ✓ test/pick-stream.test.ts > pickStream > 스트림 1개 · ACTIVE가 그것을 가리킴 → 그 스트림 0ms
+ ✓ test/pick-stream.test.ts > pickStream > 여러 개 · ACTIVE → ACTIVE가 가리키는 스트림(앞뒤 공백·줄바꿈 무시) 1ms
+ ✓ test/pick-stream.test.ts > pickStream > 여러 개 · ACTIVE 없음 → 오류(ACTIVE 안내) 1ms
+ ✓ test/pick-stream.test.ts > pickStream > 스트림 0개 · ACTIVE 없음 → 오류 0ms
+ ✓ test/pick-stream.test.ts > pickStream > ACTIVE가 없는 해시를 가리키면 오류(스트림이 여러 개여도 1개여도) 1ms
+ ✓ test/pick-stream.test.ts > pickStream > ACTIVE가 meta만 있고 .jsonl이 없는 해시를 가리키면 오류 1ms
+ ✓ test/pick-stream.test.ts > pickStream > ACTIVE 형식이 해시가 아니면 오류 0ms
+ ✓ test/pick-stream.test.ts > pickStream > 커밋된 data/stream/ACTIVE는 커밋된 활성 스트림을 가리킨다 0ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 시험용 스트림 > B1(비데모 설계사 계약에 해약 추가): 해시 다름 · G1~G3 PASS · 데모 설계사 3명 그대로 · 이벤트 수가 달라 전역 seq가 밀린다 1ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 시험용 스트림 > B2(데모 설계사 A-1002의 강제 주입 아닌 계약 월납 변경): G1~G3 PASS · 데모 설계사 3명 그대로 · 이벤트 수 같음 0ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 시험용 스트림 > 같은 변형은 같은 해시(결정론) 1035ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 바뀐 subject 판정(지금 설명 생성이 쓰는 컨텍스트 빌더 — 정규화 JSON 동일 여부) > B1: 데모 설계사 3명의 대상 591건이 전부 그대로(seq가 밀려도) 0ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 바뀐 subject 판정(지금 설명 생성이 쓰는 컨텍스트 빌더 — 정규화 JSON 동일 여부) > B2: A-1002의 일부 대상만 바뀜(라인 26 · 월비교 24), 새로 생김·없어짐 0 1ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 바뀐 subject 판정(지금 설명 생성이 쓰는 컨텍스트 빌더 — 정규화 JSON 동일 여부) > 정규화: 키 순서는 무시하고 값·배열 순서·한쪽에만 있는 키는 차이로 센다 0ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 바뀐 subject 판정(지금 설명 생성이 쓰는 컨텍스트 빌더 — 정규화 JSON 동일 여부) > 컨텍스트 값 하나(라인 금액 1원)만 달라도 바뀜, 라인이 사라지면 없어짐·생기면 새로 생김 9ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 이월(--carry): 그대로인 대상의 설명을 새 컨텍스트로 G4~G6 재검증 뒤 새 해시로 > B1: 591건 전부 옮김(재검증 탈락 0, 이력 버전 16건은 옮기지 않음) → 생성 대상 0 · 실호출 0 288ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 이월(--carry): 그대로인 대상의 설명을 새 컨텍스트로 G4~G6 재검증 뒤 새 해시로 > B2: 그대로 541건만 옮김 → 생성 대상 50 = 바뀐 대상 전부(라인 26 · 월비교 24), 카세트로 재생할 수 있는 것 0 → 실호출 50 250ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 이월(--carry): 그대로인 대상의 설명을 새 컨텍스트로 G4~G6 재검증 뒤 새 해시로 > 재검증에 걸리는 레코드는 옮기지 않는다(본문에 컨텍스트 밖 숫자 — 검증기 우회 없음) 3ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 해시 전환(node:sqlite — 비활성 슬롯 적재 → 이월 설명 적재 → UPDATE 한 문장 전환 → 되돌리기) > A → B1 → (되돌리기) A: 활성 1행 = 전환 대상, 활성 슬롯 = 그 스트림의 뷰, 설명 표에는 두 해시가 함께, 어느 시점에도 활성 행은 정확히 1개 186ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 해시 전환(node:sqlite — 비활성 슬롯 적재 → 이월 설명 적재 → UPDATE 한 문장 전환 → 되돌리기) > A → B2(이월분만): 바뀐 대상 50건은 새 해시 설명이 없고(구 해시 행은 남아 있다), 이월분은 B2 슬롯 표로 재검증 위반 0 177ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  11:52:01
+   Duration  7.17s (transform 120ms, setup 0ms, import 202ms, tests 6.91s, environment 0ms)
+
+(node:98320) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a7e8d36e68a508212/worker
+
+▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+
+
+▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+
+
+ ✓ test/stream-switch.test.ts > 해시 전환과 설명 API(라인 상세 · 한도 상세 · 월 비교) > 전환 전: 활성(구) 해시 설명만 — 새 해시에만 있는 대상은 null, 설명 표에는 두 해시가 함께 43ms
+ ✓ test/stream-switch.test.ts > 해시 전환과 설명 API(라인 상세 · 한도 상세 · 월 비교) > UPDATE 한 문장으로 전환한 뒤: 새 해시 설명만, 새 해시에 없는 대상은 null(구 해시 것을 내지 않음), 같은 쿠키로 화면 정상, ETag가 바뀐다 43ms
+ ✓ test/stream-switch.test.ts > 해시 전환과 설명 API(라인 상세 · 한도 상세 · 월 비교) > 되돌리면(rollback: 다시 넣기 + 같은 UPDATE) 다시 구 해시 설명만 44ms
+ ✓ test/stream-switch.test.ts > 해시 전환과 설명 API(라인 상세 · 한도 상세 · 월 비교) > 활성 해시 행이 FAIL이면 구 해시의 PASS 행이 있어도 본문 없이 FAIL(대신 내지 않는다) 20ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  11:52:09
+   Duration  987ms (transform 189ms, setup 238ms, import 305ms, tests 151ms, environment 0ms)
+
+exit=0

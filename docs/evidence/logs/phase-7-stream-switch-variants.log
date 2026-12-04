@@ -1,0 +1,40 @@
+$ pnpm --dir gen run stream:variant -- B1 --out out/stream-switch/stream && pnpm --dir gen run stream:variant -- B2 --out out/stream-switch/stream && pnpm --dir gen run stream:variant -- B1 --out out/stream-switch/again && ls gen/out/stream-switch/stream gen/out/stream-switch/again && pnpm --dir gen exec node -e 'const fs=require("fs");for(const f of fs.readdirSync("out/stream-switch/stream").filter(x=>x.endsWith(".meta.json"))){const m=JSON.parse(fs.readFileSync("out/stream-switch/stream/"+f));console.log(m.streamSha256.slice(0,12), "events", m.eventCount, "gates", JSON.stringify(m.gates), "plan.source", m.plan.source, "liveCalls", m.plan.liveCalls, "tables", JSON.stringify(m.replay.tables))}'
+
+> @copilot/gen@ stream:variant /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a7e8d36e68a508212/gen
+> node scripts/stream-variant.ts -- B1 --out out/stream-switch/stream
+
+B1: 데모 설계사와 무관한 변경 — 강제 케이스 없는 비데모 설계사의 첫 계약에 4회차 해약 추가(전역 seq가 밀린다)
+  바꾼 계약 POL-2025-11001(A-1011 WHOLE-LIFE-20Y 2025-07-05) {"monthlyPremium":120000,"lifecycle":[]} → {"monthlyPremium":120000,"lifecycle":[{"ym":"202510","event":"CANCEL"}]}
+  stream 93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7 (9417건) G1 PASS · G2 PASS · G3 PASS
+  데모 설계사 1=A-1001(1 100) · 2=A-1002(6718 s-A1002-12-1 15 4) · 3=A-1003(3036 l-A1003-13 r-A1003-1 1342 1561)
+  → out/stream-switch/stream/93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7.jsonl + .meta.json
+
+> @copilot/gen@ stream:variant /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a7e8d36e68a508212/gen
+> node scripts/stream-variant.ts -- B2 --out out/stream-switch/stream
+
+B2: 데모 설계사의 (강제 주입이 아닌) 계약 변경 — A-1002의 첫 계약 월납 보험료 +10,000
+  바꾼 계약 POL-2025-02001(A-1002 WHOLE-LIFE-20Y 2025-07-05) {"monthlyPremium":120000,"lifecycle":[]} → {"monthlyPremium":130000,"lifecycle":[]}
+  stream 4bd9f33e3a737a630b3562123e8c6bc519fc6b0fc6e8133dc28201289b31ebfc (9439건) G1 PASS · G2 PASS · G3 PASS
+  데모 설계사 1=A-1001(1 100) · 2=A-1002(6734 s-A1002-12-1 15 4) · 3=A-1003(3041 l-A1003-13 r-A1003-1 1341 1561)
+  → out/stream-switch/stream/4bd9f33e3a737a630b3562123e8c6bc519fc6b0fc6e8133dc28201289b31ebfc.jsonl + .meta.json
+
+> @copilot/gen@ stream:variant /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a7e8d36e68a508212/gen
+> node scripts/stream-variant.ts -- B1 --out out/stream-switch/again
+
+B1: 데모 설계사와 무관한 변경 — 강제 케이스 없는 비데모 설계사의 첫 계약에 4회차 해약 추가(전역 seq가 밀린다)
+  바꾼 계약 POL-2025-11001(A-1011 WHOLE-LIFE-20Y 2025-07-05) {"monthlyPremium":120000,"lifecycle":[]} → {"monthlyPremium":120000,"lifecycle":[{"ym":"202510","event":"CANCEL"}]}
+  stream 93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7 (9417건) G1 PASS · G2 PASS · G3 PASS
+  데모 설계사 1=A-1001(1 100) · 2=A-1002(6718 s-A1002-12-1 15 4) · 3=A-1003(3036 l-A1003-13 r-A1003-1 1342 1561)
+  → out/stream-switch/again/93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7.jsonl + .meta.json
+gen/out/stream-switch/again:
+93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7.jsonl
+93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7.meta.json
+
+gen/out/stream-switch/stream:
+4bd9f33e3a737a630b3562123e8c6bc519fc6b0fc6e8133dc28201289b31ebfc.jsonl
+4bd9f33e3a737a630b3562123e8c6bc519fc6b0fc6e8133dc28201289b31ebfc.meta.json
+93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7.jsonl
+93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7.meta.json
+4bd9f33e3a73 events 9439 gates {"G1":"PASS","G2":"PASS","G3":"PASS"} plan.source vcr+variant:B2 liveCalls 0 tables {"agent_profile":30,"earnings_line":5200,"earnings_month":962,"policy_limit":182,"policy_limit_history":215,"deferral_item":210,"clawback_item":30,"policy_flag":181,"recon_result":0}
+93c202960fed events 9417 gates {"G1":"PASS","G2":"PASS","G3":"PASS"} plan.source vcr+variant:B1 liveCalls 0 tables {"agent_profile":30,"earnings_line":5177,"earnings_month":962,"policy_limit":182,"policy_limit_history":215,"deferral_item":210,"clawback_item":30,"policy_flag":182,"recon_result":0}
+exit=0

@@ -1,0 +1,137 @@
+$ pnpm --dir gen run explain:diff -- --from fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c --to 93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7 --to-dir out/stream-switch/stream --carry --carry-dir out/stream-switch/explain && pnpm --dir gen run explain:diff -- --from fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c --to 4bd9f33e3a737a630b3562123e8c6bc519fc6b0fc6e8133dc28201289b31ebfc --to-dir out/stream-switch/stream --carry --carry-dir out/stream-switch/explain && wc -l gen/out/stream-switch/explain/*/*.jsonl && git status --short data/
+
+> @copilot/gen@ explain:diff /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a7e8d36e68a508212/gen
+> node explain/diff.ts -- --from fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c --to 93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7 --to-dir out/stream-switch/stream --carry --carry-dir out/stream-switch/explain
+
+explain:diff fca1971cdbce → 93c202960fed (데모 A-1001·A-1002·A-1003 → A-1001·A-1002·A-1003)
+  kind            SAME  CHANGED    ADDED  REMOVED
+  LINE             482        0        0        0
+  LIMIT             21        0        0        0
+  MONTH_DIFF        88        0        0        0
+  합계              591        0        0        0
+carry → 93c202960fed: SAME 591 · 옮김 591 · 이미 있음 0 · 재검증 탈락 0 · 레코드 없음 0 · FAIL 레코드 0 · 이력 버전(옮기지 않음) 16
+생성 대상(캐시 없음) 0 — 없음 · LINE 0 · LIMIT 0 · MONTH_DIFF 0
+  카세트 재생 가능: explain 0 · explain.wai-gpt-oss-120b 0 → 실호출이 필요한 건수 0
+
+> @copilot/gen@ explain:diff /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a7e8d36e68a508212/gen
+> node explain/diff.ts -- --from fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c --to 4bd9f33e3a737a630b3562123e8c6bc519fc6b0fc6e8133dc28201289b31ebfc --to-dir out/stream-switch/stream --carry --carry-dir out/stream-switch/explain
+
+explain:diff fca1971cdbce → 4bd9f33e3a73 (데모 A-1001·A-1002·A-1003 → A-1001·A-1002·A-1003)
+  kind            SAME  CHANGED    ADDED  REMOVED
+  LINE             456       26        0        0
+  LIMIT             21        0        0        0
+  MONTH_DIFF        64       24        0        0
+  합계              541       50        0        0
+  달라진 경로(대상 수): LINE:line.amount 25 · LINE:policySummary.monthlyPremium 25 · MONTH_DIFF:byType[].amount 24 · MONTH_DIFF:lines[].amount 24 · MONTH_DIFF:month.gross 24 · MONTH_DIFF:byType[].previousAmount 23 · MONTH_DIFF:previous.gross 23 · MONTH_DIFF:month.net 22 · MONTH_DIFF:month.withholdingTax 22 · MONTH_DIFF:previous.net 21 · MONTH_DIFF:previous.withholdingTax 21 · MONTH_DIFF:derived.netDelta 6 · LINE:receivable.amount 1 · MONTH_DIFF:byType[].delta 1 · MONTH_DIFF:derived.grossDelta 1
+  CHANGED explain:LINE:A-1002:c-A1002-01-1  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-06-2  [receivable.amount]
+  CHANGED explain:LINE:A-1002:c-A1002-01-2  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-3  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-4  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-5  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-6  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-7  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-8  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-9  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-10  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-11  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-12  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-13  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-14  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-15  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-16  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-17  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-18  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-19  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-20  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-21  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-22  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-23  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-24  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:LINE:A-1002:c-A1002-01-25  [line.amount, policySummary.monthlyPremium]
+  CHANGED explain:MONTH_DIFF:A-1002:202607  [byType[].amount, byType[].delta, derived.grossDelta, lines[].amount, month.gross]
+  CHANGED explain:MONTH_DIFF:A-1002:202608  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, previous.gross]
+  CHANGED explain:MONTH_DIFF:A-1002:202609  [byType[].amount, byType[].previousAmount, derived.netDelta, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross]
+  CHANGED explain:MONTH_DIFF:A-1002:202610  [byType[].amount, byType[].previousAmount, derived.netDelta, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202611  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202612  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202701  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202702  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202703  [byType[].amount, byType[].previousAmount, derived.netDelta, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202704  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202705  [byType[].amount, byType[].previousAmount, derived.netDelta, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202706  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202707  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202708  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202709  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202710  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202711  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202712  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202801  [byType[].amount, byType[].previousAmount, derived.netDelta, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202802  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202803  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202804  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202805  [byType[].amount, byType[].previousAmount, derived.netDelta, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+  CHANGED explain:MONTH_DIFF:A-1002:202806  [byType[].amount, byType[].previousAmount, lines[].amount, month.gross, month.net, month.withholdingTax, previous.gross, previous.net, previous.withholdingTax]
+carry → 4bd9f33e3a73: SAME 541 · 옮김 541 · 이미 있음 0 · 재검증 탈락 0 · 레코드 없음 0 · FAIL 레코드 0 · 이력 버전(옮기지 않음) 12
+생성 대상(캐시 없음) 50 — CHANGED 50 · LINE 26 · LIMIT 0 · MONTH_DIFF 24
+  카세트 재생 가능: explain 0 · explain.wai-gpt-oss-120b 0 → 실호출이 필요한 건수 50
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-1
+  생성 CHANGED explain:LINE:A-1002:c-A1002-06-2
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-2
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-3
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-4
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-5
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-6
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-7
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-8
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-9
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-10
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-11
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-12
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-13
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-14
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-15
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-16
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-17
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-18
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-19
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-20
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-21
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-22
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-23
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-24
+  생성 CHANGED explain:LINE:A-1002:c-A1002-01-25
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202607
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202608
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202609
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202610
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202611
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202612
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202701
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202702
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202703
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202704
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202705
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202706
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202707
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202708
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202709
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202710
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202711
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202712
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202801
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202802
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202803
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202804
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202805
+  생성 CHANGED explain:MONTH_DIFF:A-1002:202806
+      21 gen/out/stream-switch/explain/4bd9f33e3a737a630b3562123e8c6bc519fc6b0fc6e8133dc28201289b31ebfc/limit.jsonl
+     456 gen/out/stream-switch/explain/4bd9f33e3a737a630b3562123e8c6bc519fc6b0fc6e8133dc28201289b31ebfc/line.jsonl
+      64 gen/out/stream-switch/explain/4bd9f33e3a737a630b3562123e8c6bc519fc6b0fc6e8133dc28201289b31ebfc/month_diff.jsonl
+      21 gen/out/stream-switch/explain/93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7/limit.jsonl
+     482 gen/out/stream-switch/explain/93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7/line.jsonl
+      88 gen/out/stream-switch/explain/93c202960feddffca73467f0915bef66ab94aaf0bff4c72ffeb96c199af97fb7/month_diff.jsonl
+    1132 total
+?? data/stream/ACTIVE
+exit=0
