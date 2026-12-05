@@ -1,0 +1,13 @@
+$ env E2E_CAPTURE=1 pnpm --filter @copilot/web exec playwright test -c playwright.degraded.config.ts   # 2026-12-05T02:56:13Z, 브랜치 phase-8/integration 8b8b3fc + 작업 트리 변경, E2E_CAPTURE=1 — 저하 모드 캡처 다시 뜨기
+
+Running 4 tests using 1 worker
+
+(node:42646) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [mobile-chromium] › e2e/degraded.e2e.ts:12:3 › 저하 모드 · 데모 1: 예산 0 — 화면 4 입력창 · 칩 비활성 + 남은 시간 / 명세 · 한도 · 설명은 정상(D1 값) (485ms)
+  ✓  2 [mobile-chromium] › e2e/degraded.e2e.ts:12:3 › 저하 모드 · 데모 2: 예산 0 — 화면 4 입력창 · 칩 비활성 + 남은 시간 / 명세 · 한도 · 설명은 정상(D1 값) (383ms)
+  ✓  3 [mobile-chromium] › e2e/degraded.e2e.ts:12:3 › 저하 모드 · 데모 3: 예산 0 — 화면 4 입력창 · 칩 비활성 + 남은 시간 / 명세 · 한도 · 설명은 정상(D1 값) (402ms)
+  ✓  4 [mobile-chromium] › e2e/degraded.e2e.ts:48:1 › 저하 모드(공개): 예산·관측 — 오늘 전체 질문 상한 0 (146ms)
+
+  4 passed (5.0s)
+[exit 0, 벽시계 5.5초]

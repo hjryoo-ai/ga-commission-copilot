@@ -1,4 +1,4 @@
-$ pnpm --filter @copilot/web run bundle:size   # 2026-12-05T02:56:29Z, 브랜치 phase-8/integration 8b8b3fc + 작업 트리 변경, e2e가 만든 web/dist
+$ pnpm --filter @copilot/web run bundle:size   # 2026-12-05T02:58:18Z, 브랜치 phase-8/integration e1ecd26 + 작업 트리 변경, 위 web 빌드의 dist
 
 > @copilot/web@ bundle:size /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/web
 > node scripts/bundle-size.mjs

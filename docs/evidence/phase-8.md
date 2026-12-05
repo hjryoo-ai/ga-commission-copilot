@@ -1,9 +1,9 @@
-# Phase 8 — README·데모 정리·E2E 증거(진행 중)
+# Phase 8 — README·데모 정리·E2E 증거(진행 중 — 통합 완료, 공개 URL · Lighthouse · 비용 증빙 남음)
 
-- 수행일: 2026-12-05(항목 2 · 3 · 4 중 번들 상한, 로컬 브랜치 `phase-8/e2e` — `phase-7/weekly` 끝 `fc679c9`에서)
-- 기준 문서: 설계서 v0.1.56 §8(§8-1 · §8-4 칩 · §8 끝 번들 상한) · §1.4 · §12 Phase 8(E2E 실행 방식 v0.1.56 · Playwright CI v0.1.13) · 부록 C, 상위 설계서 §8 · §10(v1.7 번들 상한 정의), PHASES.md Phase 8
+- 수행일: 2026-12-05(항목 1, 로컬 브랜치 `phase-8/readme` · 항목 2 · 3 · 4 중 번들 상한, 로컬 브랜치 `phase-8/e2e` — 둘 다 `phase-7/weekly` 끝 `fc679c9`에서) · 2026-12-05(통합 — 두 브랜치를 main `75ccd3b` 위 `phase-8/integration`으로 cherry-pick, 보완 5가지)
+- 기준 문서: 설계서 v0.1.57(§8-4 칩 규칙 보완) · v0.1.56 §8(§8-1 · §8-4 칩 · §8 끝 번들 상한) · §1.4 · §12 Phase 8(E2E 실행 방식 v0.1.56 · Playwright CI v0.1.13) · 부록 C, 상위 설계서 §8 · §10(v1.7 번들 상한 정의), PHASES.md Phase 8
 - 도구 버전: node v25.5.0, pnpm 10.28.2, wrangler 4.153.0, @playwright/test 1.64.1, openjdk 25.0.5
-- 상태: 항목 2(칩) · 항목 3(E2E · CI job) · 항목 4 앞부분(번들 상한 CI) **로컬 완료 — CI 러너에서는 아직 안 돌았다**(푸시 전). 항목 1(README) · 항목 4 뒷부분(Lighthouse) · 항목 5(최종 URL · 비용 증빙)는 이 작업 범위 밖(README·§10은 다른 작업).
+- 상태: 항목 1(README · 무료 한도 재확인) · 항목 2(칩 — v0.1.57 보완) · 항목 3(E2E · CI job) · 항목 4 앞부분(번들 상한 CI) **로컬 완료 — CI 러너에서는 아직 안 돌았다**(푸시 전). 항목 4 뒷부분(Lighthouse) · 항목 5(최종 URL · 총 LLM 호출 수 · 비용 0원 증빙)와 완료 기준 1(공개 URL)은 남았다.
 - Phase 7 수용 전 선행: 운영자 2026-12-05 "다음진행"(감독 세션의 "Phase 8 선행" 제안에 대한 답) — CLAUDE.md "다음 Phase 코드를 미리 만들지 않는다"의 예외.
 
 ## 완료 기준 대조
@@ -11,15 +11,24 @@
 | # | 완료 기준(PHASES.md 원문) | 결과 | 증거 |
 |---|---|---|---|
 | 1 | 새 브라우저에서 URL만으로 7개 화면 전부 데이터 표시 | **미확인(공개 URL) — 로컬 서버로만 확인** | 로컬 `wrangler dev --local`에서 7개 화면 × 데모 3명이 D1 값과 맞게 보이는 것은 E2E로 확인(아래 "항목 3"). 공개 URL 캡처는 다른 작업(사람 작업) |
-| 2 | E2E 통과 | **통과(로컬) — CI 러너 미확인** | 로컬 2회 연속 통과(기본 33 + 저하 모드 4, 각 벽시계 22초) — `docs/evidence/logs/phase-8-e2e-run1.log` · `run2.log`. CI job `e2e`는 푸시 전이라 한 번도 돌지 않았다 |
-| 3 | README의 모든 증거 링크 유효 | 미착수 — 다른 작업(README) | — |
+| 2 | E2E 통과 | **통과(로컬) — CI 러너 미확인** | 통합 뒤(칩 v0.1.57 · 캡처 조건 수정 포함) 로컬 통과: 기본 33(14.8s) + 저하 모드 4(4.9s), 벽시계 20.7초 — `docs/evidence/logs/phase-8-integration-e2e.log`. 통합 전 2회(각 22초)는 `phase-8-e2e-run1.log` · `run2.log`. CI job `e2e`는 푸시 전이라 한 번도 돌지 않았다 |
+| 3 | README의 모든 증거 링크 유효 | **통과(상대 링크) · 외부 URL은 1회 확인** | 상대 링크 98개 전부 유효 · pending 0 — 시험 `gen/test/readme-links.test.ts` 8건(`pnpm -r test`에 포함), 출력 `docs/evidence/logs/phase-8-integration-readme-links.log`. 외부 URL 4개(`/` · `/evals` · `/budget` · `/api/v1/health`)는 2026-12-05 02:29Z 1회 200(`docs/evidence/logs/phase-8-readme-external.log`) — 통합 뒤 다시 부르지 않았다 |
+
+## 항목 1 — README.md · 무료 한도 재확인(2026-12-05, 브랜치 `phase-8/readme` → 통합, LLM 호출 0)
+
+- 무료 한도 재확인(limits-check 절차): 공식 페이지 34개를 GET 1회씩 받아 원문 문장을 그대로 대조 — **수치 변경 0건**. 문구·목록·출처 변경 5건(Workers AI 결제 수단 필요 모델에 `inkling-2-small`, Turnstile 토큰 재사용 탐지는 최종 일관, Groq 무료 조건 출처 → Billing FAQ, Gemini 문서 주소·"일부 프로젝트는 확인 필요", Vercel "비상업" 문구를 공식 페이지에서 찾지 못함)과 비어 있던 GitHub Actions 행 채움. §6.2 예산 · 설계 제약 영향 없음, 코드 변경 없음. 설계서 v0.1.55(§10 · 변경 이력), 기록 `docs/limits-check.md` "2026-12-05 재확인", 요청 요약 `docs/evidence/logs/phase-8-readme-limits.log`. 미확인(사람 작업): Gemini 모델별 수치(콘솔 전용), Vercel 비상업 조건.
+- README.md(루트, 한국어): 소개·공개 URL → 면책(§9) → 이 데모가 하지 않는 것 3줄(§8-1 · §2.2) → 화면 7개(통합 때 E2E 시험 · 로컬 캡처 · 번들 상한 · 이 문서 링크를 더함) → 부록 C 6항목(항목마다 증거 링크) → 구조(§3.3) → 무료 한도 표(확인일 2026-12-05) → 알려진 한계(통합 때 "예시 칩은 기준 런 통과 문항 위주" 한 줄) → 로컬 실행 → 문서 지도. 수치는 저장소 안 출처에서 직접 확인한 값만, 목표 미달은 그대로(r1 그라운딩 55.26% / 목표 97%, 거부 83.33 / 90, 툴 66.67 / 90, 내용 28.89 / 85, 오답 유도 8문항 0/8 — 6건은 검증기가 막음).
+- 링크 시험: `gen/test/readme-links.test.ts` 8건(`pnpm -r test`에 포함). 통합 뒤 상대 링크 98개 전부 유효 · pending 0 — `gen/test/readme-links.pending.txt`의 세 줄(PR #16 캡처 2장 · 4차 관문 로그)은 PR #17이 main에 들어와 지웠다(파일과 예외 장치는 주석과 함께 남김). 출력 `docs/evidence/logs/phase-8-integration-readme-links.log`(통합 전 `phase-8-readme-links.log` · `phase-8-readme-test.log`).
+- 외부 URL 수동 점검(`node gen/scripts/readme-links.ts --external`, 2026-12-05 02:29Z, `/api/v1/ask` 제외): `/` · `/evals` · `/budget` 200(HTML), `/api/v1/health` 200(streamHash `fca1971c…`, earningsLines 5200). 루트를 끝 슬래시 유무로 두 번 불러 중복 제거를 고쳤다(재실행 안 함). `docs/evidence/logs/phase-8-readme-external.log`. 통합 뒤에는 부르지 않았다.
+- "로컬 실행" 블록 실행 확인(통합 뒤, 새 로컬 D1 — 이 worktree에 `worker/.wrangler`가 없는 상태에서 시작, Cloudflare 자격 증명 비움, `worker/.dev.vars` 없음): 원문 블록은 위에서 아래로 모두 exit 0(`pnpm -r test` 전부 통과 · lint · world:plan/expand/verify — `data/` 변경 없음 · gradlew test · 마이그레이션 · 적재 · web 빌드 · `wrangler dev --local` → `/api/v1/health` 200, `earningsLines` 5200). 틀린 곳 둘을 고쳤다 — ① 적재 줄에 `--explain`이 없어 화면 2 · 3 설명이 빠진다 ② `.dev.vars` 없이는 세션 발급이 500(`SESSION_SECRET` 없음 — `worker/src/api/session.ts`)이라 화면 1에서 설계사를 못 고른다. 고친 블록 = `pnpm run e2e:prepare` → web 빌드 → `wrangler dev --local --env-file .dev.vars.e2e`(→ health 200, 바인딩 표에 `SESSION_SECRET` · `POLICY_KEY_SECRET` "(hidden)") + E2E 두 줄(`playwright install chromium` · `pnpm --filter @copilot/web run e2e`). 고친 블록도 같은 D1에서 돌렸다. `docs/evidence/logs/phase-8-readme-local-run.log`.
+- `docs/README-draft.md`: 본문을 지우고 "README.md로 옮겼다" 안내만 남겼다(`docs/evidence/phase-6.md`가 이 파일을 가리킨다).
 
 ## 항목 2 — 화면 1 카드 · 화면 4 칩
 
 ### 화면 1 카드(§8-1)
 고친 것 없음 — 이미 §8-1대로였다: 이름 · 등급 · 소속 · 계약 수 · 대표 케이스(`demo_agents.card_label` 그대로, `GET /api/v1/demo/agents`), 서비스 한 줄 설명, "이 데모가 하지 않는 것" 3줄(계산 · 고객 제시 · 실제 규정 판정). E2E가 카드 값을 D1(`demo_agents` · `agent_profile_<slot>`)과 대조한다.
 
-### 화면 4 칩(§8-4 v0.1.56)
+### 화면 4 칩(§8-4 v0.1.56 → 통합 때 v0.1.57로 보완 — 아래 "칩 규칙 보완")
 전에는 데모 설계사 1의 부록 A 6건이 세 설계사에게 똑같이 보였다(`web/src/examples.ts`에 손으로 적은 목록). 이제 선택한 설계사의 골든 질문 6개.
 
 - 생성: `node web/scripts/examples.mjs`(골든 `evals/cases.jsonl` 읽기만) → `web/src/examples.json`. 화면은 `examplesFor(asOf.demoNo)`로 읽는다(web은 evals를 import하지 않는다).
@@ -31,6 +40,24 @@
 | 1 | A-1001 | A-01 · A-02 · A-03 · A-05 · A-08 · G-47 |
 | 2 | A-1002 | G-13 · G-14 · G-27 · G-28 · G-32 · G-40 |
 | 3 | A-1003 | G-15 · G-16 · G-24 · G-26 · G-35 · G-43 |
+
+(위 표는 v0.1.56 규칙의 결과 — 지금 칩은 아래 "칩 규칙 보완"의 표.)
+
+### 칩 규칙 보완(설계서 v0.1.57 — 통합, 감독 세션 결정 · 운영자 일임 2026-11-20)
+- 왜: v0.1.56 규칙으로 고른 18개 중 관문 기준 런 `20261113T225638-baseline-r1`(answer=v3)에서 통과한 문항은 **4개**(A-08 · G-47 · G-40 · G-43 — 모두 규정)뿐이었다. 방문자가 칩을 누르면 대부분 보류 문구나 빠진 답을 받는다.
+- 새 규칙: ① 유형 line → limit → deferral → rule마다 하나(같은 유형 안에서는 기준 런 통과 문항 먼저, 없으면 골든 첫 문항) ② 남은 자리는 기준 런 통과 문항(본인 → 다른 설계사의 규정, 골든 순서) ③ 모자라면 v0.1.56 규칙, 그래도 모자라면 실패. 보이는 순서는 골든 순서.
+- 기준 런 통과 목록: `web/scripts/examples.reference.json`(`runId` · `promptVersions.answer` v3 · `source` 공개 `/api/v1/evals/20261113T225638-baseline-r1` · `fetchedAt` 2026-12-05 · `passed` 26건). 감독 세션이 조회한 값을 옮겼다 — 이 작업은 원격을 부르지 않았다. 관문 기준 런이 바뀌면 다시 뽑는다.
+- 결과 — 기준 런 통과 **13/18**(감독 세션 손 계산과 같다):
+
+| 데모 | 칩(골든 순서) — id 유형 · 통과 여부 · 단계 |
+|---|---|
+| 1(A-1001) | A-01 line ✗ 1차 · A-04 limit ✓ 1차 · A-08 rule ✓ 1차 · G-40 rule(데모 2, 공통) ✓ 2차 · G-42 rule(데모 2, 공통) ✓ 2차 · G-47 rule ✓ 2차 |
+| 2(A-1002) | G-17 line ✓ 1차 · G-23 line ✓ 2차 · G-27 limit ✗ 1차 · G-32 deferral ✗ 1차 · G-40 rule ✓ 1차 · G-42 rule ✓ 2차 |
+| 3(A-1003) | G-15 line ✗ 1차 · G-24 limit ✗ 1차 · G-36 deferral ✓ 1차 · G-43 rule ✓ 1차 · G-44 rule ✓ 2차 · G-45 rule ✓ 2차 |
+
+  데모 1은 deferral 후보가 없어 1차가 3개, 3차까지 간 설계사는 없다. 데모 1 칩에 데모 2의 규정 문항 2개(G-40 · G-42)가 들어갔다(규정은 설계사 데이터와 무관 — 공통).
+- 스텁 재생 대조(녹화 `evals/vcr/eval.json`, LLM 0 — `pnpm run e2e:prepare`의 스텁 평가 런 `20261205T025838-manual`, `docs/evidence/logs/phase-8-integration-e2e-prepare.log`): normal 60건 중 통과 27건 = r1 26건 + **G-54**(거부 문항 — 스텁은 공급자 `none`으로 PASS). r1에만 있는 통과는 없다. G-35는 "녹화 없음(stub)" ERROR(r1에서도 통과 아님). 축 값도 조금 다르다(스텁 그라운딩 20/37 · 거부 51/60 · 툴 24/36 · 내용 13/45, r1 21/38 · 50/60 · 24/36 · 13/45). 칩은 r1 목록을 쓴다 — G-54는 거부 기대라 칩 후보가 아니어서 결과에 영향이 없다.
+- 시험 `web/test/examples.test.ts` 8 → 15건: 기존(산출물 = 지금 골든 + 참조 파일 · 6개 · 칩 ⊂ 골든 · 설계사 일치 · 거부/오답 유도 제외 · 순서 · 빈 참조에서 v0.1.56 규칙 · 채움과 실패) + 참조 id ⊂ 골든 · 1차 유형마다 통과 문항 · 2차 자리 = 통과 문항(3차 없음) · 13/18(v0.1.56이면 4) · 빈 참조에도 6개(v0.1.56 결과와 같음) · 합성 골든 규칙 · 골든에 없는 id 거부. "본인 문항만으로 6개(공통 채움 0)" 시험은 지금 칩과 맞지 않아 "다른 설계사 문항은 규정만 · 골든 순서"로 바꿨다. E2E 화면 4 시험 이름을 새 규칙에 맞췄다(단언 그대로 — 데모 1은 칩 중 이 설계사의 검증 통과 행으로 A-01을 골랐다).
 
 - 시험 `web/test/examples.test.ts`(8건): 산출물 = 지금 골든으로 만든 것 · 설계사마다 정확히 6개 · 칩 문장 ⊂ 골든(원문 그대로, id 일치) · 케이스의 설계사 = 보여 주는 설계사(규정만 공통) · 거부 기대 · 오답 유도 없음 · 공통 채움 0 · 고르는 규칙 · 채움과 실패(건수 메시지). `web/test/ask.test.tsx`의 칩 시험은 `ExampleChips`로 바꿨다(설계사를 알기 전에는 칩 없음, 누르면 바로 전송은 그대로).
 
@@ -82,6 +109,8 @@ $ pnpm --filter @copilot/web run e2e      # vite build → playwright test → p
 |---|---|---|---|
 | 1(E2E_CAPTURE=1 — 캡처 저장) | 33 passed (16.9s) + 4 passed (5.1s) | 22초 | `docs/evidence/logs/phase-8-e2e-run1.log` |
 | 2(연속) | 33 passed (15.7s) + 4 passed (5.0s) | 22초 | `docs/evidence/logs/phase-8-e2e-run2.log` |
+| 통합 뒤(E2E_CAPTURE 없음) | 33 passed (14.8s) + 4 passed (4.9s) | 20.7초 | `docs/evidence/logs/phase-8-integration-e2e.log` — 실행 뒤 캡처 파일 변경 없음(phase-2 · 3 캡처 mtime 그대로) |
+| 통합 뒤 캡처(E2E_CAPTURE=1, `all-screens.e2e.ts` · 저하 모드만) | 25 passed (13.1s) + 4 passed (5.0s) | 13.6초 + 5.5초 | `phase-8-integration-e2e-capture.log` · `…-capture-degraded.log` — 칩이 바뀐 화면 4 캡처를 다시 뜨려고. `screens.e2e.ts`는 돌리지 않았다(phase-2 · 3 캡처를 쓰지 않게) |
 
 시험 목록(새 파일 2개 + 기존 `screens.e2e.ts` 11건 그대로):
 - `web/e2e/all-screens.e2e.ts` — 데모 1 · 2 · 3마다 7건: 화면 1 카드(D1) · 화면 2 세전 금액 · 라인 수(D1) + 검증 통과 라인 설명 · 화면 3 원장 수 · "한도 X원"(D1) · 화면 4 칩 6개 → 답 카드 → 재현 · 화면 4 OTHER_AGENT 거부 카드 → 재현 · 화면 7 행(툴 재현 일치) · 화면 7 다른 설계사 차단. 공통 4건: 화면 4 503 오류 안내(데모 1) · 화면 7 세션 없음 401 · 화면 5 공개(최근 런 id · 통과 수 = D1) · 화면 6 공개(오늘 전체 질문 사용량 = D1).
@@ -91,7 +120,10 @@ $ pnpm --filter @copilot/web run e2e      # vite build → playwright test → p
 - 시간 제한: webServer 300초 · 시험 120초 · expect 15초 · action 15초 · navigation 30초, workers 1, retries 0.
 
 ### 캡처(로컬 서버 — 공개 URL 아님, 파일 이름 `phase-8-local-*`)
-`docs/evidence/captures/`: `phase-8-local-screen1-select.png` · `phase-8-local-demo{1,2,3}-screen2-statement.png` · `…-screen3-limits.png` · `…-screen4-ask.png` · `…-screen7-replay.png` · `phase-8-local-screen5-evals.png` · `phase-8-local-screen6-budget.png` · `phase-8-local-degraded-demo1-screen4-ask.png`(16장). `E2E_CAPTURE=1`일 때만 쓴다.
+`docs/evidence/captures/`: `phase-8-local-screen1-select.png` · `phase-8-local-demo{1,2,3}-screen2-statement.png` · `…-screen3-limits.png` · `…-screen4-ask.png` · `…-screen7-replay.png` · `phase-8-local-screen5-evals.png` · `phase-8-local-screen6-budget.png` · `phase-8-local-degraded-demo1-screen4-ask.png`(16장). `E2E_CAPTURE=1`일 때만 쓴다. 통합 때 다시 떠서 바뀐 7장: 화면 4 데모 1 · 2 · 3과 저하 모드(새 칩), 화면 5 · 6(그날 로컬 D1 값), 데모 3 화면 7.
+
+### 옛 증거 캡처 덮어쓰기 수정(통합)
+`web/e2e/screens.e2e.ts`(Phase 2 · 3 시험 11건)가 돌 때마다 `docs/evidence/captures/phase-2-*` · `phase-3-*` 캡처를 덮어썼다. 새 시험(`helpers.ts` `shot`)처럼 `E2E_CAPTURE=1`일 때만 쓰게 했다 — 시험 내용 · 단언은 그대로. 통합 뒤 기본 실행에서 캡처 변경 없음을 작업 트리 상태 · mtime으로 확인. `E2E_CAPTURE=1`로 전체를 돌리면 phase-2 · 3 캡처도 다시 쓰인다 — phase-8 캡처만 뜨려면 위처럼 파일을 지정한다.
 
 ## 항목 3 뒷부분 · 항목 4 앞부분 — CI
 
@@ -100,6 +132,7 @@ $ pnpm --filter @copilot/web run e2e      # vite build → playwright test → p
 - run 블록 로컬 리허설: 빌드 + bundle:size · `e2e:prepare` · `pnpm --filter @copilot/web run e2e`를 그대로 돌렸다(위 로그). `playwright install --with-deps chromium`은 미실행(로컬에 브라우저가 이미 있고 `--with-deps`는 리눅스 apt 단계).
 
 ### 번들 상한
+- 통합 뒤 값: **89,085 B**(89.1KB) / 250,000 B — `docs/evidence/logs/phase-8-integration-bundle-size.log`(칩 JSON이 바뀌어 89,120 → 89,085).
 - 정의(설계서 §8 끝 v0.1.56): web dist의 .html · .js · .mjs · .css를 파일마다 gzip -9로 잰 합 ≤ 250,000 B. 상위 설계서 §8 · §10(v1.7)의 "초기 로드(HTML + 진입 JS + 정적 import + CSS) gzip"보다 크거나 같은 값이라 둘 다 만족(지금은 지연 청크가 없어 두 값이 같다).
 - 스크립트 `web/scripts/bundle-size.mjs`(의존성 없음, 넘으면 exit 1) · 시험 `web/test/bundle-size.test.ts`(6건).
 ```
@@ -111,11 +144,11 @@ bundle-size: 참고 초기 로드(index.html + 직접 부르는 자산) 89120 B(
 ## 시험 · 검사
 | 검사 | 결과 |
 |---|---|
-| `pnpm -r test` | worker 545 · gen 265 · evals 86 · grounding 86 · web 93(74 → 93) — 전부 통과, `docs/evidence/logs/phase-8-e2e-pnpm-r-test.log` |
-| `pnpm lint` | 통과 |
-| web `tsc --noEmit` · worker `pnpm run typecheck` | 통과 |
-| `pnpm --filter @copilot/web run build` | 통과 |
-| E2E 2회 | 통과(위) |
+| `pnpm -r test`(통합 뒤) | worker 545 · gen 273(265 + README 링크 8) · evals 86 · grounding 86 · web 100(93 + 칩 7) — 전부 통과, `docs/evidence/logs/phase-8-integration-pnpm-r-test.log`(통합 전 `phase-8-e2e-pnpm-r-test.log`) |
+| `pnpm lint` | 통과 — `phase-8-integration-lint.log` |
+| web `tsc --noEmit` · worker · gen · grounding `typecheck` | 통과 — `phase-8-integration-typecheck.log` |
+| `pnpm --filter @copilot/web run build` · `bundle:size` | 통과(89,085 B) — `phase-8-integration-web-build.log` · `phase-8-integration-bundle-size.log` |
+| `pnpm run e2e:prepare` → E2E(기본 + 저하 모드) | 통과(위) — `phase-8-integration-e2e-prepare.log` · `phase-8-integration-e2e.log` |
 
 e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 — web에 @types/node 없음, Playwright가 변환만 한다).
 
@@ -125,6 +158,8 @@ e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 �
 - `web/playwright.config.ts` · `web/playwright.degraded.config.ts` · `web/e2e/{global-setup,local-d1,helpers,all-screens.e2e,degraded.e2e}.ts`
 - `web/scripts/bundle-size.mjs` · `bundle-size.d.mts` · `web/test/bundle-size.test.ts` · `.github/workflows/ci.yml` job `e2e`
 - 설계서 v0.1.56(§8-4 · §8 끝 · §12 Phase 8)
+- 항목 1: `README.md` · `docs/limits-check.md` · `gen/scripts/readme-links.ts` · `gen/test/readme-links.test.ts` · `gen/test/readme-links.pending.txt` · 설계서 v0.1.55(§10)
+- 통합: `web/scripts/examples.reference.json` · 설계서 v0.1.57(§8-4) · `web/e2e/screens.e2e.ts`(캡처 조건) · `docs/README-draft.md`(안내만)
 
 ## 결정 · 편차
 - Phase 7 수용 전 선행(운영자 2026-12-05 "다음진행").
@@ -133,16 +168,21 @@ e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 �
 - **칩 고르기 규칙**: 지시는 "골든에서 6개"까지 — 유형별 한 바퀴씩(데모 2가 골든 순서로는 라인 질문 5개에 몰린다) · 골든 순서 표시는 이번에 정했다(설계서 §8-4 v0.1.56). 데모 1 칩이 A-07(시뮬레이션 스텁)에서 G-47(원천세율 규정)로 바뀌었다.
 - 번들 상한 KB = 1,000(엄격한 쪽).
 - 저하 모드는 예산 5개 모두 0(`BUDGET_GLOBAL · USER · GROQ · WORKERS_AI · OPENROUTER`). 기본 설정과 별도 실행 — 두 wrangler dev가 같은 로컬 D1 파일을 동시에 열지 않게.
+- **통합(2026-12-05)**: 두 브랜치 커밋 7개를 메시지 그대로 cherry-pick(readme 2 → e2e 5). 충돌은 설계서 머리 한 곳 — 제목은 v0.1.56(그 뒤 v0.1.57), 변경 이력은 v0.1.56 줄을 v0.1.55 줄 위에. 본문 절은 겹치지 않았다.
+- **칩 규칙 보완(v0.1.57)**: 지시 밖 설계 세부라 감독 세션이 정했다(운영자 일임 2026-11-20) — 기준 런 통과 4/18 → 13/18. 칩은 잘 되는 질문 위주의 안내이고 전체 통과율은 `/evals`(26/60)에 있다.
+- **README 로컬 실행**: 개발자 `worker/.dev.vars` 대신 `e2e:prepare`가 만드는 `worker/.dev.vars.e2e`를 `--env-file`로 쓰게 바꿨다(E2E와 같은 방식, `.dev.vars`는 읽지도 만들지도 않음).
 - webServer `cwd: ../worker`: `pnpm --dir ../worker exec … --env-file …`이면 pnpm이 `--env-file`을 node 옵션으로 먹는다("node: .dev.vars.e2e: not found", 2026-12-05).
 
 ## 사람 작업
-- [ ] 브랜치 푸시 · PR — 담당: 운영자(이 작업은 푸시하지 않았다)
+- [ ] 브랜치 `phase-8/integration` 푸시 · PR — 담당: 운영자(이 작업은 푸시하지 않았다)
 - [ ] CI job `e2e` 첫 러너 실행 확인(시간 · 통과) — 담당: 운영자(PR 뒤)
 - [ ] 공개 URL에서 7개 화면 캡처(완료 기준 1) · Lighthouse 모바일 ≥ 80 캡처(항목 4) — 담당: 운영자
-- [ ] README(항목 1) · 최종 URL · 비용 0원 증빙(항목 5) — 다른 작업
+- [ ] 최종 URL · 총 LLM 호출 수 · 비용 0원 대시보드 캡처(Cloudflare · Groq — 항목 5) — 담당: 운영자
+- [ ] 무료 한도 미확인 2건(Gemini 모델별 수치 — 콘솔 전용, Vercel 비상업 조건) — 담당: 운영자
 
 ## 남은 이슈
-1. 기존 `web/e2e/screens.e2e.ts`가 돌 때마다 `docs/evidence/captures/phase-2-*` · `phase-3-*` 캡처 11장을 덮어쓴다(이번 실행 뒤 `git checkout`으로 되돌렸다). 새 시험처럼 `E2E_CAPTURE=1`일 때만 쓰게 할지 — 운영자 판단(기존 시험이라 고치지 않았다).
+1. ~~기존 `web/e2e/screens.e2e.ts`가 돌 때마다 phase-2 · 3 캡처를 덮어쓴다~~ → 통합 때 `E2E_CAPTURE=1`일 때만 쓰게 고쳤다(위 "옛 증거 캡처 덮어쓰기 수정").
 2. CI 러너 실행 시간 미확인 — 로컬 준비 25초 + E2E 22초. 러너가 7~8배 느리면 수 분, job 제한 40분.
 3. 화면 4 답 카드는 스텁 평가 런의 녹화(`evals/vcr/eval.json`)에 기대므로, 녹화가 바뀌어 칩 질문 중 검증 통과 행이 하나도 없는 설계사가 생기면 그 시험이 실패한다(메시지로 알린다).
-4. Lighthouse · 공개 URL 캡처 · README는 다른 작업.
+4. Lighthouse · 공개 URL 7화면 캡처 · 총 LLM 호출 수 · 비용 0원 대시보드 캡처 · CI 러너에서 e2e 첫 실행이 남았다.
+5. 칩 참조 목록(`web/scripts/examples.reference.json`)은 관문 기준 런이 바뀌면 손으로 다시 뽑아야 한다 — 시험은 "id ⊂ 골든"만 보고 원격 런과의 일치는 보지 않는다.
