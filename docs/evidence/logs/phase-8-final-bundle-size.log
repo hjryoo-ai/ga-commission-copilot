@@ -1,0 +1,10 @@
+
+> @copilot/web@ bundle:size /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a3f351095f09b5c7d/web
+> node scripts/bundle-size.mjs
+
+  assets/index-C2mMZur0.js  raw 285825 B  gzip 86450 B
+  assets/index-Cf-SDEIx.css  raw 8876 B  gzip 2599 B
+  index.html  raw 655 B  gzip 466 B
+  (세지 않음: robots.txt)
+bundle-size: dist .html·.js·.mjs·.css gzip -9 합 89515 B(89.5KB) / 상한 250000 B(250.0KB) — 통과
+bundle-size: 참고 초기 로드(index.html + 직접 부르는 자산) 89515 B(89.5KB)

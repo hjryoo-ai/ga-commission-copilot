@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "base": "https://ga-commission-copilot.ga-copilot-demo.workers.dev",
+    "startedAt": "2026-12-05T04:24:26.243Z",
+    "endedAt": "2026-12-05T04:25:56.777Z",
+    "browser": "chromium 156.0.8078.4",
+    "device": "Pixel 7",
+    "ask": false,
+    "askPosts": 0,
+    "apiRequests": 51,
+    "paceMs": 2500
+  },
+  "rows": [
+    {
+      "screen": "1 설계사 선택",
+      "agent": "—",
+      "checked": "카드 3장 · 이름 · 계약 수 = /api/v1/demo/agents(1:9건 2:15건 3:19건)",
+      "result": "통과",
+      "file": "phase-8-public-screen1-select.png"
+    },
+    {
+      "screen": "2 월별 명세",
+      "agent": "데모 1",
+      "checked": "202806 세전 39,330원 = API · 라인 링크 8개",
+      "result": "통과",
+      "file": "phase-8-public-demo1-screen2-statement.png"
+    },
+    {
+      "screen": "2 라인 상세",
+      "agent": "데모 1",
+      "checked": "라인 상세 금액 표시 · 설명 블록(검증 통과)",
+      "result": "통과",
+      "file": "phase-8-public-demo1-screen2-line.png"
+    },
+    {
+      "screen": "3 한도 현황",
+      "agent": "데모 1",
+      "checked": "원장 카드 5장 = /api/v1/me/limits",
+      "result": "통과",
+      "file": "phase-8-public-demo1-screen3-limits.png"
+    },
+    {
+      "screen": "3 원장 상세",
+      "agent": "데모 1",
+      "checked": "원장 상세 \"한도 1,800,000원\" = API",
+      "result": "통과",
+      "file": "phase-8-public-demo1-screen3-limit-detail.png"
+    },
+    {
+      "screen": "4 자유 질문(누르지 않음)",
+      "agent": "데모 1",
+      "checked": "입력창 · 칩 6개 = web/src/examples.json · 오늘 남은 질문 10회",
+      "result": "통과",
+      "file": "phase-8-public-demo1-screen4-ask.png"
+    },
+    {
+      "screen": "2 월별 명세",
+      "agent": "데모 2",
+      "checked": "202806 세전 56,799원 = API · 라인 링크 11개",
+      "result": "통과",
+      "file": "phase-8-public-demo2-screen2-statement.png"
+    },
+    {
+      "screen": "2 라인 상세",
+      "agent": "데모 2",
+      "checked": "라인 상세 금액 표시 · 설명 블록(검증 통과)",
+      "result": "통과",
+      "file": "phase-8-public-demo2-screen2-line.png"
+    },
+    {
+      "screen": "3 한도 현황",
+      "agent": "데모 2",
+      "checked": "원장 카드 8장 = /api/v1/me/limits",
+      "result": "통과",
+      "file": "phase-8-public-demo2-screen3-limits.png"
+    },
+    {
+      "screen": "3 원장 상세",
+      "agent": "데모 2",
+      "checked": "원장 상세 \"한도 2,160,000원\" = API",
+      "result": "통과",
+      "file": "phase-8-public-demo2-screen3-limit-detail.png"
+    },
+    {
+      "screen": "4 자유 질문(누르지 않음)",
+      "agent": "데모 2",
+      "checked": "입력창 · 칩 6개 = web/src/examples.json · 오늘 남은 질문 10회",
+      "result": "통과",
+      "file": "phase-8-public-demo2-screen4-ask.png"
+    },
+    {
+      "screen": "2 월별 명세",
+      "agent": "데모 3",
+      "checked": "202806 세전 92,349원 = API · 라인 링크 14개",
+      "result": "통과",
+      "file": "phase-8-public-demo3-screen2-statement.png"
+    },
+    {
+      "screen": "2 라인 상세",
+      "agent": "데모 3",
+      "checked": "라인 상세 금액 표시 · 설명 블록(검증 통과)",
+      "result": "통과",
+      "file": "phase-8-public-demo3-screen2-line.png"
+    },
+    {
+      "screen": "3 한도 현황",
+      "agent": "데모 3",
+      "checked": "원장 카드 8장 = /api/v1/me/limits",
+      "result": "통과",
+      "file": "phase-8-public-demo3-screen3-limits.png"
+    },
+    {
+      "screen": "3 원장 상세",
+      "agent": "데모 3",
+      "checked": "원장 상세 \"한도 900,000원\" = API",
+      "result": "통과",
+      "file": "phase-8-public-demo3-screen3-limit-detail.png"
+    },
+    {
+      "screen": "4 자유 질문(누르지 않음)",
+      "agent": "데모 3",
+      "checked": "입력창 · 칩 6개 = web/src/examples.json · 오늘 남은 질문 10회",
+      "result": "통과",
+      "file": "phase-8-public-demo3-screen4-ask.png"
+    },
+    {
+      "screen": "5 평가 리포트",
+      "agent": "공개",
+      "checked": "최근 런 20261205T014647-pr-16 7/20 = /api/v1/evals · 런 9개",
+      "result": "통과",
+      "file": "phase-8-public-screen5-evals.png"
+    },
+    {
+      "screen": "6 예산·관측",
+      "agent": "공개",
+      "checked": "오늘 전체 질문 \"전체 질문 0/75\"(상한 75 = /api/v1/budget) · 날별 표",
+      "result": "통과",
+      "file": "phase-8-public-screen6-budget.png"
+    }
+  ]
+}
