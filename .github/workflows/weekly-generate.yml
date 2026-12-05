@@ -1,0 +1,229 @@
+# 설계서 v0.1.54 §3.4-1·§4.1 머리·§11 CI/CD, PHASES Phase 7 항목 1 — 주간 배치(DECISIONS 2026-12-04 §14.1-6 (c), 운영자 2026-12-04).
+# 플랜은 프롬프트·규칙·강제 케이스가 바뀔 때만 다시 만든다 — 주간 체인은 녹화 재생(LLM 호출 0)으로 커밋된 산출물이 그대로 다시 나오는지 보고,
+# 그다음 평가 60문항을 돌린다. 스트림 자동 교체는 없다(운영 재플랜은 docs/RUNBOOK-replan.md 수동 절차).
+#   ⓐ chain   gen/weekly/chain.ts --remote-verify: 플랜 재생 → 전개 → G1·G2·G3 → 해시 = data/stream/ACTIVE → 사규집 재생 = 커밋본
+#             → 설명 대상 대조 → 원격 읽기 전용 확인(stream_meta 활성 = ACTIVE · 설명 전수 재검증 위반 0). 실패하면 뒤 잡은 돌지 않는다.
+#   ⓑ reserve 사전 점검(원격 읽기 — 그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0, Groq만) → 예약 한 문장
+#             (budget_counter reserve:provider:workers-ai — 런타임 실효 상한 = BUDGET_WORKERS_AI − 예약, 설정 커밋·배포 없이). 출력 wai = 실제 쓸 수.
+#   ⓒ eval    eval-on-prompt-change.yml을 workflow_call로(같은 잡 — set=all · trigger=weekly), 60문항 런은 원격에 자동 적재(load_remote 기본 true — 관문 기준 자료).
+#   ⓓ summary 단계별 소요 · LLM 호출 수(플랜 0 · 설명 0 · 사규집 0 · 평가 Groq n · Workers AI m) 한 표 → $GITHUB_STEP_SUMMARY · artifact weekly-summary.
+# 배포 단계는 없다 — 주간 체인은 코드·데이터를 바꾸지 않는다(새 스트림·사규집은 러너 임시 폴더에만, 커밋 없음). 배포는 main 푸시(deploy.yml).
+# 첫 실행은 수동(workflow_dispatch — 밤 KST, 평가 60문항은 PR 실런과 24시간 이상 띄운다). cron은 첫 수동 완주 뒤 켠다.
+# 시크릿(CLAUDE.md 규약 10 — 값은 출력하지 않는다): CLOUDFLARE_BATCH_API_TOKEN(D1 읽기·편집 — 예약 한 문장, 평가 하네스의 Workers AI·Vectorize),
+#   CLOUDFLARE_ACCOUNT_ID(로그·산출물에서는 <account>), GROQ_API_KEY(평가 — secrets: inherit).
+name: weekly-generate
+
+on:
+  workflow_dispatch:
+    inputs:
+      wai_calls:
+        description: "평가 Workers AI 호출 상한(사전 점검을 넘지 못하면 0 — 그 수만큼 런타임 Workers AI를 예약한다)"
+        type: string
+        default: "60"
+      groq_calls:
+        description: "평가 Groq 호출 상한"
+        type: string
+        default: "50"
+      load_remote:
+        description: "60문항 런을 원격 eval_run·eval_case_result에 적재(관문 기준 자료)"
+        type: boolean
+        default: true
+      skip_eval:
+        description: "평가 60문항을 건너뛴다(체인만 — 예약도 하지 않는다)"
+        type: boolean
+        default: false
+  # schedule:
+  #   - cron: "0 18 * * 6"  # 일 03:00 KST — 첫 수동 완주 뒤 켠다(운영자 2026-12-04)
+
+# 주간 배치끼리 겹치지 않게. 평가 잡은 호출되는 워크플로의 그룹 eval-live(PR 관문 실런과 하나씩)에 따로 줄 선다 — 이름이 달라 교착하지 않는다
+concurrency:
+  group: weekly-generate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  NO_COLOR: "1"
+
+defaults:
+  run:
+    shell: bash # -eo pipefail — tee로 남겨도 앞 명령의 실패가 단계 실패가 된다
+
+jobs:
+  chain:
+    if: github.repository == 'hjryoo-ai/ga-commission-copilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      day: ${{ steps.day.outputs.day }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 예약 날(UTC — reserve 잡과 같은 날을 쓴다)
+        id: day
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
+      # 서드파티 액션은 SHA로 고정(시크릿을 쓰는 워크플로)
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - run: pnpm install --frozen-lockfile
+
+      # G2·뷰 재생(viewsOf)은 빌드하지 않는다 — ci.yml과 같은 스텝. 체인은 로컬 D1을 쓰지 않는다(파일 대조 + 원격 읽기)
+      - name: projection-java installDist
+        run: pnpm run build:replay
+
+      - name: 시크릿 확인(값은 출력하지 않는다)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_BATCH_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: test -n "$CLOUDFLARE_API_TOKEN" -a -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "CLOUDFLARE_BATCH_API_TOKEN·CLOUDFLARE_ACCOUNT_ID 시크릿 없음"; exit 1; }
+
+      - name: ⓐ 주간 체인(녹화 재생 — LLM 호출 0, 원격은 SELECT만)
+        working-directory: gen
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_BATCH_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          mkdir -p ../weekly-out
+          pnpm run -s weekly -- --remote-verify --summary ../weekly-out/chain.json --markdown "$GITHUB_STEP_SUMMARY" 2>&1 | tee ../weekly-out/chain.log
+
+      - name: 계정 ID 가리기
+        if: always()
+        env:
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -n "$ACCOUNT" ] || exit 0
+          [ -d weekly-out ] || exit 0
+          find weekly-out -type f -exec sed -i "s/$ACCOUNT/<account>/g" {} +
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: weekly-chain
+          path: weekly-out/
+          if-no-files-found: warn
+
+  reserve:
+    needs: chain
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      wai: ${{ steps.check.outputs.wai }}
+      result: ${{ steps.check.outputs.result }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: ⓑ 사전 점검(원격 읽기) → 예약 한 문장(wai > 0일 때만)
+        id: check
+        working-directory: gen
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_BATCH_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DAY: ${{ needs.chain.outputs.day }}
+          # schedule에는 입력이 없다 — 비면 기본값
+          WAI: ${{ inputs.wai_calls || '60' }}
+          SKIP_EVAL: ${{ inputs.skip_eval && 'true' || 'false' }}
+        run: |
+          [[ "$WAI" =~ ^[0-9]{1,4}$ ]] || { echo "wai_calls는 0~9999 숫자"; exit 1; }
+          [[ "$DAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "예약 날 형식"; exit 1; }
+          if [ "$SKIP_EVAL" = true ]; then WAI=0; fi
+          q=$(node weekly/reserve.ts --usage-sql --day "$DAY")
+          pnpm --dir ../worker exec wrangler d1 execute copilot --remote --json --command "$q" > "$RUNNER_TEMP/usage.json"
+          node weekly/reserve.ts --precheck "$RUNNER_TEMP/usage.json" --calls "$WAI" --day "$DAY" --github-output "$GITHUB_OUTPUT" --markdown "$GITHUB_STEP_SUMMARY"
+          wai=$(grep '^wai=' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2)
+          if [ "$wai" -gt 0 ]; then
+            # 예약 한 문장(INSERT … ON CONFLICT(scope, day) DO UPDATE SET used = MAX(used, excluded.used)) — 실패하면 평가를 돌리지 않는다
+            sql=$(node weekly/reserve.ts --print --calls "$wai" --day "$DAY")
+            echo "$sql"
+            pnpm --dir ../worker exec wrangler d1 execute copilot --remote --command "$sql" 2>&1 | tail -3
+            printf -- '- 예약 %s reserve:provider:workers-ai = %s(런타임 실효 상한은 /api/v1/budget today)\n\n' "$DAY" "$wai" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  eval:
+    needs: [chain, reserve]
+    # schedule에는 입력이 없다 — skip_eval이 비면 돈다
+    if: ${{ !inputs.skip_eval }}
+    uses: ./.github/workflows/eval-on-prompt-change.yml
+    with:
+      set: all
+      trigger: weekly
+      groq_calls: ${{ inputs.groq_calls || '50' }}
+      wai_calls: ${{ needs.reserve.outputs.wai }}
+      # 60문항 런은 원격에 자동 적재(운영자 2026-12-04 — 관문 기준 자료). 디스패치에서 끄면 끈다, schedule은 켠다
+      load_remote: ${{ github.event_name == 'schedule' || inputs.load_remote }}
+    secrets: inherit
+    # 호출되는 잡이 선언한 권한(pull-requests: write — PR 코멘트 단계, pull_request가 아니면 건너뛴다)보다 좁으면 워크플로가 시작되지 않는다
+    permissions:
+      contents: read
+      pull-requests: write
+
+  summary:
+    needs: [chain, reserve, eval]
+    if: always() && github.repository == 'hjryoo-ai/ga-commission-copilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # summary.ts는 node 내장만 쓴다 — pnpm install 없음
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: weekly-chain
+          path: weekly-out
+
+      - uses: actions/download-artifact@v7
+        if: needs.eval.result != 'skipped'
+        continue-on-error: true
+        with:
+          name: eval-out
+          path: eval-out
+
+      - name: ⓓ 한 표(단계별 소요 · LLM 호출 수)
+        env:
+          RESERVE: ${{ needs.reserve.outputs.result }}
+          CHAIN_RESULT: ${{ needs.chain.result }}
+          RESERVE_RESULT: ${{ needs.reserve.result }}
+          EVAL_RESULT: ${{ needs.eval.result }}
+        run: |
+          mkdir -p weekly-summary
+          node gen/weekly/summary.ts --chain weekly-out/chain.json --chain-result "$CHAIN_RESULT" --reserve "$RESERVE" --reserve-result "$RESERVE_RESULT" \
+            --eval-dir eval-out --eval-result "$EVAL_RESULT" --out weekly-summary/summary.json --markdown "$GITHUB_STEP_SUMMARY" | tee weekly-summary/summary.md
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: weekly-summary
+          path: weekly-summary/
+          if-no-files-found: warn

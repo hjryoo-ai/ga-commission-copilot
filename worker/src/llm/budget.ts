@@ -3,6 +3,8 @@
 //   범위(단위 — 설계서 v0.1.33): global·ip:<일일 솔트 해시>는 **질문** 1건에 1, provider:<이름>은 LLM **호출**(HTTP) 1회에 1.
 //   전역 상한 = min(BUDGET_GLOBAL, floor(공급자 호출 상한 합 ÷ 2)) — 답 1건 = 호출 1~2회. Workers AI는 설명 배치와 뉴런을 나눠 써 배치 중 0(v0.1.27)
 //   → 배치 중 floor((55+0+15)/2) = 35, 11-08 뒤 75.
+//   평가 배치 예약(v0.1.54): `reserve:provider:<이름>` 행(그날 평가 배치가 쓸 호출 수 — 워크플로가 쓴다, 런타임 쓰기 경로 없음)이 있으면
+//   그 공급자의 실효 상한 = max(0, 설정 상한 − 예약), 전역도 실효 상한으로 다시 min. 사용 카운터(provider:<이름>)는 건드리지 않는다.
 // 원문 IP는 어디에도 저장하지 않는다 — 날마다 바뀌는 솔트(SESSION_SECRET에서 HMAC으로 유도)로 해시한 앞 16자만 scope에 쓴다.
 import { budgetRows, budgetRowsBetween, budgetUsed, reserveBudget } from "../db/ScopedQuery";
 
@@ -45,6 +47,19 @@ export function budgetCaps(env: BudgetEnv): BudgetCaps {
  */
 export function withKeys(caps: BudgetCaps, env: { GROQ_API_KEY?: string; OPENROUTER_API_KEY?: string }): BudgetCaps {
   const providers = { ...caps.providers, groq: env.GROQ_API_KEY ? caps.providers.groq : 0, openrouter: env.OPENROUTER_API_KEY ? caps.providers.openrouter : 0 };
+  return { ...caps, providers, global: questionCap(caps.global, providers) };
+}
+
+/** 평가 배치 예약 행의 범위(설계서 v0.1.54 §6.2) — 지금 쓰는 것은 워크플로 weekly-generate의 `reserve:provider:workers-ai`뿐. */
+export const reserveScope = (p: BudgetProvider) => `reserve:provider:${p}` as const;
+
+/**
+ * 실효 상한(설계서 v0.1.54 §6.2): 공급자마다 max(0, 설정 상한 − 그날 예약), 전역(질문)은 실효 공급자 상한 합으로 다시 min.
+ * 예약이 모두 0이면 caps를 그대로 돌려준다(지금과 같은 동작 — 전역도 다시 계산하지 않는다).
+ */
+export function effectiveCaps(caps: BudgetCaps, reserved: Readonly<Record<BudgetProvider, number>>): BudgetCaps {
+  if (PROVIDER_ORDER.every((p) => reserved[p] <= 0)) return caps;
+  const providers = Object.fromEntries(PROVIDER_ORDER.map((p) => [p, Math.max(0, caps.providers[p] - reserved[p])])) as Record<BudgetProvider, number>;
   return { ...caps, providers, global: questionCap(caps.global, providers) };
 }
 
@@ -100,18 +115,27 @@ export async function reserveProvider(db: D1Database, caps: BudgetCaps, provider
 
 export interface BudgetUsage {
   day: string;
+  /** cap = 실효 상한(예약을 뺀 값 — v0.1.54). */
   global: { used: number; cap: number };
   providers: Record<BudgetProvider, { used: number; cap: number }>;
+  /** 그날 평가 배치 예약(`reserve:provider:<이름>`, 없으면 0). */
+  reserved: Record<BudgetProvider, number>;
 }
 
-/** 오늘 사용량(전역·공급자) — /me의 남은 횟수·/budget. 전역 표라 설계사 범위가 없다(budget_counter는 테넌트 열이 없는 운영 표). */
+/**
+ * 오늘 사용량(전역·공급자)과 예약 — /me의 남은 횟수·/budget·/ask의 공급자 판정. 상한은 실효 상한(caps에서 예약을 뺀 값)이다.
+ * 전역 표라 설계사 범위가 없다(budget_counter는 테넌트 열이 없는 운영 표). caps는 설정 상한(withKeys까지) — 실효 상한을 넘기면 예약을 두 번 뺀다.
+ */
 export async function usageOn(db: D1Database, caps: BudgetCaps, day: string): Promise<BudgetUsage> {
   const rows = await budgetRows(db, day);
   const used = (s: string) => rows.find((r) => r.scope === s)?.used ?? 0;
+  const reserved = Object.fromEntries(PROVIDER_ORDER.map((p) => [p, used(reserveScope(p))])) as Record<BudgetProvider, number>;
+  const eff = effectiveCaps(caps, reserved);
   return {
     day,
-    global: { used: used("global"), cap: caps.global },
-    providers: Object.fromEntries(PROVIDER_ORDER.map((p) => [p, { used: used(`provider:${p}`), cap: caps.providers[p] }])) as BudgetUsage["providers"],
+    global: { used: used("global"), cap: eff.global },
+    providers: Object.fromEntries(PROVIDER_ORDER.map((p) => [p, { used: used(`provider:${p}`), cap: eff.providers[p] }])) as BudgetUsage["providers"],
+    reserved,
   };
 }
 
@@ -120,7 +144,7 @@ export function anyProviderLeft(u: BudgetUsage): boolean {
   return PROVIDER_ORDER.some((p) => u.providers[p].cap > 0 && u.providers[p].used < u.providers[p].cap);
 }
 
-/** 오늘 남은 질문(전역·이 사용자) — /me와 /ask 응답(설계서 v0.1.33 — 화면 4가 응답으로 칩을 고친다). 질문 단위. */
+/** 오늘 남은 질문(전역·이 사용자) — /me와 /ask 응답(설계서 v0.1.33 — 화면 4가 응답으로 칩을 고친다). 질문 단위. 전역은 실효 상한(v0.1.54). */
 export interface QuestionsLeft {
   remainingToday: number;
   userRemaining: number;
@@ -147,7 +171,7 @@ export async function countStat(db: D1Database, name: StatName, day: string): Pr
 }
 
 export interface BudgetReport {
-  /** calls = 공급자 호출 합(사용·상한) — 질문(global)과 단위가 다르다(설계서 v0.1.33). */
+  /** calls = 공급자 호출 합(사용·상한) — 질문(global)과 단위가 다르다(설계서 v0.1.33). 상한은 실효 상한, reserved = 그날 평가 배치 예약(v0.1.54). */
   today: BudgetUsage & { calls: { used: number; cap: number } };
   days: { day: string; questions: number; calls: number; providers: Record<BudgetProvider, number> }[];
   /** 기간 합 — 폴백 깊이(답한 공급자의 체인 순번)·거부 사유·캐시·저하. */

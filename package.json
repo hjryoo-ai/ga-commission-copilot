@@ -8,7 +8,8 @@
   "scripts": {
     "build:replay": "cd projection-java && ./gradlew -q --no-daemon installDist",
     "test": "pnpm -r test",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "rebuild": "pnpm --dir gen run rebuild"
   },
   "devDependencies": {
     "eslint": "10.12.0",

@@ -9,7 +9,7 @@ import { budgetCaps, questionsLeft, userScope, utcDay, withKeys } from "../llm/b
 import { type AppEnv, compact, fresh, invalidRequest, notFound, ok, YM } from "./http";
 import { postTurnstile, turnstileStatus } from "./turnstile";
 import { policyKeys, policyMasked } from "./policy";
-import { clientIp, postAsk } from "./ask";
+import { askLogging, clientIp, postAsk } from "./ask";
 import { requireSession } from "./session";
 import { DEMO_TENANT_CONFIG } from "./tenant";
 
@@ -246,6 +246,8 @@ const parseJson = (s: string): Record<string, unknown> => {
 };
 
 export const me = new Hono<AppEnv>();
+// /ask 운영 로그(설계서 v0.1.51)는 세션 검사보다 앞 — 세션 없는 401도 ask 한 줄
+me.use("/ask", askLogging);
 me.use("*", requireSession);
 
 /** 자유 질문(설계서 §4.3 — api/ask.ts). */

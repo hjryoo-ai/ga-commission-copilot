@@ -1,0 +1,11 @@
+capture-local.yml: OK — on ['workflow_dispatch'] · jobs ['capture']
+ci.yml: OK — on ['pull_request', 'push'] · jobs ['test']
+daily-explain.yml: OK — on ['workflow_dispatch'] · jobs ['record-answer', 'explain']
+deploy.yml: OK — on ['push'] · jobs ['deploy']
+eval-on-prompt-change.yml: OK — on ['pull_request', 'workflow_call', 'workflow_dispatch'] · jobs ['eval']
+weekly-generate.yml: OK — on ['workflow_dispatch'] · jobs ['chain', 'reserve', 'eval', 'summary']
+weekly inputs: {'wai_calls': ('string', '60'), 'groq_calls': ('string', '50'), 'load_remote': ('boolean', True), 'skip_eval': ('boolean', False)}
+weekly actions: ['actions/checkout@v7', 'actions/download-artifact@v7', 'actions/setup-java@v5', 'actions/setup-node@v7', 'actions/upload-artifact@v7', 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115']
+eval workflow_call inputs: {'set': ('string', 'all'), 'trigger': ('string', 'weekly'), 'groq_calls': ('string', '50'), 'wai_calls': ('string', '0'), 'load_remote': ('boolean', False)}
+구조 검사 통과
+actionlint 없음 — 미실행

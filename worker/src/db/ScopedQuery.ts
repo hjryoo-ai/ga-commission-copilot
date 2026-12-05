@@ -421,10 +421,18 @@ export async function reserveBudget(db: D1Database, scope: string, day: string, 
   return (upd?.meta.changes ?? 0) === 1;
 }
 
-/** 예산 카운터 하루치(설계서 v0.1.27 §6.2 — /me 남은 횟수·/budget). budget_counter는 테넌트 열이 없는 운영 표 — 설계사 행이 아니다. */
+/**
+ * 예산 카운터 하루치(설계서 v0.1.27 §6.2 — /me 남은 횟수·/budget)와 평가 배치 예약 행(v0.1.54 `reserve:provider:<이름>` — 워크플로가 쓴다, 여기서는 읽기만).
+ * budget_counter는 테넌트 열이 없는 운영 표 — 설계사 행이 아니다.
+ */
 export async function budgetRows(db: D1Database, day: string): Promise<{ scope: string; used: number }[]> {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("invalid budget day");
-  return (await db.prepare("SELECT scope, used FROM budget_counter WHERE day = ? AND (scope = 'global' OR scope LIKE 'provider:%')").bind(day).all<{ scope: string; used: number }>()).results;
+  return (
+    await db
+      .prepare("SELECT scope, used FROM budget_counter WHERE day = ? AND (scope = 'global' OR scope LIKE 'provider:%' OR scope LIKE 'reserve:provider:%')")
+      .bind(day)
+      .all<{ scope: string; used: number }>()
+  ).results;
 }
 
 /** 기간의 예산·통계 카운터(공개 /budget — 설계서 v0.1.28 §7). 사용자 키(ip:…)는 내보내지 않는다. */

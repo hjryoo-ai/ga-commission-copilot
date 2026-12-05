@@ -1225,6 +1225,263 @@
           "type": "string"
         }
       }
+    },
+    "BudgetUsage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "used",
+        "cap"
+      ],
+      "properties": {
+        "used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cap": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "BudgetResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "today",
+        "days",
+        "fallbackDepth",
+        "refusals",
+        "cache",
+        "degraded",
+        "caps",
+        "disclaimer"
+      ],
+      "description": "GET /api/v1/budget(설계서 v0.1.28 §7 — 공개, no-store). global·questions = 질문 단위, providers·calls = 호출 단위(v0.1.33). today의 cap은 실효 상한 = max(0, 설정 상한 − 그날 평가 배치 예약), today.reserved = 그날 예약(budget_counter reserve:provider:<이름> — v0.1.54). caps = 설정 상한(env·키, 예약을 빼기 전).",
+      "properties": {
+        "today": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "day",
+            "global",
+            "providers",
+            "reserved",
+            "calls"
+          ],
+          "properties": {
+            "day": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "global": {
+              "$ref": "#/components/schemas/BudgetUsage"
+            },
+            "providers": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "groq",
+                "workers-ai",
+                "openrouter"
+              ],
+              "properties": {
+                "groq": {
+                  "$ref": "#/components/schemas/BudgetUsage"
+                },
+                "workers-ai": {
+                  "$ref": "#/components/schemas/BudgetUsage"
+                },
+                "openrouter": {
+                  "$ref": "#/components/schemas/BudgetUsage"
+                }
+              }
+            },
+            "reserved": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "groq",
+                "workers-ai",
+                "openrouter"
+              ],
+              "properties": {
+                "groq": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "workers-ai": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "openrouter": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "calls": {
+              "$ref": "#/components/schemas/BudgetUsage"
+            }
+          }
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "day",
+              "questions",
+              "calls",
+              "providers"
+            ],
+            "properties": {
+              "day": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "questions": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "calls": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "providers": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "groq",
+                  "workers-ai",
+                  "openrouter"
+                ],
+                "properties": {
+                  "groq": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "workers-ai": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "openrouter": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fallbackDepth": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "0",
+            "1",
+            "2"
+          ],
+          "properties": {
+            "0": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "1": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "2": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "refusals": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "cache": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "hit",
+            "miss"
+          ],
+          "properties": {
+            "hit": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "miss": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "degraded": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rules"
+          ],
+          "properties": {
+            "rules": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "caps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "global",
+            "user",
+            "providers"
+          ],
+          "properties": {
+            "global": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "user": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "providers": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "groq",
+                "workers-ai",
+                "openrouter"
+              ],
+              "properties": {
+                "groq": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "workers-ai": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "openrouter": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "disclaimer": {
+          "type": "string"
+        }
+      }
     }
   }
 }

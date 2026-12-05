@@ -37,6 +37,22 @@ describe("화면 6 예산·관측", () => {
     expect(html).toContain("--w:36.36363636363637%"); // 20/55
   });
 
+  it("평가 배치 예약(설계서 v0.1.54): Workers AI 줄 옆에 \"평가 배치 예약 N\"(상한은 API가 뺀 실효 상한 그대로), 예약 0이거나 칸이 없으면 안 보인다", () => {
+    const reserved: BudgetReport = {
+      ...report,
+      today: { ...report.today, providers: { ...report.today.providers, "workers-ai": { used: 2, cap: 20 } }, reserved: { groq: 0, "workers-ai": 60, openrouter: 0 } },
+    };
+    const html = renderToStaticMarkup(<BudgetView b={reserved} />);
+    expect(html).toMatch(/2 \/ 20<\/span><span class="bar">.*?<\/span><span class="muted small note-line">평가 배치 예약 60<\/span>/);
+    expect(html.match(/평가 배치 예약/g)).toHaveLength(1);
+    expect(html).not.toContain("배치 중 0");
+    // 예약 = 상한 → 실효 상한 0이어도 배치 안내가 아니라 예약 수
+    const full = renderToStaticMarkup(<BudgetView b={{ ...reserved, today: { ...reserved.today, providers: { ...report.today.providers, "workers-ai": { used: 0, cap: 0 } }, reserved: { groq: 0, "workers-ai": 80, openrouter: 0 } } }} />);
+    expect([full.includes("평가 배치 예약 80"), full.includes("배치 중 0")]).toEqual([true, false]);
+    for (const none of [{ groq: 0, "workers-ai": 0, openrouter: 0 }, undefined])
+      expect(renderToStaticMarkup(<BudgetView b={{ ...report, today: { ...report.today, providers: { ...report.today.providers, "workers-ai": { used: 1, cap: 80 } }, reserved: none } }} />)).not.toContain("평가 배치 예약");
+  });
+
   it("7일 표·폴백 깊이(합 대비)·캐시 적중·거부 사유(영문 코드 없이)·저하", () => {
     const html = renderToStaticMarkup(<BudgetView b={report} />);
     expect(html.match(/<tr>/g)!.length).toBeGreaterThanOrEqual(7 + 4);

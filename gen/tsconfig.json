@@ -21,6 +21,7 @@
     "load",
     "providers",
     "scripts",
+    "weekly",
     "test"
   ]
 }

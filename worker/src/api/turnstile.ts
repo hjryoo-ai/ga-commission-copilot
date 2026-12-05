@@ -5,6 +5,7 @@
 // IP는 서명 키에만 쓰고 쿠키·로그에 남기지 않는다. IP가 바뀌면(모바일 망 전환 등) 다시 확인한다. 토큰·비밀은 로그·응답에 남기지 않는다.
 import type { Context } from "hono";
 import { getSignedCookie, setSignedCookie } from "hono/cookie";
+import { errMsg, logEvent, MSG_MAX } from "../obs/log";
 import { type AppEnv, invalidRequest, problem } from "./http";
 
 export const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
@@ -71,13 +72,13 @@ export async function postTurnstile(c: Context<AppEnv>, fetcher: typeof fetch = 
   try {
     r = await siteverify(secret, token, c.req.header("CF-Connecting-IP") ?? null, fetcher);
   } catch (e) {
-    console.warn(`[turnstile] siteverify 실패: ${(e as Error).message.slice(0, 120)}`);
+    logEvent("warn", "turnstile", { result: "siteverify_error", reason: null, msg: errMsg(e, MSG_MAX.short) });
     return problem(c, 503, "INTERNAL_ERROR");
   }
   // 다른 호스트에서 받은 토큰은 받지 않는다(공식 문서 권장 — hostname 대조)
   const host = new URL(c.req.url).hostname;
   if (!r.success || (r.hostname !== undefined && r.hostname !== host)) {
-    console.warn(`[turnstile] 거부: ${r.success ? "hostname" : r.errorCodes.join(",") || "fail"}`);
+    logEvent("warn", "turnstile", { result: "rejected", reason: r.success ? "hostname" : r.errorCodes.join(",").slice(0, MSG_MAX.short) || "fail", msg: null });
     return problem(c, 403, "TURNSTILE_REQUIRED");
   }
   const exp = Date.now() + HUMAN_MAX_AGE_S * 1000;

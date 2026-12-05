@@ -57,6 +57,13 @@ function UsageCell({ label, used, cap, note }: { label: string; used: number; ca
   );
 }
 
+/** 공급자 줄 옆 작은 글씨: 평가 배치 예약이 있으면 그 수(설계서 v0.1.54 — 상한은 이미 뺀 실효 상한), 없고 Workers AI 상한이 0이면 배치 중 안내. */
+function providerNote(b: BudgetReport, p: BudgetProvider): string | undefined {
+  const reserved = b.today.reserved?.[p] ?? 0;
+  if (reserved > 0) return `평가 배치 예약 ${reserved}`;
+  return p === "workers-ai" && b.today.providers[p].cap === 0 ? "설명 배치와 뉴런을 나눠 써 배치 중 0" : undefined;
+}
+
 export function BudgetView({ b }: { b: BudgetReport }) {
   const depthTotal = b.fallbackDepth["0"] + b.fallbackDepth["1"] + b.fallbackDepth["2"];
   const refusals = Object.entries(b.refusals).sort((x, y) => y[1] - x[1]);
@@ -95,7 +102,7 @@ export function BudgetView({ b }: { b: BudgetReport }) {
                     label={`${PROVIDER_LABEL[p]} 호출`}
                     used={b.today.providers[p].used}
                     cap={b.today.providers[p].cap}
-                    note={p === "workers-ai" && b.today.providers[p].cap === 0 ? "설명 배치와 뉴런을 나눠 써 배치 중 0" : undefined}
+                    note={providerNote(b, p)}
                   />
                 </td>
               </tr>

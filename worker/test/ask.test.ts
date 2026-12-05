@@ -157,6 +157,53 @@ describe("POST /api/v1/me/ask", () => {
     ]);
   });
 
+  it("평가 배치 예약(설계서 v0.1.54 §6.2): 그날 예약 = Workers AI 상한(80)이면 Groq 실패 뒤 Workers AI는 예산 거절로 건너뛰고 OpenRouter가 답한다 — Workers AI 호출·카운터 0, 응답 budget은 실효 질문 상한(35)", async () => {
+    const one = await login(app, 1);
+    await env.DB.prepare("INSERT INTO budget_counter (scope, day, used) VALUES ('reserve:provider:workers-ai', ?, 80)").bind(today()).run();
+    const answer = { refused: true, reason: "OUT_OF_SCOPE", text: "", numbersUsed: [], citations: [], toolCalls: [] };
+    const urls: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input instanceof Request ? input.url : input);
+      urls.push(url.split("/")[2]!);
+      if (url.startsWith("https://api.groq.com/")) {
+        const body = { error: { message: "Generated JSON does not match the expected schema.", type: "invalid_request_error", code: "json_validate_failed" } };
+        return new Response(JSON.stringify(body), { status: 400, headers: { "content-type": "application/json" } });
+      }
+      if (url.startsWith("https://openrouter.ai/")) return Response.json({ model: "openrouter/free", choices: [{ message: { content: JSON.stringify(answer) } }] });
+      throw new Error(`예상 밖 외부 호출 ${url}`);
+    });
+    const waiModels: string[] = [];
+    const fakeAi = {
+      run: async (model: string) => {
+        waiModels.push(model);
+        return Promise.reject(new Error("4006: neurons (test)")); // 임베딩만 불린다(저하 ③ — 규정 없이 계속)
+      },
+      gateway: () => ({ run: async () => Promise.reject(new Error("AiGateway (test)")) }),
+    };
+    const res = await worker.fetch(
+      new Request("https://example.com/api/v1/me/ask", { method: "POST", headers: { "Content-Type": "application/json", Cookie: one }, body: JSON.stringify({ question: "오늘 점심 메뉴 추천해 줘" }) }),
+      { ...env, AI: fakeAi, BUDGET_WORKERS_AI: "80" } as unknown as Env,
+      createExecutionContext(),
+    );
+    vi.restoreAllMocks();
+    expect(res.status).toBe(200);
+    const b = (await res.json()) as { answerId: string; reason: string; budget: { remainingToday: number; userRemaining: number } };
+    expect(b.reason).toBe("OUT_OF_SCOPE");
+    expect(waiModels).not.toContain(WORKERS_AI_MODEL);
+    expect(urls).toEqual(["api.groq.com", "openrouter.ai"]);
+    const row = await env.DB.prepare("SELECT provider, fallback_depth FROM answer_log WHERE answer_id = ?").bind(b.answerId).first();
+    expect(row).toEqual({ provider: "openrouter", fallback_depth: 2 });
+    const counters = (await env.DB.prepare("SELECT scope, used FROM budget_counter WHERE scope LIKE 'provider:%' OR scope LIKE 'reserve:%' OR scope = 'global' ORDER BY scope").all()).results;
+    expect(counters).toEqual([
+      { scope: "global", used: 1 },
+      { scope: "provider:groq", used: 1 },
+      { scope: "provider:openrouter", used: 1 },
+      { scope: "reserve:provider:workers-ai", used: 80 },
+    ]);
+    // 실효 질문 상한 = min(150, floor((55 + 0 + 15) / 2)) = 35 → 1건 뒤 34
+    expect(b.budget).toEqual({ remainingToday: 34, userRemaining: 9 });
+  });
+
   it("저하 ②(설계서 v0.1.34): Groq 429 → Workers AI 실패면 503 PROVIDER_ERROR + answerId·budget, answer_log 거부 행(마지막 시도), stat:refuse·stat:err", async () => {
     const one = await login(app, 1);
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {

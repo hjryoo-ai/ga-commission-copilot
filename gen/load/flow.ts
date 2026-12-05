@@ -163,7 +163,7 @@ export function loadSlot(
   db: D1Exec,
   info: StreamInfo,
   views: Readonly<Record<string, Row[]>>,
-  opts: { migrationSql: string; log: Log; now?: () => string; tenant?: string },
+  opts: { migrationSql: string; log: Log; now?: () => string; tenant?: string; /** false면 ⑤ 재검사·line_count까지 하고 전환하지 않는다(설명을 채운 뒤 같은 명령을 다시 부르면 재개 경로로 ⑤ → ⑦ — 설계서 v0.1.53 §4.1(b)). */ switch?: boolean },
 ): LoadReport {
   const tenant = opts.tenant ?? TENANT;
   const log = opts.log;
@@ -208,6 +208,10 @@ export function loadSlot(
   if (check.problems.length) throw Object.assign(new Error(`재검사 실패 — 전환하지 않는다: ${check.problems.join("; ")}`), { report });
   db.apply([lineCountUpdate(info.hash, check.counts.earnings_line!)], "line-count");
   log(`   stream_meta.line_count = ${check.counts.earnings_line} (비활성 행)`);
+  if (opts.switch === false) {
+    log(`⑥⑦ 전환하지 않음(--no-switch): ${info.hash} slot ${slot}는 비활성 — 설명 적재(--explain --stream) 뒤 같은 적재 명령으로 전환`);
+    return report;
+  }
 
   report.activeAfter = switchTo(db, info.hash);
   log(`⑦ 전환 완료: active=1 ${report.activeAfter.n}행, ${report.activeAfter.hash} slot ${report.activeAfter.slot}`);

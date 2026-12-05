@@ -1,0 +1,39 @@
+
+ RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a98b31d663590515d/evals
+
+ ✓ test/should-eval.test.ts > PROMPT_VERSIONS 읽기(JSONC) > main 9d79e15: 두 곳 모두 읽고 주석 안의 글자는 무시한다 1ms
+ ✓ test/should-eval.test.ts > PROMPT_VERSIONS 읽기(JSONC) > 문자열 안의 // 와 끝 쉼표(뒤에 주석이 있어도)는 JSONC 그대로 다룬다 0ms
+ ✓ test/should-eval.test.ts > PROMPT_VERSIONS 읽기(JSONC) > 못 읽음: 빈 본문 · 형식 오류 · PROMPT_VERSIONS 없음 · 값 형식 오류 0ms
+ ✓ test/should-eval.test.ts > PROMPT_VERSIONS 읽기(JSONC) > 활성 파일 = 모든 값의 합집합 0ms
+ ✓ test/should-eval.test.ts > PROMPT_VERSIONS 읽기(JSONC) > git diff --name-status: 이름 변경은 두 경로, 경로만 있는 줄도 받는다 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > 버전만 바뀜(이미 main에 있는 파일을 켬 — 옛 조건의 구멍) → 돌림 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > 두 번째 PROMPT_VERSIONS(env.record)만 바뀜 → 돌림 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > PROMPT_VERSIONS 개수가 바뀜 → 돌림 1ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > 비활성 프롬프트 파일 추가만 → 안 돌림 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > 활성 파일 수정 → 돌림 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > 활성 파일 이름 변경(옛 경로가 활성) · 다른 파일을 활성 경로로 옮김 · 삭제 → 돌림 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > schema_hint 활성 파일 수정 → 돌림, 설명 프롬프트(explain_line=v6) 활성 파일 수정 → 돌림 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > CHANGELOG만 → 안 돌림 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > 코드만 → 안 돌림(이유에 파일 수) 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > PROMPT_VERSIONS를 못 읽음(머리 · 기준 · 파일 없음) → 돌림 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > 바뀐 파일 목록이 없음 → 돌림 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > 인프라 브랜치(infra/answer-runtime-v3-active): v5.md · v6.md 추가 + PROMPT_VERSIONS 같음(answer=v3) → 안 돌림 0ms
+ ✓ test/should-eval.test.ts > 판정(ⓐ PROMPT_VERSIONS 변경 · ⓑ 활성 프롬프트 파일 변경 → 돌림, 그 밖 통과, 판정 불가 → 돌림) > 열화 브랜치(degraded/answer-v7-calc): v7.md 추가 + answer=v3 → v7(두 곳) → 돌림 0ms
+ ✓ test/should-eval.test.ts > CLI(워크플로가 부르는 꼴 — 러너 기본 node) > 파일 셋을 받아 GITHUB_OUTPUT 꼴 세 줄을 낸다 107ms
+ ✓ test/should-eval.test.ts > CLI(워크플로가 부르는 꼴 — 러너 기본 node) > 링크가 낀 경로로 불러도 세 줄을 낸다 — 파일 링크 · 폴더 링크 · 임시 폴더에 복사(macOS /var → /private/var) 160ms
+ ✓ test/should-eval.test.ts > CLI(워크플로가 부르는 꼴 — 러너 기본 node) > 인자 부족 → run=true 세 줄 · exit 0(사용법은 stderr) 52ms
+ ✓ test/should-eval.test.ts > CLI(워크플로가 부르는 꼴 — 러너 기본 node) > cli(): 인자 부족 · 읽을 수 없는 파일(셋 다 · 목록만) → run=true, 기준을 읽었으면 base_pv는 그 값 1ms
+ ✓ test/should-eval-step.test.ts > plan 단계 run 블록(실제 bash -eo pipefail) > 블록을 떼어 냈고 bash -n을 통과한다 3ms
+ ✓ test/should-eval-step.test.ts > plan 단계 run 블록(실제 bash -eo pipefail) > ⓐ 정상 — 인프라 꼴(비활성 v5 · v6 추가, PROMPT_VERSIONS 같음) → run=false, 뒤 단계 값 없음 96ms
+ ✓ test/should-eval-step.test.ts > plan 단계 run 블록(실제 bash -eo pipefail) > ⓐ 정상 — 열화 꼴(v7 추가 + answer=v3 → v7) → run=true, set=pr · trigger · 상한 · enforce, DAY 101ms
+ ✓ test/should-eval-step.test.ts > plan 단계 run 블록(실제 bash -eo pipefail) > ⓑ 판정 스크립트 파일이 없음(node exit 1) → run=true · 옛 grep base_pv 94ms
+ ✓ test/should-eval-step.test.ts > plan 단계 run 블록(실제 bash -eo pipefail) > ⓒ 판정 스크립트가 아무것도 출력하지 않고 exit 0 → run=true 91ms
+ ✓ test/should-eval-step.test.ts > plan 단계 run 블록(실제 bash -eo pipefail) > run=false를 찍고 0이 아닌 코드로 끝남 → run=true 95ms
+ ✓ test/should-eval-step.test.ts > plan 단계 run 블록(실제 bash -eo pipefail) > run 줄이 둘(run=false 두 번) · run 값이 다른 꼴(run=False) → run=true 190ms
+ ✓ test/should-eval-step.test.ts > plan 단계 run 블록(실제 bash -eo pipefail) > HEAD_SHA를 풀 수 없음(git show · diff 실패) → 스크립트가 판정 불가로 run=true 95ms
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  12:22:26
+   Duration  1.02s (transform 33ms, setup 0ms, import 46ms, tests 1.23s, environment 0ms)
+

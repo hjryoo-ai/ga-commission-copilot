@@ -11,6 +11,10 @@
 #     PR 표본 런은 자동 적재하지 않는다 — 산출물 load.sql을 운영자가 승인해 적재한 런만 기준 자료가 된다(디스패치 런은 load_remote).
 #   workflow_dispatch: set(appendix·pr·all)·상한·trigger를 골라 돌린다. 관문은 표만 남기고 실패시키지 않는다.
 #     원격 eval_run 적재는 load_remote=true일 때만 — 디스패치하는 운영자가 그 행을 승인하는 것(행 수·컬럼은 요약에 찍는다).
+#     wai_calls > 0이면 그날 Workers AI 런타임 예약이 먼저 있어야 한다(설계서 v0.1.54 §6.2 — 주간은 weekly-generate가 예약하고 부른다).
+#   workflow_call(설계서 v0.1.54 §11): weekly-generate.yml이 같은 잡을 부른다(set=all · trigger=weekly · 상한 · load_remote, secrets: inherit).
+#     호출된 워크플로의 github.event_name은 호출한 쪽 이벤트(workflow_dispatch · 나중에 schedule)다 — PR 전용 단계는 'pull_request'일 때만,
+#     원격 적재는 'pull_request'가 아닐 때 load_remote로 건다(pull_request일 때의 참·거짓은 그대로).
 # 순서: 로컬 D1 마이그레이션 → 스트림·사규집 청크 적재 → 하네스(getPlatformProxy env.record — D1 로컬, AI·Vectorize 원격).
 # 시크릿(CLAUDE.md 규약 10 — 값은 출력하지 않는다): GROQ_API_KEY, CLOUDFLARE_BATCH_API_TOKEN(Workers AI·Vectorize 읽기·D1 편집), CLOUDFLARE_ACCOUNT_ID(로그에서는 <account>).
 # pull_request 이벤트라 포크 PR에는 시크릿이 없다 — 이 저장소 브랜치 PR만 평가된다.
@@ -34,11 +38,29 @@ on:
         type: string
         default: "24"
       wai_calls:
-        description: "Workers AI 호출 상한(all 60 — 그날 BUDGET_WORKERS_AI 0, 설계서 v0.1.39)"
+        description: "Workers AI 호출 상한(all 60 — 그날 런타임 Workers AI 예약 필요, 설계서 v0.1.54 §6.2)"
         type: string
         default: "0"
       load_remote:
         description: "원격 D1에 eval_run·eval_case_result 적재(load.sql)"
+        type: boolean
+        default: false
+  # 주간 배치(weekly-generate.yml)가 같은 잡을 부른다 — 입력 뜻은 workflow_dispatch와 같다(choice는 workflow_call에 없어 string)
+  workflow_call:
+    inputs:
+      set:
+        type: string
+        default: all
+      trigger:
+        type: string
+        default: weekly
+      groq_calls:
+        type: string
+        default: "50"
+      wai_calls:
+        type: string
+        default: "0"
+      load_remote:
         type: boolean
         default: false
 
@@ -219,8 +241,9 @@ jobs:
           { cat "$DIR/gate.md"; echo; echo "[실행 기록]($RUN_URL) · 산출물 eval-out(runs.jsonl·summary.json·load.sql)"; } > /tmp/comment.md
           gh pr comment "$PR" --body-file /tmp/comment.md
 
-      - name: 원격 적재(load_remote — 운영자 승인 = 디스패치 입력)
-        if: steps.plan.outputs.run == 'true' && github.event_name == 'workflow_dispatch' && inputs.load_remote
+      - name: 원격 적재(load_remote — 운영자 승인 = 디스패치 입력 · 주간 배치 입력)
+        # pull_request가 아닐 때(workflow_dispatch, 또는 workflow_call로 불린 schedule) — pull_request에서는 예전처럼 거짓
+        if: steps.plan.outputs.run == 'true' && github.event_name != 'pull_request' && inputs.load_remote
         working-directory: worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_BATCH_API_TOKEN }}

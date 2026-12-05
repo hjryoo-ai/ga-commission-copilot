@@ -150,11 +150,12 @@ async function liveChunk(a: Agent, base: StructuredRequest, hash: string): Promi
   throw new Error(`${a.agentId}: ${MAX_ATTEMPTS}회 실패 — ${last}`);
 }
 
-export async function buildPlan(mode: Mode): Promise<{ plan: Plan; source: string; calls: number }> {
+/** @param stub --stub의 재생 원본(기본 vcr/plan.json — 없으면 수기 픽스처). 주간 체인 시험이 녹화를 일부 뺀 사본을 넘긴다. */
+export async function buildPlan(mode: Mode, stub?: StubSource): Promise<{ plan: Plan; source: string; calls: number }> {
   const chunks = new Map<string, LlmPlanChunk>();
   let calls = 0;
   if (mode === "stub") {
-    const src: StubSource = openStub(PROMPT.name);
+    const src: StubSource = stub ?? openStub(PROMPT.name);
     for (const a of AGENTS) {
       const { label, hash } = agentRequest(a);
       const chunk = replay(src, label, hash);
