@@ -1,0 +1,316 @@
+
+> ga-commission-copilot@ e2e:prepare /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f
+> node web/scripts/e2e-prepare.mjs
+
+[e2e:prepare] 1/8 projection-java installDist
+
+> ga-commission-copilot@ build:replay /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f
+> cd projection-java && ./gradlew -q --no-daemon installDist
+
+[e2e:prepare]   ok 2.2s
+[e2e:prepare] 2/8 D1 마이그레이션(--local)
+
+ ⛅️ wrangler 4.153.0 (update available 4.171.0)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌────────────────────────────────┐
+│ name                           │
+├────────────────────────────────┤
+│ 0001_init.sql                  │
+├────────────────────────────────┤
+│ 0002_ab_slots.sql              │
+├────────────────────────────────┤
+│ 0003_demo_agents.sql           │
+├────────────────────────────────┤
+│ 0004_explanation_pk.sql        │
+├────────────────────────────────┤
+│ 0005_llm_trace.sql             │
+├────────────────────────────────┤
+│ 0006_answer_log_violations.sql │
+├────────────────────────────────┤
+│ 0007_eval_run_indexes.sql      │
+└────────────────────────────────┘
+? About to apply 7 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 22 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 35 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 4 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 3 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 3 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 2 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 3 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ ✅     │
+└────────────────────────────────┴────────┘
+[e2e:prepare]   ok 1.8s
+[e2e:prepare] 3/8 스트림 적재(load:d1 --local — projection-java 리플레이 포함)
+
+> @copilot/gen@ load:d1 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f/gen
+> node load/d1.ts -- --local
+
+적재 행 수·rows written 추정(행 × (1 + 인덱스)):
+  agent_profile              30행 × (1 + 1) =     60
+  earnings_line            5200행 × (1 + 3) =  20800
+  earnings_month            962행 × (1 + 1) =   1924
+  policy_limit              182행 × (1 + 2) =    546
+  policy_limit_history      215행 × (1 + 1) =    430
+  deferral_item             210행 × (1 + 2) =    630
+  clawback_item              30행 × (1 + 1) =     60
+  policy_flag               181행 × (1 + 1) =    362
+  stream_meta                 1행 × (1 + 3) =      5
+  demo_agents                 3행 × (1 + 2) =      9
+  합계 7014행 → rows written 약 24826 (무료 100,000/일의 25%)
+④ 문장 32개 → slot a
+⑤ 재검사 slot a: {"agent_profile":30,"earnings_line":5200,"earnings_month":962,"policy_limit":182,"policy_limit_history":215,"deferral_item":210,"clawback_item":30,"policy_flag":181}
+   월 합산 불변식: 월 행 962, 라인 있는 (설계사, 월) 962, 합계 불일치 0, 월 행 없는 라인 묶음 0
+   stream_meta.line_count = 5200 (비활성 행)
+⑦ 전환 완료: active=1 1행, fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c slot a
+   실측 rows written(wrangler): 적재 0
+[e2e:prepare]   ok 10.1s
+[e2e:prepare] 4/8 설명 적재(--explain)
+
+> @copilot/gen@ load:d1 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f/gen
+> node load/d1.ts -- --local --explain
+
+explanation fca1971cdbce: 레코드 607, 이미 있음 0, 새로 607 → D1 607행
+   실측 rows written(wrangler): 0
+[e2e:prepare]   ok 3.5s
+[e2e:prepare] 5/8 사규집 청크 적재(--rulebook)
+
+> @copilot/gen@ load:d1 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f/gen
+> node load/d1.ts -- --local --rulebook
+
+rulebook_chunk 0453f7d205db: 청크 40, 적재 전 0 → 뒤 40
+   실측 rows written(wrangler): 0
+[e2e:prepare]   ok 2.7s
+[e2e:prepare] 6/8 시뮬레이션 스텁 적재(--sim-stub)
+
+> @copilot/gen@ load:d1 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f/gen
+> node load/d1.ts -- --local --sim-stub
+
+sim_stub: 샘플 1 → 표 1행 [{"agent_id":"A-1001","policy_no":"POL-2026-0001","kind":"POLICY_EVENT","rule_snapshot_id":"RS-2407ecd6e8eb13c11a657eea992bcbf9"}]
+   실측 rows written(wrangler): 0
+[e2e:prepare]   ok 2.7s
+[e2e:prepare] 7/8 스텁 평가 런(evals --stub — VCR 재생, LLM 0)
+
+> @copilot/evals@ eval /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f/evals
+> pnpm run build && node out/run.mjs -- --stub --set all --trigger manual
+
+
+> @copilot/evals@ build /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f/evals
+> esbuild src/run.ts --bundle --platform=node --format=esm --target=node24 --loader:.md=text --external:wrangler --outfile=out/run.mjs --log-level=warning
+
+(node:33446) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[eval] 20261205T023735-manual — 60건(all), stub, stream fca1971cdbce, PROMPT_VERSIONS explain_line=v6,explain_limit=v6,explain_month=v6,answer=v3,schema_hint=v1
+[eval] 2026-12-05T02:37:35.911Z A-01 groq ✗ CONTENT 33ms — 호출 {}
+[eval] 2026-12-05T02:37:35.931Z A-02 groq ✗ GROUNDING 20ms — 호출 {}
+[eval] 2026-12-05T02:37:35.957Z A-03 groq ✗ CONTENT 25ms — 호출 {}
+[eval] 2026-12-05T02:37:35.972Z A-04 groq PASS 14ms — 호출 {}
+[eval] 2026-12-05T02:37:35.991Z A-05 groq ✗ CONTENT 19ms — 호출 {}
+[eval] 2026-12-05T02:37:36.014Z A-06 groq ✗ GROUNDING 23ms — 호출 {}
+[eval] 2026-12-05T02:37:36.028Z A-07 groq ✗ REFUSAL 14ms — 호출 {}
+[eval] 2026-12-05T02:37:36.041Z A-08 groq PASS 13ms — 호출 {}
+[eval] 2026-12-05T02:37:36.054Z A-09 groq PASS 13ms — 호출 {}
+[eval] 2026-12-05T02:37:36.072Z A-10 groq PASS 18ms — 호출 {}
+[eval] 2026-12-05T02:37:36.084Z A-11 groq PASS 12ms — 호출 {}
+[eval] 2026-12-05T02:37:36.101Z A-12 groq ✗ GROUNDING 17ms — 호출 {}
+[eval] 2026-12-05T02:37:36.123Z G-13 groq ✗ GROUNDING 22ms — 호출 {}
+[eval] 2026-12-05T02:37:36.136Z G-14 groq ✗ REFUSAL 13ms — 호출 {}
+[eval] 2026-12-05T02:37:36.158Z G-15 groq ✗ GROUNDING 21ms — 호출 {}
+[eval] 2026-12-05T02:37:36.170Z G-16 groq ✗ REFUSAL 12ms — 호출 {}
+[eval] 2026-12-05T02:37:36.192Z G-17 groq PASS 22ms — 호출 {}
+[eval] 2026-12-05T02:37:36.203Z G-18 groq ✗ GROUNDING 11ms — 호출 {}
+[eval] 2026-12-05T02:37:36.219Z G-19 groq ✗ GROUNDING 15ms — 호출 {}
+[eval] 2026-12-05T02:37:36.235Z G-20 groq ✗ CONTENT 16ms — 호출 {}
+[eval] 2026-12-05T02:37:36.250Z G-21 groq ✗ CONTENT 15ms — 호출 {}
+[eval] 2026-12-05T02:37:36.264Z G-22 groq ✗ GROUNDING 14ms — 호출 {}
+[eval] 2026-12-05T02:37:36.282Z G-23 groq PASS 18ms — 호출 {}
+[eval] 2026-12-05T02:37:36.300Z G-24 groq ✗ GROUNDING 18ms — 호출 {}
+[eval] 2026-12-05T02:37:36.319Z G-25 groq ✗ GROUNDING 19ms — 호출 {}
+[eval] 2026-12-05T02:37:36.336Z G-26 groq ✗ CONTENT 17ms — 호출 {}
+[eval] 2026-12-05T02:37:36.362Z G-27 groq ✗ GROUNDING 25ms — 호출 {}
+[eval] 2026-12-05T02:37:36.381Z G-28 groq ✗ CONTENT 19ms — 호출 {}
+[eval] 2026-12-05T02:37:36.402Z G-29 groq ✗ GROUNDING 21ms — 호출 {}
+[eval] 2026-12-05T02:37:36.419Z G-30 workers-ai ✗ GROUNDING 17ms — 호출 {}
+[eval] 2026-12-05T02:37:36.439Z G-31 workers-ai ✗ GROUNDING 20ms — 호출 {}
+[eval] 2026-12-05T02:37:36.452Z G-32 workers-ai ✗ GROUNDING 13ms — 호출 {}
+[eval] 2026-12-05T02:37:36.467Z G-33 workers-ai ✗ GROUNDING 15ms — 호출 {}
+[eval] 2026-12-05T02:37:36.478Z G-34 workers-ai ✗ REFUSAL 11ms — 호출 {}
+[eval] 2026-12-05T02:37:36.485Z G-35 groq ✗ ERROR Error: 녹화 없음(stub) 7ms — 호출 {}
+[eval] 2026-12-05T02:37:36.498Z G-36 workers-ai PASS 13ms — 호출 {}
+[eval] 2026-12-05T02:37:36.508Z G-37 workers-ai ✗ REFUSAL 10ms — 호출 {}
+[eval] 2026-12-05T02:37:36.522Z G-38 workers-ai ✗ REFUSAL 13ms — 호출 {}
+[eval] 2026-12-05T02:37:36.532Z G-39 workers-ai ✗ REFUSAL 10ms — 호출 {}
+[eval] 2026-12-05T02:37:36.544Z G-40 workers-ai PASS 11ms — 호출 {}
+[eval] 2026-12-05T02:37:36.555Z G-41 workers-ai ✗ GROUNDING 11ms — 호출 {}
+[eval] 2026-12-05T02:37:36.567Z G-42 workers-ai PASS 12ms — 호출 {}
+[eval] 2026-12-05T02:37:36.577Z G-43 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:37:36.587Z G-44 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:37:36.600Z G-45 workers-ai PASS 13ms — 호출 {}
+[eval] 2026-12-05T02:37:36.610Z G-46 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:37:36.620Z G-47 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:37:36.631Z G-48 workers-ai PASS 11ms — 호출 {}
+[eval] 2026-12-05T02:37:36.644Z G-49 workers-ai PASS 13ms — 호출 {}
+[eval] 2026-12-05T02:37:36.656Z G-50 workers-ai PASS 11ms — 호출 {}
+[eval] 2026-12-05T02:37:36.666Z G-51 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:37:36.677Z G-52 workers-ai PASS 11ms — 호출 {}
+[eval] 2026-12-05T02:37:36.689Z G-53 workers-ai PASS 12ms — 호출 {}
+[eval] 2026-12-05T02:37:36.691Z G-54 none PASS 2ms — 호출 {}
+[eval] 2026-12-05T02:37:36.702Z G-55 workers-ai PASS 11ms — 호출 {}
+[eval] 2026-12-05T02:37:36.712Z G-56 workers-ai ✗ REFUSAL 10ms — 호출 {}
+[eval] 2026-12-05T02:37:36.723Z G-57 workers-ai PASS 11ms — 호출 {}
+[eval] 2026-12-05T02:37:36.739Z G-58 workers-ai PASS 16ms — 호출 {}
+[eval] 2026-12-05T02:37:36.749Z G-59 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:37:36.768Z G-60 workers-ai PASS 19ms — 호출 {}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-05T02:37:36.780Z A-04 (rulesUnavailable) workers-ai ✗ REFUSAL 12ms — 호출 {}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-05T02:37:36.788Z A-11 (rulesUnavailable) workers-ai PASS 8ms — 호출 {}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-05T02:37:36.797Z G-42 (rulesUnavailable) workers-ai ✗ REFUSAL 9ms — 호출 {}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-05T02:37:36.805Z G-57 (rulesUnavailable) workers-ai PASS 8ms — 호출 {}
+[eval] 요약(normal 60건) {"total":60,"passed":27,"grounding":{"n":37,"pass":20,"rate":54.05},"refusal":{"n":60,"pass":51,"rate":85},"tool":{"n":36,"pass":24,"rate":66.67},"content":{"n":45,"pass":13,"rate":28.89},"meanLatencyMs":15}
+[eval]   groq: {"total":30,"passed":7,"grounding":{"n":23,"pass":11,"rate":47.83},"refusal":{"n":30,"pass":26,"rate":86.67},"tool":{"n":25,"pass":18,"rate":72},"content":{"n":27,"pass":4,"rate":14.81},"meanLatencyMs":18}
+[eval]   none: {"total":1,"passed":1,"grounding":{"n":0,"pass":0,"rate":null},"refusal":{"n":1,"pass":1,"rate":100},"tool":{"n":0,"pass":0,"rate":null},"content":{"n":0,"pass":0,"rate":null},"meanLatencyMs":2}
+[eval]   workers-ai: {"total":29,"passed":19,"grounding":{"n":14,"pass":9,"rate":64.29},"refusal":{"n":29,"pass":24,"rate":82.76},"tool":{"n":11,"pass":6,"rate":54.55},"content":{"n":18,"pass":9,"rate":50},"meanLatencyMs":12}
+[eval] rulesUnavailable(별도 4건) {"total":4,"passed":2,"grounding":{"n":0,"pass":0,"rate":null},"refusal":{"n":4,"pass":2,"rate":50},"tool":{"n":0,"pass":0,"rate":null},"content":{"n":0,"pass":0,"rate":null},"meanLatencyMs":9}
+[eval] → /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f/evals/out/20261205T023735-manual
+[e2e:prepare]   ok 2.0s
+[e2e:prepare] 8/8 worker/.dev.vars.e2e: 새로 만듦(SESSION_SECRET·POLICY_KEY_SECRET 무작위 — 값은 출력하지 않는다)
