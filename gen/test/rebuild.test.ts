@@ -31,14 +31,15 @@ let inputs: RebuildInputs;
 let sqlite: DatabaseSync;
 let db: D1Exec;
 
+// 시간 제한(2026-12-05 첫 푸시 ci 런 47275433535 — 러너가 로컬보다 약 7~8배 느리다): 리플레이 훅과 CI에서 1초를 넘긴 시험에 러너 실측의 5배 이상(하한 30초)
 beforeAll(() => {
   inputs = inputsFromFiles(pickStream(undefined)); // projection-java 리플레이 1회(뷰 해시 대조 포함)
-});
+}, 120_000); // 기본 10초 — 리플레이(JVM)라 러너에서 가장 무겁다
 beforeEach(() => {
   sqlite = new DatabaseSync(":memory:");
   for (const m of MIGRATIONS) sqlite.exec(m);
   db = sqliteExec(sqlite);
-});
+}, 30_000);
 
 /** 운영 기록 표 5개에 한 행씩(재구축 뒤에도 그대로여야 한다). */
 function seedOperational(): Record<string, unknown[]> {
@@ -74,7 +75,7 @@ describe("재구축 결정론(PHASES Phase 7 완료 기준 — 2회 적재 → �
     expect(first.checksums.filter((c) => c.excluded.length).map((c) => [c.table, c.excluded])).toEqual(Object.entries(CHECKSUM_EXCLUDE));
     // verified_at은 실제로 달랐다(제외하지 않으면 체크섬이 달라진다)
     expect(db.query("SELECT verified_at FROM stream_meta")[0]!.verified_at).toBe("2026-11-21T09:30:00.000Z");
-  });
+  }, 30_000); // CI 1,547ms
 
   it("체크섬은 슬롯과 무관하다 — 슬롯 흐름으로 b에 적재한 같은 스트림과 재구축(a) 결과가 같다", () => {
     const rebuilt = rebuild(db, inputs, quiet);
@@ -93,7 +94,7 @@ describe("재구축 결정론(PHASES Phase 7 완료 기준 — 2회 적재 → �
     const viaSlotB = checksums(x, "b");
     expect(viaSlotB.total).toBe(rebuilt.total);
     expect(viaSlotB.tables).toEqual(rebuilt.checksums);
-  });
+  }, 30_000); // CI 1,384ms
 
   it("내용이 다르면 체크섬이 달라진다(라인 금액 1원)", () => {
     const r = rebuild(db, inputs, quiet);
@@ -129,7 +130,7 @@ describe("비우는 표·남기는 표", () => {
     sqlite.exec("CREATE TABLE new_feature (tenant_id TEXT NOT NULL, x INTEGER) STRICT");
     expect(() => rebuild(db, inputs, quiet)).toThrow(/모르는 표 new_feature/);
     expect(checksums(db, "a").total).toBe(before);
-  });
+  }, 30_000); // CI 1,113ms
 });
 
 describe("실패 시 남는 상태", () => {
@@ -151,7 +152,7 @@ describe("실패 시 남는 상태", () => {
     for (const t of DERIVED_TABLES) expect(Number(db.query(`SELECT COUNT(*) AS n FROM ${t}`)[0]!.n), t).toBe(0);
     expect(dumpKept()).toEqual(kept);
     expect(rebuild(db, inputs, quiet).total).toBe(clean.total);
-  });
+  }, 30_000); // CI 1,859ms
 
   it("설명 적재(전환 뒤)에서 멈추면 스트림은 활성이고 설명·사규집·스텁은 비어 있다 — 다시 돌리면 같은 체크섬", () => {
     const clean = rebuild(db, inputs, quiet);
@@ -160,7 +161,7 @@ describe("실패 시 남는 상태", () => {
     expect(slotCounts(db, "a").earnings_line).toBe(inputs.views.earnings_line!.length);
     expect(db.query("SELECT (SELECT COUNT(*) FROM explanation) AS e, (SELECT COUNT(*) FROM rulebook_chunk) AS r, (SELECT COUNT(*) FROM sim_stub) AS s")[0]).toEqual({ e: 0, r: 0, s: 0 });
     expect(rebuild(db, inputs, quiet).total).toBe(clean.total);
-  });
+  }, 30_000); // CI 1,320ms
 
   it("전수 재검증이 실패하면 던진다 — 활성 버전 PASS 설명에 컨텍스트 밖 숫자", () => {
     const at = inputs.explanations!.findIndex((r) => r.groundingStatus === "PASS" && r.promptVersion === promptVersionOf(r.kind as Kind));

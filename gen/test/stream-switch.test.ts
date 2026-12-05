@@ -19,6 +19,7 @@ import { buildVariantStream, type VariantStream } from "../scripts/stream-varian
 
 // PHASES Phase 7 항목 2 · 완료 기준 2("새 해시 전환 후 화면 정상 · 구 설명 미노출") — DECISIONS 2026-12-04 §14.1-6 (c): 로컬 두 번째 시험용 스트림.
 // 시험용 스트림 B1·B2는 커밋된 플랜(VCR 재생)을 계약 하나만 바꿔 전개기로 그때그때 만든다(임시 폴더 — data/stream에 쓰지 않는다, LLM 호출 없음).
+// 시간 제한(2026-12-05 첫 푸시 ci 런 47275433535 — 러너가 로컬보다 약 7~8배 느리다): CI에서 1초를 넘긴 시험에는 러너 실측의 5배 이상(하한 30초)을 명시한다.
 // 적재·전환은 rebuild 시험과 같이 node:sqlite + 마이그레이션 전부(D1과 같은 SQLite 엔진). API 쪽(활성 해시 설명만)은 worker/test/stream-switch.test.ts.
 const java = spawnSync("java", ["-version"]).status === 0;
 
@@ -86,7 +87,7 @@ describe.skipIf(!java)("스트림 교체 — 바뀐 subject 판정 · 이월 · 
 
     it("같은 변형은 같은 해시(결정론)", async () => {
       expect((await buildVariantStream("B1", mkdtempSync(join(tmpdir(), "again-")))).hash).toBe(v1.hash);
-    });
+    }, 60_000); // 다시 생성해야 결정론을 본다(공유 불가) — CI 6,707ms(기본 5초 초과로 실패)
   });
 
   describe("바뀐 subject 판정(지금 설명 생성이 쓰는 컨텍스트 빌더 — 정규화 JSON 동일 여부)", () => {
@@ -153,7 +154,7 @@ describe.skipIf(!java)("스트림 교체 — 바뀐 subject 판정 · 이월 · 
       expect([p.pending.length, p.needsLive]).toEqual([0, 0]);
       // 다시 돌려도 같다(멱등)
       expect(carry(d1, B1.stream, new ExplanationStore(DATA_EXPLAIN, A.hash), new ExplanationStore(carryDir, B1.hash))).toMatchObject({ carried: 0, alreadyPresent: 591 });
-    });
+    }, 30_000); // CI 1,932ms
 
     it("B2: 그대로 541건만 옮김 → 생성 대상 50 = 바뀐 대상 전부(라인 26 · 월비교 24), 카세트로 재생할 수 있는 것 0 → 실호출 50", () => {
       const store = new ExplanationStore(carryDir, B2.hash);
@@ -164,7 +165,7 @@ describe.skipIf(!java)("스트림 교체 — 바뀐 subject 판정 · 이월 · 
       expect(p.byKind).toEqual({ LINE: 26, LIMIT: 0, MONTH_DIFF: 24 });
       expect(p.pending.map((x) => x.label).sort()).toEqual(byChange(d2, "CHANGED").map(labelOf).sort());
       expect(p.needsLive).toBe(50);
-    });
+    }, 30_000); // CI 1,033ms
 
     it("재검증에 걸리는 레코드는 옮기지 않는다(본문에 컨텍스트 밖 숫자 — 검증기 우회 없음)", () => {
       const oldDir = mkdtempSync(join(tmpdir(), "old-explain-"));

@@ -1,0 +1,360 @@
+# 첫 푸시 ci 실패(2026-12-05, GitHub Actions ci 런 47275433535, ubuntu 러너) — gen 시험 시간 제한
+# 실패: gen/test/stream-switch.test.ts > 시험용 스트림 > 같은 변형은 같은 해시(결정론) — Test timed out in 5000ms(러너 6,707ms). 나머지 264건 통과.
+
+## 러너 실측(ms, 파일 합계와 1초 넘은 시험 — 감독 세션이 런 로그에서 뽑은 목록 원문)
+57126	test/weekly-chain.test.ts (10 tests)
+48685	test/stream-switch.test.ts (12 tests | 1 failed)
+19258	정상 경로: 모든 단계 ok(원격은 --remote-verify 없으면 skipped), 단계마다 LLM 호출 0, 재생 스트림 해시 = ACTIVE, 설명 대상 591 = 활성 PASS 591, data/stream 그대로
+18323	test/rebuild.test.ts (9 tests)
+14973	요약 JSON 꼴(--summary): kind·version·시각·단계 7개(id·title·status·reason·durationMs·llmCalls·warnings·detail), JSON 왕복, 표(마크다운)는 단계마다 한 줄
+11739	원격 확인(가짜 실행기): 원격 활성 해시 ≠ ACTIVE → 실패, 재검증 위반 1건 → 실패
+6887	test/explain-stream.test.ts (7 tests)
+6707	같은 변형은 같은 해시(결정론)
+6424	해시 불일치 — 같은 녹화인데 플랜을 살짝 바꾼 사본(B2: A-1002 계약 하나 월납 +10,000) → 해시 단계 실패(플랜이 바뀌었다), 뒤 단계 skipped
+6406	test/answer-fixture.test.ts (2 tests)
+6395	커밋된 픽스처 = 지금 data/stream·data/rulebook·contracts/sim으로 만든 것(다르면 pnpm run fixture:answer)
+4711	해시 불일치 — 플랜은 커밋 meta와 같은데 ACTIVE 스트림과 다르다(전개기·규칙이 바뀐 꼴) → "같은 플랜인데 스트림 해시가 달라졌다"
+2698	test/verify.test.ts (16 tests)
+1932	B1: 591건 전부 옮김(재검증 탈락 0, 이력 버전 16건은 옮기지 않음) → 생성 대상 0 · 실호출 0
+1859	스트림 적재(④)에서 멈추면 파생 표는 빈 채로 남는다 — 활성 스트림 없음, 운영 기록 표 그대로, 다시 돌리면 같은 체크섬
+1736	test/expand.test.ts (18 tests)
+1547	같은 스트림으로 2회 재구축하면 표별·전체 체크섬이 같다(적재 시각이 달라도)
+1384	체크섬은 슬롯과 무관하다 — 슬롯 흐름으로 b에 적재한 같은 스트림과 재구축(a) 결과가 같다
+1320	설명 적재(전환 뒤)에서 멈추면 스트림은 활성이고 설명·사규집·스텁은 비어 있다 — 다시 돌리면 같은 체크섬
+1113	두 목록 밖의 표가 D1에 있으면 아무것도 지우기 전에 멈춘다
+1056	test/contracts.test.ts (71 tests)
+1033	B2: 그대로 541건만 옮김 → 생성 대상 50 = 바뀐 대상 전부(라인 26 · 월비교 24), 카세트로 재생할 수 있는 것 0 → 실호출 50
+
+## 고친 뒤 로컬(macOS 14코어) — $ cd gen && NO_COLOR=1 pnpm exec vitest run --reporter=verbose
+Test Files  17 passed (17)
+Tests  265 passed (265)
+Duration  10.96s (transform 1.46s, setup 0ms, import 3.32s, tests 24.51s, environment 1ms)
+1초 넘은 시험(ms):
+3817	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 원격 확인(가짜 실행기): 원격 활성 해시 ≠ ACTIVE → 실패, 재검증 위반 1건 → 실패
+2370	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 정상 경로: 모든 단계 ok(원격은 --remote-verify 없으면 skipped), 단계마다 LLM 호출 0, 재생 스트림 해시 = ACTIVE, 설명 대상 591 = 활성 PASS 591, data/stream 그대로
+2073	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 요약 JSON 꼴(--summary): kind·version·시각·단계 7개(id·title·status·reason·durationMs·llmCalls·warnings·detail), JSON 왕복, 표(마크다운)는 단계마다 한 줄
+1302	test/answer-fixture.test.ts > 답변 재생 픽스처(fixture:answer) > 커밋된 픽스처 = 지금 data/stream·data/rulebook·contracts/sim으로 만든 것(다르면 pnpm run fixture:answer)
+1071	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 해시 불일치 — 플랜은 커밋 meta와 같은데 ACTIVE 스트림과 다르다(전개기·규칙이 바뀐 꼴) → "같은 플랜인데 스트림 해시가 달라졌다"
+1070	test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 시험용 스트림 > 같은 변형은 같은 해시(결정론)
+1056	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 해시 불일치 — 같은 녹화인데 플랜을 살짝 바꾼 사본(B2: A-1002 계약 하나 월납 +10,000) → 해시 단계 실패(플랜이 바뀌었다), 뒤 단계 skipped
+
+## 느린 러너 흉내 — CPU 부하(busy loop 28개 = 코어 14 × 2) 속에서 같은 명령 2회(러너만큼 느리지는 않다 — 로컬 대비 약 3.5배, 러너는 약 5.5배)
+### 부하 1회차
+Test Files  17 passed (17)
+Tests  265 passed (265)
+Duration  36.68s (transform 6.88s, setup 0ms, import 11.48s, tests 78.96s, environment 1ms)
+1초 넘은 시험(ms):
+13205	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 원격 확인(가짜 실행기): 원격 활성 해시 ≠ ACTIVE → 실패, 재검증 위반 1건 → 실패
+8070	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 정상 경로: 모든 단계 ok(원격은 --remote-verify 없으면 skipped), 단계마다 LLM 호출 0, 재생 스트림 해시 = ACTIVE, 설명 대상 591 = 활성 PASS 591, data/stream 그대로
+6835	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 요약 JSON 꼴(--summary): kind·version·시각·단계 7개(id·title·status·reason·durationMs·llmCalls·warnings·detail), JSON 왕복, 표(마크다운)는 단계마다 한 줄
+4147	test/answer-fixture.test.ts > 답변 재생 픽스처(fixture:answer) > 커밋된 픽스처 = 지금 data/stream·data/rulebook·contracts/sim으로 만든 것(다르면 pnpm run fixture:answer)
+3459	test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 시험용 스트림 > 같은 변형은 같은 해시(결정론)
+3429	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 해시 불일치 — 같은 녹화인데 플랜을 살짝 바꾼 사본(B2: A-1002 계약 하나 월납 +10,000) → 해시 단계 실패(플랜이 바뀌었다), 뒤 단계 skipped
+3383	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 해시 불일치 — 플랜은 커밋 meta와 같은데 ACTIVE 스트림과 다르다(전개기·규칙이 바뀐 꼴) → "같은 플랜인데 스트림 해시가 달라졌다"
+
+### 부하 2회차
+Test Files  17 passed (17)
+Tests  265 passed (265)
+Duration  40.52s (transform 10.35s, setup 0ms, import 14.71s, tests 89.02s, environment 7ms)
+1초 넘은 시험(ms):
+13839	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 원격 확인(가짜 실행기): 원격 활성 해시 ≠ ACTIVE → 실패, 재검증 위반 1건 → 실패
+9651	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 정상 경로: 모든 단계 ok(원격은 --remote-verify 없으면 skipped), 단계마다 LLM 호출 0, 재생 스트림 해시 = ACTIVE, 설명 대상 591 = 활성 PASS 591, data/stream 그대로
+7238	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 요약 JSON 꼴(--summary): kind·version·시각·단계 7개(id·title·status·reason·durationMs·llmCalls·warnings·detail), JSON 왕복, 표(마크다운)는 단계마다 한 줄
+4828	test/answer-fixture.test.ts > 답변 재생 픽스처(fixture:answer) > 커밋된 픽스처 = 지금 data/stream·data/rulebook·contracts/sim으로 만든 것(다르면 pnpm run fixture:answer)
+4024	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 해시 불일치 — 플랜은 커밋 meta와 같은데 ACTIVE 스트림과 다르다(전개기·규칙이 바뀐 꼴) → "같은 플랜인데 스트림 해시가 달라졌다"
+3748	test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 시험용 스트림 > 같은 변형은 같은 해시(결정론)
+3743	test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 해시 불일치 — 같은 녹화인데 플랜을 살짝 바꾼 사본(B2: A-1002 계약 하나 월납 +10,000) → 해시 단계 실패(플랜이 바뀌었다), 뒤 단계 skipped
+
+## 고친 뒤 로컬 시험 출력 원문(부하 없음)
+
+ RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a98b31d663590515d/gen
+
+(node:9820) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9813) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9821) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9814) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9823) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/weekly-reserve.test.ts > 예약 한 문장(INSERT … ON CONFLICT(scope, day) DO UPDATE SET used = MAX(used, excluded.used)) > 문장 원문 — 검사한 리터럴만, 날·호출 수 형식이 틀리면 던진다 1ms
+ ✓ test/weekly-reserve.test.ts > 예약 한 문장(INSERT … ON CONFLICT(scope, day) DO UPDATE SET used = MAX(used, excluded.used)) > 마이그레이션 그대로의 budget_counter(PK scope, day)에서: 처음은 넣고, 다시 돌리면 큰 값 하나(멱등 — 줄이지 않는다), 사용 카운터·다른 날은 그대로 6ms
+ ✓ test/weekly-reserve.test.ts > 예약 한 문장(INSERT … ON CONFLICT(scope, day) DO UPDATE SET used = MAX(used, excluded.used)) > 사전 점검 읽기 문장: 그날 런타임·배치·예약 세 범위만 0ms
+ ✓ test/weekly-reserve.test.ts > 예약 한 문장(INSERT … ON CONFLICT(scope, day) DO UPDATE SET used = MAX(used, excluded.used)) > wrangler --json 출력(앞 진행 문구 허용)을 읽고, 배포 설정 BUDGET_WORKERS_AI(최상위 vars)는 80 0ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 수치 근거 상수: 답변 경로 110(phase-6 기준선 4,641.6 ÷ 42) · 배치 98(v0.1.19) · 멈춤선 9,500 0ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 평소(사용 0): 예약 60, 런타임 실효 상한 80 − 60 = 20, 최악 = 20 × 110 + 60 × 110 = 8,800 20ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 런타임이 이미 실효 상한보다 많이 썼으면 그 사용으로 센다 — 25회면 25 × 110 + 6,600 = 9,350(통과), 30회면 9,900 → 0 0ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 같은 날 설명 배치가 돌았으면(90 × 98 = 8,820) 0, 같은 날 앞선 예약(다른 평가 배치 — 원격 카운터에 없는 호출)도 0 0ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 요청 0 · UTC 23시 이후 시작 · 예약 날 ≠ 지금 UTC 날 → 0(예약하지 않는다) 0ms
+ ✓ test/weekly-reserve.test.ts > 사전 점검(그날 Workers AI 최악 뉴런 > 9,500이면 평가 Workers AI 0 — Groq만) > 요약 표(마크다운)에 사용·실효 상한·최악 뉴런·결정이 있다 0ms
+ ✓ test/weekly-reserve.test.ts > 주간 한 표(weekly-summary) > eval-out에서 가장 늦게 끝난 런의 calls·소요를 읽어 한 표 — 생성 0, 평가 Groq n · Workers AI m 2ms
+ ✓ test/weekly-reserve.test.ts > 주간 한 표(weekly-summary) > 평가를 건너뛰었거나 산출물이 없으면 평가 호출 0, 체인 요약이 없으면 미완주 0ms
+ ✓ test/forbidden-codes.test.ts > G6 코드 이름 목록(forbidden:codes) > packages/grounding/forbidden.json의 codes = 지금 프롬프트 용어 표·계약 enum에서 만든 것(다르면 pnpm run forbidden:codes) 9ms
+ ✓ test/forbidden-codes.test.ts > G6 코드 이름 목록(forbidden:codes) > codes 한 줄만 바꾸고(없으면 patterns 앞에 넣고) 나머지는 그대로 0ms
+ ✓ test/load-flow.test.ts > 적재 → 전환 > 첫 적재는 슬롯 a, 재검사 통과 뒤 active=1 정확히 1행 5ms
+ ✓ test/load-flow.test.ts > 적재 → 전환 > ④에 demo_agents 3행이 함께 들어가고, ⑤ 재검사 행 수가 stream_meta.line_count에 쓰인다 3ms
+ ✓ test/load-flow.test.ts > 적재 → 전환 > meta.demoAgents가 3명이 아니면 쓰기 전에 멈춘다 2ms
+ ✓ test/load-flow.test.ts > 적재 → 전환 > 0003 이전에 적재돼 이미 활성인 스트림은 슬롯 표를 건드리지 않고 demo_agents만 채운다 3ms
+ ✓ test/load-flow.test.ts > 적재 → 전환 > 두 번째 스트림은 비어 있는 슬롯 b로, 전환 뒤 a는 그대로 남는다 3ms
+ ✓ test/load-flow.test.ts > 적재 → 전환 > 월 합산이 틀린 뷰는 재검사에서 멈추고 전환하지 않는다 3ms
+ ✓ test/load-flow.test.ts > 적재 → 전환 > 라벨 표 밖 comm_type(v0.1.45 — 열린 값)이 있으면 재검사에서 멈추고 전환하지 않는다 3ms
+ ✓ test/load-flow.test.ts > 적재 → 전환 > 비활성 슬롯이 비어 있지 않으면(이전 스트림) 적재를 거부한다 — 먼저 --purge-inactive 4ms
+ ✓ test/load-flow.test.ts > 재개 경로: 같은 해시가 비활성 슬롯에 같은 행 수로 있으면 ⑤부터 > ④까지 적용되고 멈춘 상태에서 다시 실행하면 INSERT 없이 재검사·전환만 한다 3ms
+ ✓ test/load-flow.test.ts > 재개 경로: 같은 해시가 비활성 슬롯에 같은 행 수로 있으면 ⑤부터 > 행 수가 다르면(부분 적재) 이어 가지 않고 멈춘다 3ms
+ ✓ test/load-flow.test.ts > 되돌리기(v0.1.10 §5.4): 같은 해시·같은 슬롯 행을 새 rowid로 → 같은 UPDATE 한 문장(INSERT + UPDATE 두 문장) > 이전 스트림으로 재적재 없이 되돌리고, 다시 앞으로도 되돌린다 — 매번 active=1 정확히 1행 4ms
+ ✓ test/load-flow.test.ts > 되돌리기(v0.1.10 §5.4): 같은 해시·같은 슬롯 행을 새 rowid로 → 같은 UPDATE 한 문장(INSERT + UPDATE 두 문장) > 이전 슬롯을 이미 비웠으면 되돌릴 수 없다 3ms
+ ✓ test/load-flow.test.ts > sim_stub 적재(설계서 §4.3, 부록 A-07) > contracts/sim 상위 샘플(CHECKSUMS 대조) → A-1001·POL-2026-0001 해약 7회차 한 행 9ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/defs.schema.json 1ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/envelope.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/AdjustmentPosted.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/AgentSnapshot.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/ClawbackReceivableUpdated.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/CommissionCalculated.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/DeferralScheduled.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/DeferralStatusChanged.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/LimitLedgerOpened.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/LimitLedgerPosted.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/LimitLedgerRebased.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/PayoutCompleted.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/PolicyEventObserved.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/StatementConfirmed.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/payloads/StatementEstimated.v1.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/samples/contract-only/06-DeferralScheduled.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/samples/contract-only/13-DeferralStatusChanged.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/samples/standalone/14-ClawbackReceivableUpdated.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/samples/standalone/15-AdjustmentPosted.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/samples/standalone/16-AgentSnapshot.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1/samples/standalone/17-LimitLedgerRebased.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > shared/ga-disclosure/events/v1/envelope-core.schema.json 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > api/v1/portal-api.openapi.yaml 0ms
+ ✓ test/contracts.test.ts > 상위 계약 복사본은 해시가 고정되어 있다 > events/v1 아래 파일은 전부 CHECKSUMS.upstream에 있다(누락·추가 없음) 1ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > answer/v1/answer.schema.json 10ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > answer/v2/answer.schema.json 11ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > eval/v1/case.schema.json 8ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/defs.schema.json 6ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/envelope.schema.json 24ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/AdjustmentPosted.v1.schema.json 9ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/AgentSnapshot.v1.schema.json 6ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/ClawbackReceivableUpdated.v1.schema.json 6ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/CommissionCalculated.v1.schema.json 8ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/DeferralScheduled.v1.schema.json 6ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/DeferralStatusChanged.v1.schema.json 6ms
+ ✓ test/explain.test.ts > 컨텍스트 빌더(설계서 v0.1.14 §4.1(b)) > LINE 2(부록 A-01): 지급 855,000·삭감 145,000·요청 1,000,000(파생)·한도 1,800,000·전기 뒤 100.0% 3ms
+ ✓ test/explain.test.ts > 컨텍스트 빌더(설계서 v0.1.14 §4.1(b)) > LINE 6: 환수 채권·회차, 삭감 없으면 derived 없음 0ms
+ ✓ test/explain.test.ts > 컨텍스트 빌더(설계서 v0.1.14 §4.1(b)) > LIMIT 1(부록 A-02·A-03): 현재 60.0%·잔여 720,000·이력마다 그 시점 소진율, 분급 스케줄 없음 1ms
+ ✓ test/explain.test.ts > 컨텍스트 빌더(설계서 v0.1.14 §4.1(b)) > MONTH_DIFF: 전월 행이 없으면 previous.statement NONE, 차이 없음 0ms
+ ✓ test/explain.test.ts > 컨텍스트 빌더(설계서 v0.1.14 §4.1(b)) > MONTH_DIFF: 전월이 있으면 유형별 차이·총액 차이(DerivedNumbers.delta) 0ms
+ ✓ test/explain.test.ts > 컨텍스트 빌더(설계서 v0.1.14 §4.1(b)) > 어느 컨텍스트에도 증권번호 원문·설계사 ID가 없다(설계서 v0.1.13) 0ms
+ ✓ test/explain.test.ts > 컨텍스트 빌더(설계서 v0.1.14 §4.1(b)) > subject 순서: LINE(source_seq) → LIMIT → MONTH_DIFF(첫 달 제외) 0ms
+ ✓ test/explain.test.ts > 생성 1건: G1 → G4·G5·G6 → 재생성 1회(PHASES Phase 3 항목 3) > 첫 출력이 통과하면 1회로 PASS 62ms
+ ✓ test/explain.test.ts > 생성 1건: G1 → G4·G5·G6 → 재생성 1회(PHASES Phase 3 항목 3) > 첫 출력이 G4·G5에 걸리면 위반 목록을 붙여 한 번 더, 통과하면 PASS(attempts 2) 1ms
+ ✓ test/explain.test.ts > 생성 1건: G1 → G4·G5·G6 → 재생성 1회(PHASES Phase 3 항목 3) > 재생성도 실패하면 FAIL로 저장하고 위반을 남긴다(화면에는 노출 안 함 — API가 본문을 내보내지 않는다) 1ms
+ ✓ test/explain.test.ts > 생성 1건: G1 → G4·G5·G6 → 재생성 1회(PHASES Phase 3 항목 3) > 스키마(G1)가 깨진 출력도 재생성 대상 0ms
+ ✓ test/explain.test.ts > 생성 1건: G1 → G4·G5·G6 → 재생성 1회(PHASES Phase 3 항목 3) > 저장소: 같은 캐시 키(streamHash·promptVersion·kind·subject)는 한 행, 파일에서 다시 읽힌다 2ms
+ ✓ test/explain.test.ts > 적재(load:d1 --explain)와 적재 후 전수 재검증(설계서 §5.4, PHASES Phase 3 항목 4) > 없는 키만 넣고(두 번째 적재는 0행), 스트림이 stream_meta에 없으면 멈춘다 6ms
+ ✓ test/explain.test.ts > 적재(load:d1 --explain)와 적재 후 전수 재검증(설계서 §5.4, PHASES Phase 3 항목 4) > 같은 키인데 createdAt이 바뀐 행(단건 재생성)만 지우고 다시 넣는다 7ms
+ ✓ test/explain.test.ts > 적재(load:d1 --explain)와 적재 후 전수 재검증(설계서 §5.4, PHASES Phase 3 항목 4) > 재판정(--regrade)으로 grounding_status만 바뀐 행도 지우고 다시 넣는다 4ms
+ ✓ test/explain.test.ts > 적재(load:d1 --explain)와 적재 후 전수 재검증(설계서 §5.4, PHASES Phase 3 항목 4) > 재검증: 비활성(이력) 버전의 위반은 따로 보고하고 exit 대상(violations)에 넣지 않는다 4ms
+ ✓ test/explain.test.ts > 적재(load:d1 --explain)와 적재 후 전수 재검증(설계서 §5.4, PHASES Phase 3 항목 4) > 같은 달 MONTH_DIFF를 설계사마다 둘 수 있다(PK에 agent_id — 설계서 v0.1.15) 4ms
+ ✓ test/explain.test.ts > 적재(load:d1 --explain)와 적재 후 전수 재검증(설계서 §5.4, PHASES Phase 3 항목 4) > 재검증: D1 슬롯 표로 컨텍스트를 다시 만들어 PASS 행 위반 0 4ms
+ ✓ test/labels.test.ts > 라벨 표 범위(v0.1.44) > 이벤트 계약 enum·용어 표 코드·forbidden.json codes는 전부 라벨이 있거나 '내보내지 않음'에 있다(열린 집합 아님) 8ms
+ ✓ test/labels.test.ts > 라벨 표 범위(v0.1.44) > 상위 사본과 다른 라벨은 명시 목록(differsFromWeb)에만 — 목록 밖의 차이·목록에 있는데 같은 것 둘 다 없다 1ms
+ ✓ test/pick-stream.test.ts > pickStream > --stream이 있으면 그것(ACTIVE·개수와 무관) 2ms
+ ✓ test/pick-stream.test.ts > pickStream > 스트림 1개 · ACTIVE 없음 → 그 스트림(예전 동작) 0ms
+ ✓ test/pick-stream.test.ts > pickStream > 스트림 1개 · ACTIVE가 그것을 가리킴 → 그 스트림 0ms
+ ✓ test/pick-stream.test.ts > pickStream > 여러 개 · ACTIVE → ACTIVE가 가리키는 스트림(앞뒤 공백·줄바꿈 무시) 1ms
+ ✓ test/pick-stream.test.ts > pickStream > 여러 개 · ACTIVE 없음 → 오류(ACTIVE 안내) 1ms
+ ✓ test/pick-stream.test.ts > pickStream > 스트림 0개 · ACTIVE 없음 → 오류 1ms
+ ✓ test/pick-stream.test.ts > pickStream > ACTIVE가 없는 해시를 가리키면 오류(스트림이 여러 개여도 1개여도) 2ms
+ ✓ test/pick-stream.test.ts > pickStream > ACTIVE가 meta만 있고 .jsonl이 없는 해시를 가리키면 오류 3ms
+ ✓ test/pick-stream.test.ts > pickStream > ACTIVE 형식이 해시가 아니면 오류 2ms
+ ✓ test/pick-stream.test.ts > pickStream > 커밋된 data/stream/ACTIVE는 커밋된 활성 스트림을 가리킨다 1ms
+ ✓ test/rulebook.test.ts > 조항 계획 > 40조항, 번호 1~40 연속, 제목 중복 없음 2ms
+ ✓ test/rulebook.test.ts > 조항 계획 > 요율표 조항(상품별 요율·등급별 지급률·시책표)만 internal 0ms
+ ✓ test/rulebook.test.ts > 조항 계획 > 다룰 내용(points)에는 숫자가 없다(조항 번호 제N조만) — 숫자는 facts에서만(규약 1) 1ms
+ ✓ test/rulebook.test.ts > 조항 계획 > 한도 산식(부록 A-04)·환수율(A-08) 조항은 agent 공개이고 값이 엔진 대역과 같다 0ms
+ ✓ test/rulebook.test.ts > 게이트(G1·G4·G6) > facts의 값과 같은 표기는 통과, Day로 끝나는 키는 "N일"로 쓸 수 있다 29ms
+ ✓ test/rulebook.test.ts > 게이트(G1·G4·G6) > facts에 없는 숫자는 G4 실패 — 본문과 numbersUsed 모두 0ms
+ ✓ test/rulebook.test.ts > 게이트(G1·G4·G6) > Day 키 확장은 그 조항의 facts에만 — 다른 조항의 날짜 수는 늘지 않는다 0ms
+ ✓ test/rulebook.test.ts > 게이트(G1·G4·G6) > 조항 번호(제N조)·목록 머리는 숫자 토큰이 아니다 0ms
+ ✓ test/rulebook.test.ts > 게이트(G1·G4·G6) > G6: 금지어와 지시문 형태 텍스트(설계서 §6.5) 1ms
+ ✓ test/rulebook.test.ts > 게이트(G1·G4·G6) > G1: 스키마 밖 출력은 FAIL, 본문은 NFKC 정규화본 1ms
+ ✓ test/rulebook.test.ts > 생성 1건(가짜 호출기) — 재생성 1회 > 첫 출력 G4 실패 → 위반 목록을 붙여 재생성 → 통과하면 attempts 2 3ms
+ ✓ test/rulebook.test.ts > 생성 1건(가짜 호출기) — 재생성 1회 > 요청 본문에 조항·제목·facts가 <data>로 들어가고 숫자 없는 points가 들어간다 1ms
+ ✓ test/rulebook.test.ts > 청킹(300~600토큰)·버전 > 짧은 조항은 청크 하나, 머리에 "제N조(제목) — 가상 규정 · 예시값" 12ms
+ ✓ test/rulebook.test.ts > 청킹(300~600토큰)·버전 > 긴 조항은 600토큰 이하로 나누고 이어지는 청크 머리에 "(이어서)" 12ms
+ ✓ test/rulebook.test.ts > 청킹(300~600토큰)·버전 > 버전 = 본문 해시(순서 무관·결정론), 본문 한 글자가 바뀌면 바뀐다 0ms
+ ✓ test/rulebook.test.ts > 청킹(300~600토큰)·버전 > build: 청크가 G1(chunk.schema.json)을 통과한다 3ms
+ ✓ test/rulebook.test.ts > rulebook_chunk 적재 SQL > INSERT OR IGNORE, 값은 리터럴 이스케이프, 테넌트 열 없음(전역 표 — §5.1 DDL) 0ms
+ ✓ test/rulebook.test.ts > 원격 Vectorize 필터 점검 판정(rulebook:vectorize-check — 운영자 2026-11-02, 항목 6 방식 (b)) > 대조군(필터 없이 1위 = 자기 internal)과 필터(internal 0건·top-k 꽉 참)가 모두 맞아야 통과 0ms
+ ✓ test/rulebook.test.ts > 원격 Vectorize 필터 점검 판정(rulebook:vectorize-check — 운영자 2026-11-02, 항목 6 방식 (b)) > 필터 결과에 internal이 섞이거나, 대조군 1위가 자기가 아니거나, 결과가 모자라거나, 질의 수가 다르면 실패 0ms
+ ✓ test/rulebook.test.ts > 원격 Vectorize 필터 점검 판정(rulebook:vectorize-check — 운영자 2026-11-02, 항목 6 방식 (b)) > wrangler vectorize query 출력(머리글 + JSON)을 읽는다 0ms
+stdout | test/explain.test.ts > 단건 재생성(explain --regenerate — 운영자 2026-11-02) > PASS여도 ①②③ 적중(G6 밖 — 예: ② 지급일)이면 받지 않고 다시, 깨끗한 결과로 바꾼다
+[regenerate] explain:LINE:A-1001:2 바꿈(#2): 이 라인의 지급액은 855,000원이고 145,000원은 한도로 이연되었습니다.
+
+stdout | test/explain.test.ts > 단건 재생성(explain --regenerate — 운영자 2026-11-02) > 코드 이름은 이제 G6(운영자 2026-11-02) — 생성 안의 재생성 1회가 고치면 한 번의 시도로 바뀐다
+[regenerate] explain:LINE:A-1001:2 바꿈(#1): 이 라인의 지급액은 855,000원이고 145,000원은 한도로 이연되었습니다.
+
+stderr | test/explain.test.ts > 단건 재생성(explain --regenerate — 운영자 2026-11-02) > 세 번 다 못 넘으면 옛 행 그대로, 없는 행·다른 스트림 라벨은 멈춘다
+[regenerate] explain:LINE:A-1001:2 못 바꿈 — 옛 행 유지: #1 FAIL {"g4":[],"g5":[],"g6":["CODE:CURVE"]} | #2 FAIL {"g4":["G1  must be object"],"g5":[],"g6":[]} | #3 FAIL {"g4":["G1  must be object"],"g5":[],"g6":[]}
+
+ ✓ test/explain.test.ts > 적재(load:d1 --explain)와 적재 후 전수 재검증(설계서 §5.4, PHASES Phase 3 항목 4) > 재검증은 D1에서 바뀐 본문·데이터를 잡는다(검증기·적재기 버그 방어) 4ms
+ ✓ test/explain.test.ts > 적재(load:d1 --explain)와 적재 후 전수 재검증(설계서 §5.4, PHASES Phase 3 항목 4) > 비활성 슬롯 비우기는 그 스트림의 설명도 지운다 29ms
+ ✓ test/explain.test.ts > 라벨·토큰 도우미 > VCR 라벨은 종류·설계사·subject 0ms
+ ✓ test/explain.test.ts > 라벨·토큰 도우미 > 검증기 토큰은 쉼표 금액을 정수로 0ms
+ ✓ test/explain.test.ts > 배치 실호출 오류 분류(Workers AI 오류 코드 3036·3040, Groq json_validate_failed) > 3036(하루 무료 뉴런 소진)은 retry-after 없어도 그 공급자 그날 끝 0ms
+ ✓ test/explain.test.ts > 배치 실호출 오류 분류(Workers AI 오류 코드 3036·3040, Groq json_validate_failed) > 3040(용량 초과)·짧은 429는 기다렸다 같은 요청, 긴 retry-after(Groq TPD)는 그날 끝 0ms
+ ✓ test/explain.test.ts > 배치 실호출 오류 분류(Workers AI 오류 코드 3036·3040, Groq json_validate_failed) > 구조화 출력 실패(400 json_validate_failed·JSON Mode couldn't be met·빈/JSON 아닌 본문)는 json — 3회면 G1 실패로 넘긴다 0ms
+ ✓ test/explain.test.ts > 배치 실호출 오류 분류(Workers AI 오류 코드 3036·3040, Groq json_validate_failed) > 5xx는 재시도, 401·그 밖 400은 멈춤 — response_format 거부 400만 폴백 대상 0ms
+ ✓ test/explain.test.ts > 배치 실호출 오류 분류(Workers AI 오류 코드 3036·3040, Groq json_validate_failed) > 본문 파싱: 그대로 JSON 또는 코드 울타리 하나로 감싼 JSON(프롬프트 강제 JSON 모드) 0ms
+ ✓ test/explain.test.ts > 리포트 문장 수(게이트 아님 — 모델별 평균만 남긴다) > 마침표 뒤 공백·끝으로 나누고 소수점은 나누지 않는다 0ms
+ ✓ test/explain.test.ts > 모델별 카세트·후보 버전(운영자 2026-10-31 — 관문은 모델별) > Groq는 정본 카세트 explain, Workers AI는 모델 이름을 붙인 카세트 0ms
+ ✓ test/explain.test.ts > 모델별 카세트·후보 버전(운영자 2026-10-31 — 관문은 모델별) > 배치는 관문을 넘은 Workers AI gpt-oss-120b 단독(하루 90 — 운영자 2026-11-02, 대시보드 회당 98) 0ms
+ ✓ test/explain.test.ts > 모델별 카세트·후보 버전(운영자 2026-10-31 — 관문은 모델별) > EXPLAIN_PROMPT_VERSION은 세 종류 모두의 버전을 바꾸고, vN이 아니면 멈춘다 0ms
+ ✓ test/explain.test.ts > 본문 점검(explain:check — 운영자 2026-11-02, 게이트 아님) > ③ 코드 이름은 용어 표 코드 열에서 자동으로 + 계약 enum(용어 표에 없는 LIMIT_DEFER) 7ms
+ ✓ test/explain.test.ts > 본문 점검(explain:check — 운영자 2026-11-02, 게이트 아님) > 코드는 낱말 단위로 — DEFER_AFTER_FY는 통째로, OKAY·CUTOFF 안의 OK·CUT은 아니다 4ms
+ ✓ test/explain.test.ts > 본문 점검(explain:check — 운영자 2026-11-02, 게이트 아님) > ①②③ 적중은 정해진 문장을 빼고 본다 — 재생성 합격 판정 6ms
+ ✓ test/explain.test.ts > 본문 점검(explain:check — 운영자 2026-11-02, 게이트 아님) > 보고 모양은 scan_bodies.py와 같고 끝에 코드 목록 1ms
+ ✓ test/explain.test.ts > 단건 재생성(explain --regenerate — 운영자 2026-11-02) > PASS여도 ①②③ 적중(G6 밖 — 예: ② 지급일)이면 받지 않고 다시, 깨끗한 결과로 바꾼다 4ms
+ ✓ test/explain.test.ts > 단건 재생성(explain --regenerate — 운영자 2026-11-02) > 코드 이름은 이제 G6(운영자 2026-11-02) — 생성 안의 재생성 1회가 고치면 한 번의 시도로 바뀐다 5ms
+ ✓ test/explain.test.ts > 단건 재생성(explain --regenerate — 운영자 2026-11-02) > 세 번 다 못 넘으면 옛 행 그대로, 없는 행·다른 스트림 라벨은 멈춘다 3ms
+ ✓ test/explain.test.ts > 재판정(verify:explain --regrade — 운영자 2026-11-03, LLM 호출 없음) > 저장된 FAIL 행(활성 버전)을 지금 검증기로 — 통과하면 PASS·failure 없앰, 본문·createdAt 그대로. 여전히 걸리면 그대로 2ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/LimitLedgerOpened.v1.schema.json 14ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/LimitLedgerPosted.v1.schema.json 7ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/LimitLedgerRebased.v1.schema.json 16ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/PayoutCompleted.v1.schema.json 6ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/PolicyEventObserved.v1.schema.json 5ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/StatementConfirmed.v1.schema.json 9ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > events/v1/payloads/StatementEstimated.v1.schema.json 10ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > explain/v1/explanation-llm.schema.json 5ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > explain/v1/explanation.schema.json 27ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > plan/v1/plan-llm.schema.json 19ms
+ ✓ test/verify.test.ts > G1 > 생성 스트림 전부 봉투 스키마 통과 68ms
+ ✓ test/verify.test.ts > G1 > payload 필드가 빠진 이벤트는 실패하고 seq를 남긴다 40ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > plan/v1/plan.schema.json 6ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > rulebook/v1/article-llm.schema.json 5ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > rulebook/v1/chunk.schema.json 5ms
+ ✓ test/contracts.test.ts > JSON Schema 2020-12 컴파일 > shared/ga-disclosure/events/v1/envelope-core.schema.json 20ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > 샘플이 있다 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl#1 1ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl#2 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl#3 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl#4 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl#5 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl#6 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl#7 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl#8 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl#9 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl#10 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/a1/a1_portal_150000_e2.jsonl#11 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/contract-only/06-DeferralScheduled.json 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/contract-only/13-DeferralStatusChanged.json 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/standalone/14-ClawbackReceivableUpdated.json 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/standalone/15-AdjustmentPosted.json 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/standalone/16-AgentSnapshot.json 0ms
+ ✓ test/contracts.test.ts > 상위 샘플 이벤트는 봉투 스키마를 통과한다 > events/v1/samples/standalone/17-LimitLedgerRebased.json 0ms
+ ✓ test/contracts.test.ts > 플랜 스키마 v1 > 정상 플랜을 통과시킨다 6ms
+ ✓ test/contracts.test.ts > 플랜 스키마 v1 > 금액 필드를 거부한다(LLM은 금액을 만들지 않는다) 6ms
+ ✓ test/contracts.test.ts > 플랜 스키마 v1 > 보험료 실수·잘못된 월·모르는 이벤트를 거부한다 40ms
+ ✓ test/expand.test.ts > 결정론 > 같은 플랜 → 바이트 동일 스트림(해시) 89ms
+ ✓ test/expand.test.ts > 결정론 > seq는 1부터 갭 없이 단조 증가, eventId 유일·UUIDv7 모양, occurredAt 비감소 134ms
+ ✓ test/plan.test.ts > world:plan --stub > 출처는 vcr 또는 fixture(수기)다 2ms
+ ✓ test/plan.test.ts > world:plan --stub > 필수 케이스 12건이 플랜에 그대로 들어 있다 7ms
+ ✓ test/plan.test.ts > world:plan --stub > 경계 4건: 2026-06-30은 필수 케이스 계약 POL-2026-0012, 나머지는 그 날짜 LLM 계약 태깅(중복 주입 없음) 또는 주입 — 강제 케이스 15건 3ms
+ ✓ test/plan.test.ts > world:plan --stub > 경계 적용은 멱등·결정론: 태깅된 플랜에 다시 적용해도 그대로, 태그를 지우고 다시 적용하면 같은 결과 3ms
+ ✓ test/plan.test.ts > world:plan --stub > 설계사 30명, 계약 약 400건(부록 B), 설계사별 비강제 계약 8~20건 1ms
+ ✓ test/plan.test.ts > world:plan --stub > G1(plan.schema) + 의미 검사 통과 2ms
+ ✓ test/plan.test.ts > world:plan --stub > A-1 예약 policyNo는 A-1 계약만 쓴다 0ms
+ ✓ test/plan.test.ts > world:plan --stub > 데모 설계사 1(A-1001)의 다른 계약은 202608·202702 합계를 건드리지 않는다 3ms
+ ✓ test/plan.test.ts > LLM 출력 검사(chunkProblems) > 수기 픽스처 작성기 출력은 통과 1ms
+ ✓ test/plan.test.ts > LLM 출력 검사(chunkProblems) > 금액 필드·모르는 상품·범위 밖 보험료·계약 수 불일치·이벤트 순서 오류를 거부한다 0ms
+ ✓ test/plan.test.ts > LLM 출력 검사(chunkProblems) > A-1001 제약 위반(202608 체결)을 거부한다 0ms
+ ✓ test/plan.test.ts > 프롬프트·스키마 정합 > prompts/plan/v1.md frontmatter와 자리표시자 1ms
+ ✓ test/plan.test.ts > 프롬프트·스키마 정합 > LLM 스키마의 상품 enum = 요율표 상품 0ms
+ ✓ test/plan.test.ts > 프롬프트·스키마 정합 > 수기 픽스처 파일은 kind=fixture(수기)로 표기되어 있다 1ms
+ ✓ test/load.test.ts > SQL 값 > 문자열 따옴표 이스케이프, JSON 열은 문자열, NULL 1ms
+ ✓ test/load.test.ts > SQL 값 > 정수가 아닌 수는 거부(규약 8) 0ms
+ ✓ test/load.test.ts > SQL 값 > 슬롯은 a·b뿐 0ms
+ ✓ test/load.test.ts > 다중 행 INSERT > 문장마다 90KB 이하로 나누고 행을 빠뜨리지 않는다, tenant_id가 첫 열 2ms
+ ✓ test/load.test.ts > 다중 행 INSERT > 행마다 열이 다르면 거부 0ms
+ ✓ test/load.test.ts > 다중 행 INSERT > 빈 표는 문장 없음 0ms
+ ✓ test/load.test.ts > rows written 추정(마이그레이션 0002에서 인덱스 수를 센다) > 표별 인덱스 수 = PK 자동 인덱스 + UNIQUE + 보조 인덱스 0ms
+ ✓ test/load.test.ts > rows written 추정(마이그레이션 0002에서 인덱스 수를 센다) > Phase 1 스트림 행 수로 약 24,800 0ms
+ ✓ test/expand.test.ts > 생성 ID에 증권번호가 없다(설계서 v0.1.13 §4.1(a)) > 어떤 ID 값에도 POL-\d{4}-\d{4,5} 패턴이 없다 1ms
+ ✓ test/expand.test.ts > 생성 ID에 증권번호가 없다(설계서 v0.1.13 §4.1(a)) > ID 모양: 예약 ID(A-1) 아니면 <종류>-<설계사 키>[-<계약 순번>]-<일련> 또는 l-<계약 키> 2ms
+ ✓ test/expand.test.ts > G1: 모든 이벤트가 상위 봉투 스키마를 통과 > 9439건 38ms
+ ✓ test/expand.test.ts > G1: 모든 이벤트가 상위 봉투 스키마를 통과 > D1 적재 기준(earnings_line > 5000) — 라인 = CommissionCalculated + AdjustmentPosted 0ms
+ ✓ test/expand.test.ts > 골든: A-1 계약은 상위 샘플 스트림과 payload 필드 단위로 동등(§4.1(a)) > 11건 동등·순서 일치 3ms
+ ✓ test/expand.test.ts > 골든: A-1 계약은 상위 샘플 스트림과 payload 필드 단위로 동등(§4.1(a)) > 예약 ID는 A-1 계약만 쓴다 1ms
+ ✓ test/expand.test.ts > 필수 케이스가 스트림에 있다(상위 부록 B) > 한도 80%대·95%대·100% 각 1건 이상 0ms
+ ✓ test/expand.test.ts > 필수 케이스가 스트림에 있다(상위 부록 B) > 삭감(CUT)·이연 정책(DEFER_AFTER_FY) 라인 각 1건 이상 1ms
+ ✓ test/expand.test.ts > 필수 케이스가 스트림에 있다(상위 부록 B) > 재산정(newLimit < 누적) 1건 이상 0ms
+ ✓ test/expand.test.ts > 필수 케이스가 스트림에 있다(상위 부록 B) > HELD 분급·RELEASED 분급 각 1건 이상 0ms
+ ✓ test/expand.test.ts > 필수 케이스가 스트림에 있다(상위 부록 B) > 환수 채권 이월(OPEN) 뒤 상계(OFFSET 또는 CLOSED) 0ms
+ ✓ test/expand.test.ts > 필수 케이스가 스트림에 있다(상위 부록 B) > 취소·재분개 짝(reversalOfCalcId)과 마감 후 정정(ADJUSTMENT) 0ms
+ ✓ test/expand.test.ts > 필수 케이스가 스트림에 있다(상위 부록 B) > 한도 경계 직전 계약(2026-06-30)은 원장이 없다 0ms
+ ✓ test/expand.test.ts > 상위 §5 불변식 사전 점검(정본 검사는 projection-java G2) > 확정 월 합계 = Σ 라인, 마감 뒤 그 달 라인·예상 없음 2ms
+ ✓ test/expand.test.ts > 상위 §5 불변식 사전 점검(정본 검사는 projection-java G2) > 원장: 순번 +1, accumAfter − 직전 = amount, 양수 전기 뒤 ≤ 한도, 누적 ≥ 0 0ms
+ ✓ test/expand.test.ts > 상위 §5 불변식 사전 점검(정본 검사는 projection-java G2) > 분급 전이는 SCHEDULED→RELEASED·HELD·CANCELLED, HELD→CANCELLED뿐(DD-9) 0ms
+ ✓ test/verify.test.ts > G2: 종료 코드를 먼저 본다 > exit 0 + 정상 요약 → PASS 0ms
+ ✓ test/verify.test.ts > G2: 종료 코드를 먼저 본다 > exit 1 → 요약이 있으면 위반 목록을 싣고 FAIL 0ms
+ ✓ test/verify.test.ts > G2: 종료 코드를 먼저 본다 > exit 1·2는 요약이 없거나 깨져도 FAIL, 신호 종료도 FAIL 0ms
+ ✓ test/verify.test.ts > G2: 종료 코드를 먼저 본다 > exit 0이어도 요약이 없거나·깨졌거나·2회 해시가 다르거나·다른 스트림을 읽었으면 FAIL 0ms
+ ✓ test/verify.test.ts > G3: 상위 부록 B 8종(경계 넷은 4항목) + A-1 payload 동등 + 데모 설계사 선정, 항목별 PASS/FAIL > 항목 13개, id 고정 순서 14ms
+ ✓ test/verify.test.ts > G3: 상위 부록 B 8종(경계 넷은 4항목) + A-1 payload 동등 + 데모 설계사 선정, 항목별 PASS/FAIL > 생성 스트림에서 13항목 전부 PASS(경계 넷 각각 포함) 24ms
+ ✓ test/verify.test.ts > G3: 상위 부록 B 8종(경계 넷은 4항목) + A-1 payload 동등 + 데모 설계사 선정, 항목별 PASS/FAIL > 각 항목은 근거 이벤트를 지우면 FAIL 28ms
+ ✓ test/verify.test.ts > G3: 상위 부록 B 8종(경계 넷은 4항목) + A-1 payload 동등 + 데모 설계사 선정, 항목별 PASS/FAIL > A-1 계약 payload가 1원이라도 다르면 A1_GOLDEN FAIL 7ms
+ ✓ test/verify.test.ts > G3: 상위 부록 B 8종(경계 넷은 4항목) + A-1 payload 동등 + 데모 설계사 선정, 항목별 PASS/FAIL > 데모 설계사: 운영자 결정(DECISIONS 2026-10-30)과 같은 3명을 규칙으로 고른다 1ms
+ ✓ test/verify.test.ts > G3: 상위 부록 B 8종(경계 넷은 4항목) + A-1 payload 동등 + 데모 설계사 선정, 항목별 PASS/FAIL > 데모 설계사: 조건을 못 채우면 다음 후보로, 3명을 못 채우면 DEMO_AGENTS FAIL 8ms
+ ✓ test/verify.test.ts > G3: 상위 부록 B 8종(경계 넷은 4항목) + A-1 payload 동등 + 데모 설계사 선정, 항목별 PASS/FAIL > 경계 넷: 날짜마다 따로 판정 — 그 날 체결 계약이 없거나 규칙이 그 날짜에서 갈리지 않으면 그 항목만 FAIL 10ms
+ ✓ test/verify.test.ts > verify: 앞 게이트가 실패하면 뒤는 SKIPPED > G2 실패 → G3 SKIPPED, ok=false 43ms
+ ✓ test/verify.test.ts > verify: 앞 게이트가 실패하면 뒤는 SKIPPED > G1 실패 → CLI를 부르지 않는다 60ms
+ ✓ test/verify.test.ts > verify: 앞 게이트가 실패하면 뒤는 SKIPPED > meta에는 생성 시각·프롬프트 버전·이벤트 수·뷰 해시·필수 케이스·픽스처/녹화 여부·데모 설계사가 있다 58ms
+ ✓ test/answer-fixture.test.ts > 답변 재생 픽스처(fixture:answer) > 데모 설계사 행만 — agent_id로, policy_limit_history는 그 설계사들의 원장으로 1ms
+ ✓ test/answer-fixture.test.ts > 답변 재생 픽스처(fixture:answer) > 커밋된 픽스처 = 지금 data/stream·data/rulebook·contracts/sim으로 만든 것(다르면 pnpm run fixture:answer) 1302ms
+ ✓ test/explain-stream.test.ts > 커밋된 스트림의 설명 대상과 VCR 재생 > 대상 591건 = LINE 482 · LIMIT 21 · MONTH_DIFF 88(설계서 v0.1.14 §4.1(b)), 데모 3명만 2ms
+ ✓ test/explain-stream.test.ts > 커밋된 스트림의 설명 대상과 VCR 재생 > 모든 컨텍스트에 증권번호 원문·설계사 ID가 없다 14ms
+ ✓ test/explain-stream.test.ts > 커밋된 스트림의 설명 대상과 VCR 재생 > VCR 대상 16건 = LINE 10 · LIMIT 3 · MONTH_DIFF 3, A-1 라인 1·2·6·원장 1·202702 포함 2ms
+ ✓ test/explain-stream.test.ts > 커밋된 스트림의 설명 대상과 VCR 재생 > VCR 재생(--stub) — 'explain.wai-gpt-oss-120b' > 16건 모두 재생된다(요청 해시 = 녹화 해시 — 프롬프트·컨텍스트가 녹화 때와 같다) 1ms
+ ✓ test/explain-stream.test.ts > 커밋된 스트림의 설명 대상과 VCR 재생 > VCR 재생(--stub) — 'explain.wai-gpt-oss-120b' > 골든 A-01(라인 2): 요청 1,000,000 · 지급 855,000 · 한도 초과 145,000 · 한도 1,800,000 · 사유=한도 0ms
+ ✓ test/explain-stream.test.ts > 커밋된 스트림의 설명 대상과 VCR 재생 > VCR 재생(--stub) — 'explain.wai-gpt-oss-120b' > 골든 A-02(원장 1): 한도 초과 145,000 · 이연 · 지급 예정월은 데이터로 확인되지 않음(임의 월 없음 — G4) 0ms
+ ✓ test/explain-stream.test.ts > 커밋된 스트림의 설명 대상과 VCR 재생 > VCR 재생(--stub) — 'explain.wai-gpt-oss-120b' > 골든 A-03(원장 1): 누적 1,800,000 = 한도 1,800,000 · 소진율 100.0% 0ms
+ ✓ test/rebuild.test.ts > 재구축 결정론(PHASES Phase 7 완료 기준 — 2회 적재 → 동일 체크섬) > 같은 스트림으로 2회 재구축하면 표별·전체 체크섬이 같다(적재 시각이 달라도) 232ms
+ ✓ test/rebuild.test.ts > 재구축 결정론(PHASES Phase 7 완료 기준 — 2회 적재 → 동일 체크섬) > 체크섬은 슬롯과 무관하다 — 슬롯 흐름으로 b에 적재한 같은 스트림과 재구축(a) 결과가 같다 215ms
+ ✓ test/rebuild.test.ts > 재구축 결정론(PHASES Phase 7 완료 기준 — 2회 적재 → 동일 체크섬) > 내용이 다르면 체크섬이 달라진다(라인 금액 1원) 118ms
+ ✓ test/rebuild.test.ts > 비우는 표·남기는 표 > 운영 기록 표(answer_log·budget_counter·eval_run·eval_case_result·llm_trace)는 재구축 뒤에도 그대로다 99ms
+ ✓ test/rebuild.test.ts > 비우는 표·남기는 표 > 비우기는 파생 표 21개 전부(stream_meta가 맨 앞), 테넌트 열이 있는 표는 테넌트 조건으로 3ms
+ ✓ test/rebuild.test.ts > 비우는 표·남기는 표 > 두 목록 밖의 표가 D1에 있으면 아무것도 지우기 전에 멈춘다 128ms
+ ✓ test/rebuild.test.ts > 실패 시 남는 상태 > 스트림 적재(④)에서 멈추면 파생 표는 빈 채로 남는다 — 활성 스트림 없음, 운영 기록 표 그대로, 다시 돌리면 같은 체크섬 211ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 정상 경로: 모든 단계 ok(원격은 --remote-verify 없으면 skipped), 단계마다 LLM 호출 0, 재생 스트림 해시 = ACTIVE, 설명 대상 591 = 활성 PASS 591, data/stream 그대로 2370ms
+ ✓ test/rebuild.test.ts > 실패 시 남는 상태 > 설명 적재(전환 뒤)에서 멈추면 스트림은 활성이고 설명·사규집·스텁은 비어 있다 — 다시 돌리면 같은 체크섬 241ms
+ ✓ test/rebuild.test.ts > 실패 시 남는 상태 > 전수 재검증이 실패하면 던진다 — 활성 버전 PASS 설명에 컨텍스트 밖 숫자 94ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 요약 JSON 꼴(--summary): kind·version·시각·단계 7개(id·title·status·reason·durationMs·llmCalls·warnings·detail), JSON 왕복, 표(마크다운)는 단계마다 한 줄 2073ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 플랜 녹화 누락(녹화에 없는 요청) → 플랜 단계 실패 — 수동 재플랜 절차 안내, 뒤 단계는 skipped, 실호출로 넘어가지 않는다 1ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 요청 해시가 다른 녹화(프롬프트·스키마가 바뀐 꼴)와 수기 픽스처 폴백도 실패 1ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 해시 불일치 — 같은 녹화인데 플랜을 살짝 바꾼 사본(B2: A-1002 계약 하나 월납 +10,000) → 해시 단계 실패(플랜이 바뀌었다), 뒤 단계 skipped 1056ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 시험용 스트림 > B1(비데모 설계사 계약에 해약 추가): 해시 다름 · G1~G3 PASS · 데모 설계사 3명 그대로 · 이벤트 수가 달라 전역 seq가 밀린다 1ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 시험용 스트림 > B2(데모 설계사 A-1002의 강제 주입 아닌 계약 월납 변경): G1~G3 PASS · 데모 설계사 3명 그대로 · 이벤트 수 같음 0ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 시험용 스트림 > 같은 변형은 같은 해시(결정론) 1070ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 해시 불일치 — 플랜은 커밋 meta와 같은데 ACTIVE 스트림과 다르다(전개기·규칙이 바뀐 꼴) → "같은 플랜인데 스트림 해시가 달라졌다" 1071ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 바뀐 subject 판정(지금 설명 생성이 쓰는 컨텍스트 빌더 — 정규화 JSON 동일 여부) > B1: 데모 설계사 3명의 대상 591건이 전부 그대로(seq가 밀려도) 0ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 바뀐 subject 판정(지금 설명 생성이 쓰는 컨텍스트 빌더 — 정규화 JSON 동일 여부) > B2: A-1002의 일부 대상만 바뀜(라인 26 · 월비교 24), 새로 생김·없어짐 0 1ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 바뀐 subject 판정(지금 설명 생성이 쓰는 컨텍스트 빌더 — 정규화 JSON 동일 여부) > 정규화: 키 순서는 무시하고 값·배열 순서·한쪽에만 있는 키는 차이로 센다 0ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 바뀐 subject 판정(지금 설명 생성이 쓰는 컨텍스트 빌더 — 정규화 JSON 동일 여부) > 컨텍스트 값 하나(라인 금액 1원)만 달라도 바뀜, 라인이 사라지면 없어짐·생기면 새로 생김 9ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 이월(--carry): 그대로인 대상의 설명을 새 컨텍스트로 G4~G6 재검증 뒤 새 해시로 > B1: 591건 전부 옮김(재검증 탈락 0, 이력 버전 16건은 옮기지 않음) → 생성 대상 0 · 실호출 0 294ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 이월(--carry): 그대로인 대상의 설명을 새 컨텍스트로 G4~G6 재검증 뒤 새 해시로 > B2: 그대로 541건만 옮김 → 생성 대상 50 = 바뀐 대상 전부(라인 26 · 월비교 24), 카세트로 재생할 수 있는 것 0 → 실호출 50 265ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 이월(--carry): 그대로인 대상의 설명을 새 컨텍스트로 G4~G6 재검증 뒤 새 해시로 > 재검증에 걸리는 레코드는 옮기지 않는다(본문에 컨텍스트 밖 숫자 — 검증기 우회 없음) 4ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 해시 전환(node:sqlite — 비활성 슬롯 적재 → 이월 설명 적재 → UPDATE 한 문장 전환 → 되돌리기) > A → B1 → (되돌리기) A: 활성 1행 = 전환 대상, 활성 슬롯 = 그 스트림의 뷰, 설명 표에는 두 해시가 함께, 어느 시점에도 활성 행은 정확히 1개 190ms
+ ✓ test/stream-switch.test.ts > 스트림 교체 — 바뀐 subject 판정 · 이월 · 해시 전환(로컬) > 해시 전환(node:sqlite — 비활성 슬롯 적재 → 이월 설명 적재 → UPDATE 한 문장 전환 → 되돌리기) > A → B2(이월분만): 바뀐 대상 50건은 새 해시 설명이 없고(구 해시 행은 남아 있다), 이월분은 B2 슬롯 표로 재검증 위반 0 187ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 원격 확인(가짜 실행기): 원격 활성 해시 ≠ ACTIVE → 실패, 재검증 위반 1건 → 실패 3817ms
+ ✓ test/weekly-chain.test.ts > 주간 체인(로컬 — 녹화 재생) > 단계 안에서 외부 호출(fetch)을 시도하면 막고 센다 — 그 단계는 실패(호출 0이어야 한다), 끝나면 fetch는 원래대로 4ms
+ ✓ test/weekly-chain.test.ts > 원격 실행기는 읽기 전용 > apply(쓰기)는 던지고, SELECT가 아닌 query도 던진다. SELECT는 그대로 넘긴다 1ms
+ ✓ test/weekly-chain.test.ts > 원격 실행기는 읽기 전용 > remoteRunnerOf: 활성 해시는 stream_meta active = 1 한 행 0ms
+
+ Test Files  17 passed (17)
+      Tests  265 passed (265)
+   Start at  10:47:08
+   Duration  10.96s (transform 1.46s, setup 0ms, import 3.32s, tests 24.51s, environment 1ms)
