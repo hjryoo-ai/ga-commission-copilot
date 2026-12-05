@@ -26,10 +26,17 @@ export interface WeeklyRow {
   note: string;
 }
 
+/** 제목 판정. complete = 체인 ok + 평가 성공(완주) · chain-only = 실패 없이 평가를 건너뜀 · incomplete = 체인·예약·평가 중 실패가 있음. */
+export type WeeklyStatus = "complete" | "chain-only" | "incomplete";
+
 export interface WeeklySummary {
   kind: "weekly-summary";
   version: 1;
+  /** 실패가 없다(평가 skipped도 ok) — 완주 여부는 status. */
   ok: boolean;
+  status: WeeklyStatus;
+  /** 실패한 잡(제목에 그대로). 예: "체인", "평가(failure)". */
+  failed: string[];
   rows: WeeklyRow[];
   llmCalls: { generation: number; evalGroq: number; evalWorkersAi: number };
 }
@@ -95,8 +102,24 @@ export function weeklySummary(input: {
   });
   const generation = input.chain ? input.chain.llmCalls.total : 0;
   const okResults = new Set(["success", "skipped", undefined]);
-  const ok = Boolean(input.chain?.ok) && okResults.has(input.reserveResult) && okResults.has(input.evalResult);
-  return { kind: "weekly-summary", version: 1, ok, rows, llmCalls: { generation, evalGroq: e?.calls.groq ?? 0, evalWorkersAi: e?.calls["workers-ai"] ?? 0 } };
+  const failed: string[] = [];
+  if (!input.chain) failed.push(`체인(${input.chainResult && input.chainResult !== "success" ? input.chainResult : "요약 없음"})`);
+  else if (!input.chain.ok) failed.push("체인");
+  else if (!okResults.has(input.chainResult)) failed.push(`체인(${input.chainResult})`);
+  if (!okResults.has(input.reserveResult)) failed.push(`예약(${input.reserveResult})`);
+  if (!okResults.has(input.evalResult)) failed.push(`평가(${input.evalResult})`);
+  const ok = failed.length === 0;
+  // 완주 = 체인 ok + 평가 성공. 평가 결과를 모르면(잡 결과 인자 없음) 산출물이 있을 때만 성공으로 본다 — 평가 행의 result와 같은 규칙.
+  const evalSucceeded = input.evalResult === "success" || (input.evalResult === undefined && e !== null);
+  const status: WeeklyStatus = !ok ? "incomplete" : evalSucceeded ? "complete" : "chain-only";
+  return { kind: "weekly-summary", version: 1, ok, status, failed, rows, llmCalls: { generation, evalGroq: e?.calls.groq ?? 0, evalWorkersAi: e?.calls["workers-ai"] ?? 0 } };
+}
+
+/** 한 표 제목. "완주"는 체인 ok + 평가 성공일 때만(예행 런 47474193942 — 평가 skipped인데 "완주"로 나왔다). */
+export function weeklyTitle(s: Pick<WeeklySummary, "status" | "failed">): string {
+  if (s.status === "complete") return "주간 배치 — 완주";
+  if (s.status === "chain-only") return "주간 배치 — 체인만(평가 건너뜀)";
+  return `주간 배치 — 미완주(실패: ${s.failed.join(" · ")})`;
 }
 
 const dur = (ms: number | null) => (ms === null ? "—" : ms >= 60_000 ? `${Math.floor(ms / 60_000)}m ${Math.round((ms % 60_000) / 1000)}s` : `${(ms / 1000).toFixed(1)}s`);
@@ -104,7 +127,7 @@ const cell = (s: string) => s.replaceAll("|", "\\|").replaceAll("\n", " ");
 
 export function weeklyMarkdown(s: WeeklySummary): string {
   return [
-    `## 주간 배치 — ${s.ok ? "완주" : "미완주"}`,
+    `## ${weeklyTitle(s)}`,
     "",
     `LLM 호출: 플랜 0 · 설명 0 · 사규집 0(생성 합 ${s.llmCalls.generation} — 녹화 재생) · 평가 Groq ${s.llmCalls.evalGroq} · Workers AI ${s.llmCalls.evalWorkersAi}`,
     "",

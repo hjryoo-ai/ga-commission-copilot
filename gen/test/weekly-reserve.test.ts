@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { REPO_ROOT } from "../providers/prompt.ts";
 import type { ChainSummary } from "../weekly/chain.ts";
 import { NEURONS, parseWranglerRows, precheck, precheckMarkdown, RESERVE_SCOPE, reserveSql, runtimeCapOf, usageSql } from "../weekly/reserve.ts";
-import { findEvalSummary, weeklyMarkdown, weeklySummary } from "../weekly/summary.ts";
+import { findEvalSummary, weeklyMarkdown, weeklySummary, weeklyTitle } from "../weekly/summary.ts";
 
 // PHASES Phase 7 항목 1 — 평가 배치의 Workers AI 런타임 예약(설계서 v0.1.54 §6.2)과 주간 한 표(§11 weekly-generate.yml ⓓ). 원격 호출 없음 — SQL은 node:sqlite로 돌린다.
 const MIGRATIONS = readdirSync(join(REPO_ROOT, "worker/migrations"))
@@ -141,5 +141,43 @@ describe("주간 한 표(weekly-summary)", () => {
     const broken = weeklySummary({ chain: null, chainResult: "failure", reserve: null, evalFacts: null, evalResult: "skipped" });
     expect(broken.ok).toBe(false);
     expect(weeklyMarkdown(broken)).toMatch(/^## 주간 배치 — 미완주/);
+  });
+
+  it("제목: 평가 skipped면 \"체인만(평가 건너뜀)\" — 완주가 아니다(예행 런 47474193942: skip_eval=true · 예약 없음 · 평가 skipped)", () => {
+    const reserve = precheck({ requested: 0, runtimeCap: 80, day: DAY, now: NOON, rows: [] });
+    const s = weeklySummary({ chain, chainResult: "success", reserve, reserveResult: "success", evalFacts: null, evalResult: "skipped" });
+    expect([s.ok, s.status, s.failed]).toEqual([true, "chain-only", []]);
+    expect(weeklyTitle(s)).toBe("주간 배치 — 체인만(평가 건너뜀)");
+    expect(weeklyMarkdown(s)).toMatch(/^## 주간 배치 — 체인만\(평가 건너뜀\)\n/);
+    expect(weeklyMarkdown(s)).not.toContain("완주");
+    // 평가 잡 결과 인자가 없고 산출물도 없으면 역시 건너뜀
+    expect(weeklySummary({ chain, reserve: null, evalFacts: null }).status).toBe("chain-only");
+  });
+
+  it("제목: 체인 ok + 평가 성공일 때만 \"완주\"(잡 결과 인자가 없으면 평가 산출물이 있을 때 성공)", () => {
+    const facts = { runId: "20261206T180500-weekly", trigger: "weekly", set: "all", startedAt: "2026-12-06T18:05:00.000Z", finishedAt: "2026-12-06T18:30:00.000Z", durationMs: 25 * 60_000, calls: { groq: 50, "workers-ai": 43 } };
+    const s = weeklySummary({ chain, chainResult: "success", reserve: null, reserveResult: "success", evalFacts: facts, evalResult: "success" });
+    expect([s.ok, s.status, weeklyTitle(s)]).toEqual([true, "complete", "주간 배치 — 완주"]);
+    expect(weeklyMarkdown(s)).toMatch(/^## 주간 배치 — 완주\n/);
+    expect(weeklySummary({ chain, reserve: null, evalFacts: facts }).status).toBe("complete");
+    // 평가 잡이 success라고 했으면 산출물이 없어도(다운로드 실패) 완주 — 평가 행 비고에 "평가 산출물 없음"
+    const noArtifact = weeklySummary({ chain, reserve: null, evalFacts: null, evalResult: "success" });
+    expect([noArtifact.status, noArtifact.rows.at(-1)!.note]).toEqual(["complete", "평가 산출물 없음"]);
+  });
+
+  it("제목: 체인 · 예약 · 평가 중 실패가 있으면 실패한 잡을 제목에 — 평가 성공이어도 완주가 아니다", () => {
+    const facts = { runId: "r", trigger: "weekly", set: "all", startedAt: "2026-12-06T18:05:00.000Z", finishedAt: "2026-12-06T18:30:00.000Z", durationMs: 1, calls: { groq: 1, "workers-ai": 1 } };
+    const title = (input: Parameters<typeof weeklySummary>[0]) => weeklyTitle(weeklySummary(input));
+    expect(title({ chain: { ...chain, ok: false }, chainResult: "failure", reserve: null, reserveResult: "skipped", evalFacts: null, evalResult: "skipped" })).toBe("주간 배치 — 미완주(실패: 체인)");
+    expect(title({ chain: null, chainResult: "failure", reserve: null, evalFacts: null, evalResult: "skipped" })).toBe("주간 배치 — 미완주(실패: 체인(failure))");
+    expect(title({ chain: null, chainResult: "success", reserve: null, evalFacts: null })).toBe("주간 배치 — 미완주(실패: 체인(요약 없음))");
+    // chain.json은 ok인데 chain 잡이 실패(업로드 뒤 단계 등) — 전에는 놓쳤다
+    expect(title({ chain, chainResult: "failure", reserve: null, evalFacts: facts, evalResult: "success" })).toBe("주간 배치 — 미완주(실패: 체인(failure))");
+    expect(title({ chain, chainResult: "success", reserve: null, reserveResult: "failure", evalFacts: null, evalResult: "skipped" })).toBe("주간 배치 — 미완주(실패: 예약(failure))");
+    expect(title({ chain, chainResult: "success", reserve: null, reserveResult: "success", evalFacts: null, evalResult: "failure" })).toBe("주간 배치 — 미완주(실패: 평가(failure))");
+    expect(title({ chain, chainResult: "success", reserve: null, reserveResult: "success", evalFacts: facts, evalResult: "cancelled" })).toBe("주간 배치 — 미완주(실패: 평가(cancelled))");
+    const both = weeklySummary({ chain: { ...chain, ok: false }, reserve: null, reserveResult: "failure", evalFacts: null, evalResult: "failure" });
+    expect([both.ok, both.status, both.failed]).toEqual([false, "incomplete", ["체인", "예약(failure)", "평가(failure)"]]);
+    expect(weeklyMarkdown(both)).toMatch(/^## 주간 배치 — 미완주\(실패: 체인 · 예약\(failure\) · 평가\(failure\)\)\n/);
   });
 });
