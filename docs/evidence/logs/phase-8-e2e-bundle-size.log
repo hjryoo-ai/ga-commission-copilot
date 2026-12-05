@@ -1,0 +1,22 @@
+
+> @copilot/web@ build /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f/web
+> tsc --noEmit && vite build
+
+vite v8.1.6 building client environment for production...
+transforming...✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.32 kB
+dist/assets/index-EIitv2qi.css    8.62 kB │ gzip:  2.53 kB
+dist/assets/index-CyEW2FmK.js   284.93 kB │ gzip: 87.51 kB
+
+✓ built in 57ms
+
+> @copilot/web@ bundle:size /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f/web
+> node scripts/bundle-size.mjs
+
+  assets/index-CyEW2FmK.js  raw 284933 B  gzip 86273 B
+  assets/index-EIitv2qi.css  raw 8625 B  gzip 2527 B
+  index.html  raw 426 B  gzip 320 B
+bundle-size: dist .html·.js·.mjs·.css gzip -9 합 89120 B(89.1KB) / 상한 250000 B(250.0KB) — 통과
+bundle-size: 참고 초기 로드(index.html + 직접 부르는 자산) 89120 B(89.1KB)

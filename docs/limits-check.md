@@ -1,5 +1,89 @@
 # 무료 한도 재확인 (설계서 §10)
 
+확인할 때마다 맨 위에 절을 더한다. 최신은 2026-12-05(Phase 8 항목 1), 그 아래는 Phase 0(2026-10-27) 원본 기록이다.
+
+## 2026-12-05 재확인 (Phase 8 항목 1 — 설계서 v0.1.55)
+
+- 확인일: 2026-12-05 UTC (열람자: Claude Code). 대조 기준: 설계서 v0.1.54 §10.
+- 상태 범례: 아래 Phase 0 절과 같다(확인 · 변경 · 미확인 · 원문 미기재).
+- 열람 방법: 공식 페이지 원문을 `curl`로 GET 1회씩 받아(일반 브라우저 UA, 요청에 저장소·계정 정보 없음) 원문에서 문장을 찾아 그대로 옮겼다. Cloudflare는 `…/index.md`(공식 "View as Markdown"), Groq·OpenRouter·Vercel은 `.md`, Gemini는 `.md.txt`, GitHub는 `docs.github.com/api/article/body?pathname=…`, Supabase는 서버 렌더 HTML. 요약 모델을 거치지 않았다.
+- "페이지 갱신일": Cloudflare는 각 `index.md` 끝 JSON-LD의 `dateModified`(Phase 0의 "Last updated" 표시와 같은 값으로 본다), Vercel은 frontmatter `last_updated`. 그 밖에는 원문에 날짜가 없어 "표시 없음".
+- 요약: 무료 한도 **수치는 바뀐 것이 없다**. 문구·목록·출처가 바뀐 것 5건(#18 · #27 · #35 · #40 · #47 — 아래 "설계서 반영"), 설계서에 공식 확인 없이 비어 있던 GitHub Actions 행을 채웠다(#43~#45). §6.2 예산과 설계 제약에 닿는 것은 없다.
+
+| # | 서비스 | 항목 | 설계서 §10 값(v0.1.54) | 공식 원문 값(인용) | 상태 | 페이지 갱신일 | 출처 URL |
+|---|---|---|---|---|---|---|---|
+| 1 | Workers | 일일 요청·리셋 | 100,000 요청/일, 자정 UTC 리셋 | "Accounts on the Workers Free plan have a daily request limit of 100,000 requests, resetting at midnight UTC." | 확인 | 2026-11-25 | https://developers.cloudflare.com/workers/platform/limits/ |
+| 2 | Workers | CPU 시간 | 10ms/호출 | "\| CPU time per HTTP request \| 10 ms \| 5 min (default: 30 seconds) \|" | 확인 | 2026-11-25 | 같은 URL |
+| 3 | Workers | 초당 요청 | 일반 한도 없음 | "Workers scale automatically across the Cloudflare global network. There is no general limit on requests per second." | 확인 | 2026-11-25 | 같은 URL |
+| 4 | Workers | 서브리퀘스트 | 50/호출, 내부 서비스 1,000/호출 | "\| Subrequests per invocation \| 50 \| 10,000 (up to 10M) \|" · "\| Subrequests to internal services \| 1,000 \| Matches configured limit (default 10,000) \|" | 확인 | 2026-11-25 | 같은 URL |
+| 5 | Workers | 네트워크 대기 | CPU 시간에 불포함 | "Waiting on network requests (such as `fetch()` calls, KV reads, or database queries) does **not** count toward CPU time." | 확인 | 2026-11-25 | 같은 URL |
+| 6 | Workers | 초과 시 | Error 1027, fail open/closed | "When a Worker exceeds this limit, Cloudflare returns **Error 1027**." · "\| Fail open \| Bypasses the Worker. …" · "\| Fail closed \| Returns a Cloudflare `1027` error page. …" | 확인 | 2026-11-25 | 같은 URL |
+| 7 | Workers | Cron Triggers | Free 5개/계정, 실행당 CPU 10ms | "Number of Cron Triggers per account \| 5 \| 1,000" · "\| CPU time per Cron Trigger \| 10 ms \| …" | 확인 | 2026-11-25 | 같은 URL |
+| 8 | Workers 정적 자산 | 요청 한도 집계 | 무료·무제한, 일일 요청 한도에 미집계 | "Requests to static assets are free and unlimited. Requests to the Worker script (for example, in the case of SSR content) are billed according to Workers pricing." · 요금표 각주 "<sup>3</sup> Requests to static assets are free and unlimited." | 확인 | 2026-11-12 (billing-and-limitations) · 2026-12-03 (pricing) | https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ · https://developers.cloudflare.com/workers/platform/pricing/ |
+| 9 | Workers 정적 자산 | `run_worker_first` | 그 경로만 429 | "**Important note for free tier users**: When using `run_worker_first`, requests matching the specified patterns will always invoke your Worker script. If you exceed your free tier request limits, these requests will receive a 429 (Too Many Requests) response instead of falling back to static asset serving." | 확인 | 2026-11-12 | https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ |
+| 10 | Workers 정적 자산 | Workers Caching | 켜면 캐시 응답도 요청 단가 — 켜지 않는다 | "<sup>4</sup> When Workers Caching is enabled, requests served from the Worker's cache are billed at the same per-request rate as requests that invoke the Worker. This includes requests to static assets …" | 확인 | 2026-12-03 | https://developers.cloudflare.com/workers/platform/pricing/ |
+| 11 | Workers 정적 자산 | 파일 수·크기 | 버전당 20,000개, 파일당 25MiB | "\| Files per Worker version \| 20,000 \| 100,000 \|" · "\| Individual file size \| 25 MiB \| 25 MiB \|" | 확인 | 2026-11-25 | https://developers.cloudflare.com/workers/platform/limits/ |
+| 12 | D1 | 읽기·쓰기·저장 | 500만 행 읽기/일, 10만 행 쓰기/일, 5GB(계정 합) | "\| Rows read \| 5 million / day \|" · "\| Rows written \| 100,000 / day \|" · "\| Storage (per GB stored) \| 5 GB (total) \|" | 확인 | 2026-10-30 | https://developers.cloudflare.com/d1/platform/pricing/ |
+| 13 | D1 | 초과·리셋·무료 유지 | 당일 쿼리 오류, 00:00 UTC, 무료 플랜 항상 유지 | "When your account hits the daily read and/or write limits, you will not be able to run queries against D1. D1 API will return errors to your client indicating that your daily limits have been exceeded." · "Free daily usage limits reset at 00:00 UTC." · "Yes, the Workers Free plan will always include the ability to prototype and experiment with D1 for free." | 확인 | 2026-10-30 | 같은 URL |
+| 14 | Vectorize | 질의·저장 차원 | 질의 3,000만/월, 저장 500만 | "\| **Total queried vector dimensions** \| 30 million queried vector dimensions / month \|" · "\| **Total stored vector dimensions** \| 5 million stored vector dimensions \|" | 확인 | 2026-10-30 | https://developers.cloudflare.com/vectorize/platform/pricing/ |
+| 15 | Vectorize | Free 초과 시 동작 | 원문 미기재 | 여전히 Free 초과 동작 서술 없음. 있는 것은 "Will Vectorize always have a free tier?" FAQ와 유료 플랜 초과 FAQ | 원문 미기재(확인 불가) | 2026-10-30 | 같은 URL |
+| 16 | Vectorize 한계 | 차원·정밀도·메타데이터·벡터 수·인덱스 수 | 1,536차원(float32), 10KiB, 인덱스당 2,000만, Free 인덱스 100 | "\| Maximum dimensions per vector \| 1536 dimensions, 32 bits precision \|" · "\| Metadata per vector \| 10KiB \|" · "\| Maximum vectors per index \| 20,000,000 \|" · "\| Indexes per account \| Workers Paid: Unlimited, with a default limit of 50,000. … Free: 100. \|" | 확인 | 2026-10-30 | https://developers.cloudflare.com/vectorize/platform/limits/ |
+| 17 | Workers AI | 일일 무료·리셋·초과 | 10,000뉴런/일, 00:00 UTC, Free는 실패 | "Our free allocation allows anyone to use a total of **10,000 Neurons per day at no charge**." · "All limits reset daily at 00:00 UTC. If you exceed any one of the above limits, further operations will fail with an error." · "\| Workers Free \| 10,000 Neurons per day \| N/A - Upgrade to Workers Paid \|" | 확인 | 2026-11-18 | https://developers.cloudflare.com/workers-ai/platform/pricing/ |
+| 18 | Workers AI | 결제 수단 필요 모델 | kimi-k2.6, kimi-k2.7-code, glm-5.2/5.3/5.3-flash, deepseek-v4 계열 | "Some models require a paid billing method. This applies to `@cf/moonshotai/kimi-k2.6`, `@cf/moonshotai/kimi-k2.7-code`, `@cf/zai-org/glm-5.2`, `@cf/zai-org/glm-5.3`, `@cf/zai-org/glm-5.3-flash`, `@cf/deepseek-ai/deepseek-v4-flash-0731`, `@cf/deepseek-ai/deepseek-v4.1-flash-1017`, `@cf/deepseek-ai/deepseek-v4-pro-0813`, and `@cf/thinkingmachines/inkling-2-small`." | 변경 (목록에 `@cf/thinkingmachines/inkling-2-small` 추가 — 이 데모가 쓰는 모델 아님) | 2026-11-18 | 같은 URL |
+| 19 | Workers AI 단가 | `@cf/openai/gpt-oss-120b` | 입력 31,818 · 출력 68,182 | "\| @cf/openai/gpt-oss-120b \| $0.350 per M input tokens <br> $0.750 per M output tokens \| 31818 neurons per M input tokens <br> 68182 neurons per M output tokens \|" | 확인 | 2026-11-18 | 같은 URL |
+| 20 | Workers AI 단가 | `@cf/openai/gpt-oss-20b` | 입력 18,182 · 출력 27,273 | "… \| 18182 neurons per M input tokens <br> 27273 neurons per M output tokens \|" | 확인 | 2026-11-18 | 같은 URL |
+| 21 | Workers AI 단가 | `@cf/qwen/qwen3-30b-a3b-fp8` | 입력 4,625 · 출력 30,475 | "… \| 4625 neurons per M input tokens <br> 30475 neurons per M output tokens \|" | 확인 | 2026-11-18 | 같은 URL |
+| 22 | Workers AI 단가 | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | 입력 26,668 · 출력 204,805 | "… \| 26668 neurons per M input tokens <br> 204805 neurons per M output tokens \|" | 확인 | 2026-11-18 | 같은 URL |
+| 23 | Workers AI 단가 | `@cf/baai/bge-m3` | 입력 1,075 | "\| @cf/baai/bge-m3 \| $0.012 per M input tokens \| 1075 neurons per M input tokens \|" | 확인 | 2026-11-18 | 같은 URL |
+| 24 | Workers AI | JSON 모드 | 문서는 "JSON Mode couldn't be met" 오류만 적는다 | "Note that Workers AI can't guarantee that the model responds according to the requested JSON Schema. … If that's the case, then an error `JSON Mode couldn't be met` is returned and must be handled." | 확인 | 2026-09-14 | https://developers.cloudflare.com/workers-ai/features/json-mode/ |
+| 25 | Workers KV | Free 한도 | 저장 1GB, 읽기 100,000/일, 쓰기·삭제·목록 1,000/일 | "\| Workers KV \| Stored Data: 1 GB, Read Requests: 100,000 / day, Write, Delete, List requests: 1,000 / day \|" | 확인 | 표시 없음 | https://www.cloudflare.com/plans.md |
+| 26 | Turnstile | Free 위젯·호스트·챌린지 | 위젯 20, 위젯당 호스트 10, 챌린지 무제한 | "\| Number of widgets \| Up to 20 widgets \| Unlimited \|" · "\| Unlimited challenges (traffic or verification requests) \| Yes \| Yes \|" · "\| Hostname management \| 10 hostnames per widget \| Maximum of 200 hostnames per widget \|" | 확인 | 2026-12-01 | https://developers.cloudflare.com/turnstile/plans/ |
+| 27 | Turnstile | Siteverify 토큰 | 생성 뒤 300초 유효·1회만 검증 | "**Tokens expire.** Each token is valid for 300 seconds (5 minutes) after generation." · "Turnstile tokens are intended for single use, but token-reuse detection is eventually consistent. … The service-level objective is to reject at least **99% of repeat validation requests received five seconds or more after the first successful validation**." | 변경 (300초는 같음. "1회만"이 "1회용이지만 재사용 탐지는 최종 일관 — 첫 검증 5초 뒤 재요청의 99% 이상 거부"로 구체화) | 2026-12-01 | https://developers.cloudflare.com/turnstile/get-started/server-side-validation/ |
+| 28 | Rate Limiting 바인딩 | 무료 플랜 포함 여부 | 공식 문서에 없음 — 쓰지 않는다 | 원문에 플랜·가격 서술 없음(`Free`가 나오는 곳은 예시 바인딩 이름 `FREE_USER_RATE_LIMITER`뿐). 기간 "Must be either `10` or `60`." | 원문 미기재(확인 불가) — 설계 결정(쓰지 않음) 유지 | 2026-11-12 | https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/ |
+| 29 | AI Gateway | 핵심 기능·DLP | 핵심 기능 전 플랜 무료, DLP 무료 | "AI Gateway's core features available today are offered for free … Core features include: dashboard analytics, caching, and rate limiting." · "DLP scanning in AI Gateway is free on all plans." | 확인 | 2026-11-02 | https://developers.cloudflare.com/ai-gateway/reference/pricing/ |
+| 30 | AI Gateway | 로그 기준·레거시 한도 | 첫 게이트웨이 2026-09-24 이후 계정은 Workers Logs, 그 전은 Legacy | "Accounts that created their first gateway on or after September 24, 2026 store logs in Workers Logs …" · "Accounts that created a gateway before September 24, 2026 use Legacy Logs." · "\| Workers Free \| 100,000 logs total across all gateways \|" | 확인 | 2026-11-02 | 같은 URL |
+| 31 | AI Gateway | 게이트웨이 수 | Free 10개/계정 | "\| Gateways free plan \| 10 per account \|" | 확인 | 2026-11-30 | https://developers.cloudflare.com/ai-gateway/reference/limits/ |
+| 32 | 로그·트레이스 | Observability Free | 2026-12-01부터 수집 0.5GB/일, 7일 보존, 초과 시 수집 중단 | "This pricing takes effect on December 1, 2026." · "\| Included ingestion \| 0.5 GB per day \| 50 GB per billing cycle \|" · "\| Included storage \| Seven days of retention \| …" · "On Free, Cloudflare stops ingesting new data when you reach the daily limit. Ingestion resumes when the allowance resets at 00:00 UTC." · Workers Logs: "This pricing applies starting December 1, 2026." | 확인 (이제 시행 중) | 2026-11-11 (observability) · 2026-12-03 (workers-logs) | https://developers.cloudflare.com/observability/pricing/ · https://developers.cloudflare.com/workers/observability/logs/workers-logs/ |
+| 33 | Groq | gpt-oss-120b·gpt-oss-20b·qwen3.8-27b | 30 RPM · 1,000 RPD · 8K TPM · 200K TPD | "\| openai/gpt-oss-120b \| 30 \| 1K \| 8K \| 200K \| \- \| \- \|" · "\| openai/gpt-oss-20b \| 30 \| 1K \| 8K \| 200K \|" · "\| qwen/qwen3.8-27b \| 30 \| 1K \| 8K \| 200K \|". 서버 렌더 HTML에 "Free Plan Limits"·"Developer Plan Limits" 탭이 그대로 있다(`.md`에는 "the limits shown below are the base limits for the Developer plan" 문장 — Phase 0 비고 #31과 같은 상황) | 확인 | 표시 없음 | https://console.groq.com/docs/rate-limits |
+| 34 | Groq | 적용 단위·캐시·초과 | 조직 단위, 캐시 토큰 미집계, 429 + `retry-after` | "Rate limits apply at the organization level, not individual users." · "Cached tokens do not count towards your rate limits." · "When you exceed rate limits, our API returns a `429 Too Many Requests` HTTP status code." | 확인 | 표시 없음 | 같은 URL |
+| 35 | Groq | 무료 조건 출처 | community.groq.com 글 | 그 URL은 301 → `https://groq.com/`(글 없음, 2026-12-05 다시 확인). 공식 Billing FAQ: "To upgrade from the Free tier to the Developer tier, you'll need to provide a valid payment method …" · 다운그레이드 뒤 "Your account returns to Free tier rate limits and restrictions" · "Any usage-based charges stop immediately" | 변경 (출처 URL → Billing FAQ. Phase 0 남은 차이 7 처리) | 표시 없음 | https://console.groq.com/docs/billing-faqs |
+| 36 | Groq | structured outputs strict | 공식 문서는 strict에서 오류·잘못된 JSON이 없다고 함(설계서 실측과 다름) | "With `strict: true`, the model uses **constrained decoding** to guarantee that the output will always match your schema exactly." | 확인 (공식 문구 그대로 — 설계서 v0.1.49 실측과의 차이도 그대로) | 표시 없음 | https://console.groq.com/docs/structured-outputs |
+| 37 | OpenRouter `:free` | RPM·RPD | 20 RPM, 누적 결제 $10 미만 50 RPD, 이상 1,000 RPD | "\| Less than 10 \| 20 \| 50 \|" · "\| At least 10 \| 20 \| 1000 \|" (열: Credits purchased (all time) \| Requests per minute \| Requests per day) | 확인 | 2026-12-03 (HTML JSON-LD) | https://openrouter.ai/docs/api_reference/limits (설계서 URL `/docs/api/reference/limits`에서 리다이렉트) |
+| 38 | OpenRouter `:free` | 적용 범위 | 계정·키를 늘려도 같음, 모델마다 다를 수 있음 | "Making additional accounts or API keys will not affect your rate limits, as we govern capacity globally. We do however have different rate limits for different models …" | 확인 | 표시 없음 | 같은 URL |
+| 39 | OpenRouter `:free` | 가용성·유료 폴백 | 상류 제공분이라 변동 가능 | "Free variants provide access to models without cost, but may have different rate limits or availability compared to paid versions." · "**Fallbacks to paid models are billed** … To keep a request free, list only `:free` models in `models` …" | 확인 | 표시 없음 | https://openrouter.ai/docs/guides/routing/model-variants/free.md |
+| 40 | Gemini API | 무료 조건 | 활성 프로젝트 또는 무료 체험, 결제 연결 불필요, 지출 한도 없음 | "\| **Free** \| Active project or free trial; some projects need verification \| N/A \|" · 지출 한도 "\| **Free** \| N/A \|" | 변경 (조건에 "some projects need verification" 추가. 문서 위치가 `ai.google.dev/gemini-api/docs/rate-limits` → 301 `https://aistudio.google.com/docs/rate-limits`) | 표시 없음 | https://aistudio.google.com/docs/rate-limits |
+| 41 | Gemini API | 리셋·적용 단위·배치 | RPD 태평양 자정, 프로젝트별, 배치 별도 | "Rate limits are applied per project, not per API key. Requests per day (**RPD**) quotas reset at midnight Pacific time." · "Batch API requests are subject to their own rate limits, separate from the non-batch API calls." · "Specified rate limits are not guaranteed and actual capacity may vary." | 확인 | 표시 없음 | 같은 URL |
+| 42 | Gemini API | 모델별 RPM·TPM·RPD | 공식 페이지에 표 없음, AI Studio 콘솔에서만 | "Rate limits depend on a variety of factors (such as your usage tier) and can be viewed in Google AI Studio." (페이지에 있는 표는 Live 등 특정 모델용뿐) | 미확인 (사람 작업 — 콘솔. Phase 0부터 그대로) | 표시 없음 | 같은 URL |
+| 43 | GitHub Actions | 공개 저장소 표준 러너 | 공식 확인 미수행(행이 비어 있었다) | "Use of the standard GitHub-hosted runners is free and unlimited on public repositories." · "The use of standard GitHub-hosted runners is free: * In public repositories …" | 확인 → 설계서 행 채움 | 표시 없음 | https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job · https://docs.github.com/en/billing/concepts/product-billing/github-actions |
+| 44 | GitHub Actions | 무료가 아닌 것 | (미기재) | "Larger runners are billed for public repositories." | 확인 → 설계서 행 채움 | 표시 없음 | https://docs.github.com/en/billing/concepts/product-billing/github-actions |
+| 45 | GitHub Actions | 동시 작업·실행 시간 | (미기재) | "\| Standard GitHub-hosted runner \| Free \| 20 \| 5 \| Not applicable \|" (열: Total concurrent jobs \| Maximum concurrent macOS jobs \| …) · "\| All GitHub-hosted runners \| Job execution time \| 6 hours \|" | 확인 → 설계서 행 채움 | 표시 없음 | https://docs.github.com/en/actions/reference/limits |
+| 46 | Supabase Free (기각) | 프로젝트·DB·일시정지 | 2개, 500MB, 7일 비활성 일시정지 | "500 MB database size" · "Free projects are paused after 1 week of inactivity. Limit of 2 active projects." · "Supabase pauses Free Plan projects that show low activity over a 7-day period …" | 확인 (설계서 출처는 아직 제3자 — 아래 반영) | 2026-09-22 (pausing, HTML JSON-LD) · pricing 표시 없음 | https://supabase.com/pricing · https://supabase.com/docs/guides/platform/free-project-pausing |
+| 47 | Vercel Hobby (기각) | 용도·Git 조직 | 비상업·개인 용도 한정, Git 조직 저장소 연결 불가 | Git 조직: "Vercel does not support connecting a project on your Hobby team to Git repositories owned by Git organizations." (limits). **"non-commercial, personal use only" 문장은 Hobby 페이지(`.md`·HTML)와 fair-use 페이지에서 찾지 못했다** | Git 조직 확인 · 비상업 조건 미확인(사람 작업) | 2026-11-12 (hobby) · 2026-09-16 (limits) · 2026-11-12 (fair-use) | https://vercel.com/docs/plans/hobby · https://vercel.com/docs/limits · https://vercel.com/docs/limits/fair-use-guidelines |
+
+### 열지 못한 페이지
+
+없음 — 받은 34개 페이지 모두 HTTP 200. 리다이렉트 3건: Gemini `ai.google.dev/gemini-api/docs/rate-limits` → 301 `aistudio.google.com/docs/rate-limits`, OpenRouter `/docs/api/reference/limits` → `/docs/api_reference/limits`, Groq 커뮤니티 글 → 301 `groq.com/`(글 없음). 다만 #47의 Vercel "비상업" 문장은 페이지는 열렸지만 원문에서 찾지 못했다. 요청 목록·상태·크기·해시는 `docs/evidence/logs/phase-8-readme-limits.log`.
+
+### 사람 작업
+
+- [ ] #42 Gemini 모델별 Free 한도 — AI Studio 콘솔에서만 보인다(Phase 0부터 같은 항목). 이 데모의 런타임은 Gemini를 부르지 않는다(§6.2 폴백 체인에 없음) — 캡처하면 `docs/evidence/captures/phase-8-gemini-limits.png`
+- [ ] #47 Vercel Hobby "비상업·개인 용도" 조건이 지금 어느 공식 페이지에 있는지 사람이 확인(기각 근거 중 하나 — 기각 결정 자체는 "DB·벡터·LLM이 별도 벤더"로도 성립)
+
+### 설계서 반영 (v0.1.55, 2026-12-05)
+
+| # | 반영 | §6.2 예산·설계 제약에 닿나 |
+|---|---|---|
+| 18 | §10.1 Workers AI 행 결제 수단 필요 목록에 `inkling-2-small` 추가, 갱신일 2026-11-18 | 닿지 않음 — 이 데모는 `gpt-oss-120b`·`bge-m3`만 쓴다 |
+| 27 | §10.1 Turnstile 행 "1회만 검증" → 재사용 탐지 최종 일관(첫 검증 5초 뒤 재요청 99% 이상 거부) | 닿지 않음 — 토큰 재사용이 몇 초 안에 통과해도 질문은 IP당 분당 3회(§9)·사용자 10·전역 예산(§6.2)에 막힌다. 코드 변경 없음 |
+| 35 | §10.2 Groq 무료 조건 출처를 Billing FAQ로(Phase 0 남은 차이 7) | 닿지 않음 |
+| 40 | §10.2 Gemini 행 출처 URL(301 뒤 주소)과 "일부 프로젝트는 확인(verification) 필요" | 닿지 않음 — Gemini는 런타임에 없다 |
+| 43~45 | §10.2 GitHub Actions 행 채움(공개 저장소 표준 러너 무료·무제한, larger runner 과금, 동시 20, 잡 6시간 — Phase 0 남은 차이 9) | 닿지 않음 — 워크플로는 표준 러너(`ubuntu-latest`)만 쓴다 |
+| 46 | §10.3 Supabase 출처를 공식 페이지로 | 닿지 않음(기각 항목) |
+| 47 | §10.3 Vercel 행에 "비상업 문구는 2026-12-05 공식 페이지에서 찾지 못함" 표시 | 닿지 않음(기각 항목) |
+| 그 밖 | §10 제목 확인일 2026-12-05, Cloudflare 페이지 갱신일 갱신 | — |
+
+## 2026-10-27 확인 (Phase 0 — 원본 기록)
+
 - 확인일: 2026-10-27 (열람자: Claude Code)
 - 상태 범례: 확인 = 공식 원문에서 수치 일치 · 변경 = 공식 원문이 설계서와 다름 · 미확인 = 공식 원문으로 확인 못 함(사람 작업) · 원문 미기재(확인 불가) = 공식 원문에 서술 자체가 없음(사람 작업 대상 아님)
 - 열람 방법: Cloudflare 문서는 각 페이지의 `index.md`(공식 "View as Markdown") 원문, GitHub 문서는 `docs.github.com/api/article/body?pathname=…`(공식 문서 본문 API), Groq·OpenRouter·Gemini·Vercel·Supabase는 각 사이트가 제공하는 `.md`/`.md.txt` 원문 또는 서버 렌더 HTML을 받아 수치를 그대로 옮겼다. 기억이나 제3자 요약으로 채운 값은 없다.
@@ -76,13 +160,13 @@
 
 설계서 하단 Sources의 Vite·Hono(JSR)·Node.js EOL 링크는 §11 버전 정보라 이 문서 범위 밖이다(모두 HTTP 200 응답만 확인).
 
-## 사람 작업
+### 사람 작업 (Phase 0)
 
 - [ ] Gemini API Free 한도 — AI Studio 콘솔에서 프로젝트별 RPM·TPM·RPD 캡처(공식 페이지에 표 없음) → `docs/evidence/captures/phase-0-gemini-limits.png`
 - [ ] GitHub Actions 무료 조건 적용 확인 — 저장소 `hjryoo-ai/ga-commission-copilot`을 public으로 생성한 뒤 Settings → Billing에서 Actions 사용 0원/무료 상태 캡처 → `docs/evidence/captures/phase-0-gh-actions.png`. 같은 때 Actions Secrets `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID` 등록
 - [ ] JDK 25 설치 — 로컬에는 Corretto 21만 있음. Phase 1 항목 4(projection-java) 전에 설치하고 `java -version` 출력 기록
 
-## 설계서 반영 (v0.1.2·v0.1.3 대조, 2026-10-27)
+### 설계서 반영 (v0.1.2·v0.1.3 대조, 2026-10-27)
 
 설계서는 운영자가 v0.1.2로 교체했다. 아래는 Phase 0 반영 제안 12건과 v0.1.2 본문의 대조 결과이며, **설계서는 고치지 않는다**(보고만). 예산 수치(§6.2·§10.4 상한)는 유지.
 
@@ -111,7 +195,7 @@
 | 9 | GitHub Actions 행 | 사람 작업(운영자 설계서 편집) — 근거 #41~#45 |
 | 10 | Supabase·Vercel 출처 | v0.1.3 반영됨(Vercel URL). Supabase 공식 출처는 #46 |
 
-### 설계서 v0.1.6에 합친 원문 인용 (2026-10-27 재열람, 따옴표 안은 원문 그대로)
+#### 설계서 v0.1.6에 합친 원문 인용 (2026-10-27 재열람, 따옴표 안은 원문 그대로)
 
 **2. Workers 정적 자산** — §10.1 정적 자산 행의 출처 `workers/platform/limits/`에는 파일 수·크기 표만 있다.
 - "Requests to static assets are free and unlimited. Requests to the Worker script (for example, in the case of SSR content) are billed according to Workers pricing." — https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/ (갱신 2026-04-23)

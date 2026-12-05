@@ -1,0 +1,13 @@
+$ env E2E_CAPTURE=1 pnpm --filter @copilot/web exec playwright test e2e/layout-shift.e2e.ts -g 390px   # 2026-12-05T04:03:49Z, 브랜치 phase-8/integration 58297b8 + 작업 트리 변경, E2E_CAPTURE=1 — 390px 칩 줄(기본 · 넓은 글꼴) 캡처 phase-8-local-chips-390*.png
+
+Running 2 tests using 1 worker
+
+(node:63655) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[layout-shift] 390px · 기본 글꼴: 칩 줄 scrollWidth 496 / clientWidth 358 · 줄 1
+  ✓  1 [mobile-chromium] › e2e/layout-shift.e2e.ts:121:3 › 390px · 기본 글꼴: 상단 칩 3개(문구 · 순서 그대로)가 한 줄, 잘려 안 보이는 칩 없이 가로 스크롤로 모두 닿는다 · 목록 역할 · 라벨 (450ms)
+[layout-shift] 390px · 넓은 글꼴(자간 0.25em): 칩 줄 scrollWidth 601 / clientWidth 358 · 줄 1
+  ✓  2 [mobile-chromium] › e2e/layout-shift.e2e.ts:121:3 › 390px · 넓은 글꼴(자간 0.25em): 상단 칩 3개(문구 · 순서 그대로)가 한 줄, 잘려 안 보이는 칩 없이 가로 스크롤로 모두 닿는다 · 목록 역할 · 라벨 (395ms)
+
+  2 passed (4.3s)
+[exit 0, 벽시계 4.8초]

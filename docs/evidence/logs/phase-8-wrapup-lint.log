@@ -1,0 +1,6 @@
+$ pnpm lint   # 2026-12-05T03:50:38Z, 브랜치 phase-8/integration f75734a + 작업 트리 변경, eslint .
+
+> ga-commission-copilot@ lint /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4
+> eslint .
+
+[exit 0, 벽시계 1.4초]

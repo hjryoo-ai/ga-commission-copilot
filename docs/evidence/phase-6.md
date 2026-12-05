@@ -10,7 +10,7 @@
 | # | 완료 기준(PHASES.md 원문) | 결과 | 증거 |
 |---|---|---|---|
 | 1 | 첫 실런 결과가 /evals에 표시 | 통과 — 기준선 런(60문항, 2026-11-13) 원격 적재(11-14) · 공개 /evals에 표시 | 아래 "첫 실런 결과" · "항목 5", 공개 캡처 `docs/evidence/captures/phase-6-evals-public-{desktop,phone}.png`(11-14). 2026-12-05 공개 `/api/v1/evals` 런 9개(기준선 · 재채점 r1 · 분산 3 · pr:10 · pr:13 · pr:14 · pr:16) |
-| 2 | 열화 PR 차단 캡처 | 통과 — 의도한 열화 PR #16(answer=v7)이 필수 체크 `eval-on-prompt-change` 실패로 머지 차단(`mergeStateStatus: BLOCKED`, 관리자 우회 불가). 로그인 화면의 머지 상자 캡처 1장은 사람 작업(선택) | 아래 "열화 PR #16" — 텍스트 캡처(`docs/evidence/logs/phase-6-pr16-eval-4.log` 끝), 화면 캡처 `docs/evidence/captures/phase-6-degraded-pr16-{conversation,run}.png` |
+| 2 | 열화 PR 차단 캡처 | 통과 — 의도한 열화 PR #16(answer=v7)이 필수 체크 `eval-on-prompt-change` 실패로 머지 차단(`mergeStateStatus: BLOCKED`, 관리자 우회 불가). 머지 상자 캡처는 없다(운영자가 PR을 닫음 2026-12-05) | 아래 "열화 PR #16" — 텍스트 캡처(`docs/evidence/logs/phase-6-pr16-eval-4.log` 끝), 화면 캡처 `docs/evidence/captures/phase-6-degraded-pr16-{conversation,run}.png` |
 | 3 | THRESHOLDS.md에 초기값과 조정 이력 | 통과 — 초기값(2026-11-11 = §13.1) · 관문값 = 기준선 − 3%p(11-14), 목표 §13.1 유지, 조정 이력 7행(11-11 ~ 11-19). 열화 캡처 과정에서 임계치·골든·R1 · R2 · R3은 바꾸지 않았다 | `evals/THRESHOLDS.md` "조정 이력" |
 
 ## 항목 1 — 골든 60문항(`evals/cases.jsonl`)
@@ -342,7 +342,8 @@ frontmatter `stage2_rules: 4`(answer/v5만 — v1~v4는 값이 없어 6개 그�
   - 머지 시도는 하지 않았다(PR #10 사고 뒤 원칙 — 차단은 상태 조회로 확인).
 - 화면 캡처(로그인 없는 공개 화면, Playwright 1100px, 02:04 UTC): `docs/evidence/captures/phase-6-degraded-pr16-conversation.png`(PR 화면 — 커밋 9c41555 옆 ✗, github-actions 코멘트 "eval-on-prompt-change — 실패"와 4축 표) · `…-pr16-run.png`(Actions 실행 화면 — Status Failure, 잡 ✗. 제목의 "#14"는 이 워크플로의 실행 번호이지 PR #14가 아니다). 로그인하지 않은 화면에는 머지 상자가 없다 — "Merging is blocked" 상자 캡처는 사람 작업.
 - 원격 적재(운영자 선승인 "통과든 실패든 원격 적재(pr:<번호>)"): 2026-12-05 02:05 UTC `wrangler d1 execute copilot --remote --file load.sql`(INSERT 23문장만 — eval_run 1 · eval_case_result 22) — rows written 48. 확인 조회: `pr:16` answer v7 · total 20 · passed 7 · 케이스 행 22. 공개 `/api/v1/evals` 런 목록 맨 위에 `20261205T014647-pr-16`(7/20).
-- PR #16은 아직 열려 있다(머지 상자 캡처를 뜰 수 있게 — 닫은 PR을 다시 열면 실런이 또 돈다). 캡처 뒤 닫는다. `prompts/answer/v7.md`는 main에 넣지 않는다 — 브랜치와 pr:16 런이 기록이다.
+- PR #16은 아직 열려 있다(머지 상자 캡처를 뜰 수 있게 — 닫은 PR을 다시 열면 실런이 또 돈다). 캡처 뒤 닫는다. → 2026-12-05 02:10:39 UTC 운영자가 닫았다(머지 없음, 브랜치 `degraded/answer-v7-calc`는 남김). 머지 상자 캡처는 뜨지 않았다 — 차단 증거는 위 상태 조회와 공개 화면 캡처 2장이다. `prompts/answer/v7.md`는 main에 넣지 않는다 — 브랜치와 pr:16 런이 기록이다.
+- 증거 PR #17(`docs/phase-6-close` 7f40389 — 이 절과 캡처 · 로그): 푸시 운영자(2026-12-05 02:10 UTC), PR 생성 Claude(02:11 UTC), 체크 `eval-on-prompt-change` 실호출 없이 통과(`run=false`, 13초) · `ci` 통과, 머지 운영자(02:22:20 UTC, c91abca).
 
 ## PR #10 머지 사고(2026-11-18, 사실만)
 
@@ -478,8 +479,8 @@ v3에서도 동작하는 PR-B 코드(버전과 무관한 경로):
 
 ## 사람 작업
 
-- [ ] PR #16 머지 상자 캡처(선택) — 로그인한 화면에서 https://github.com/hjryoo-ai/ga-commission-copilot/pull/16 맨 아래 "Merging is blocked" 상자를 찍어 `docs/evidence/captures/phase-6-degraded-pr16-mergebox.png`로. 머지 버튼은 누르지 않는다 — 담당: 운영자
-- [ ] PR #16 닫기(머지 없이, 브랜치는 남긴다) — `gh pr close 16` — 담당: 운영자(또는 운영자가 시키면 Claude)
+- [ ] PR #16 머지 상자 캡처(선택) — 로그인한 화면에서 https://github.com/hjryoo-ai/ga-commission-copilot/pull/16 맨 아래 "Merging is blocked" 상자를 찍어 `docs/evidence/captures/phase-6-degraded-pr16-mergebox.png`로. 머지 버튼은 누르지 않는다 — 담당: 운영자 — 하지 않음: PR을 닫아 더는 뜰 수 없다(2026-12-05)
+- [x] PR #16 닫기(머지 없이, 브랜치는 남긴다) — `gh pr close 16` — 담당: 운영자(또는 운영자가 시키면 Claude) — 운영자 2026-12-05 02:10:39 UTC
 - [ ] Phase 6 완료 판정 — 완료 기준 세 줄(위 대조 표) — 담당: 운영자
 
 ## 결정·편차

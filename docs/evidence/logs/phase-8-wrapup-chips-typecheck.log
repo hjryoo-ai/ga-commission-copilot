@@ -1,0 +1,2 @@
+$ pnpm --dir web exec tsc --noEmit   # 2026-12-05T04:04:32Z, 브랜치 phase-8/integration 58297b8 + 작업 트리 변경, web tsc --noEmit
+[exit 0, 벽시계 1.1초]

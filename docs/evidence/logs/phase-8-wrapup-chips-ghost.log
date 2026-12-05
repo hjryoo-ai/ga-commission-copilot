@@ -1,0 +1,47 @@
+$ env E2E_CAPTURE=1 pnpm --filter @copilot/web exec playwright test e2e/layout-shift.e2e.ts   # 2026-12-05T04:11:12Z, 브랜치 phase-8/integration 35fc5cb + 작업 트리 변경, 새 방식(줄바꿈 + 값 꼴 자리 표시) — E2E_CAPTURE=1(phase-8-local-chips-390*.png)
+
+Running 18 tests using 1 worker
+
+(node:67722) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[layout-shift] 화면 1 · 기본 글꼴 · 지연 1000ms: 합 0.0000 · 칩 줄 높이 68.375 → 68.375 []
+  ✓   1 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 기본 글꼴: 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 기본 글꼴 · /me 지연 1000ms: 칩 줄 높이 68.375 → 68.375
+  ✓   2 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 기본 글꼴: /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓   3 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓   4 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.05em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓   5 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.05em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.05em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓   6 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.05em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.1em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓   7 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.1em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.1em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓   8 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.1em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.15em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓   9 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.15em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.15em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  10 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.15em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.2em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓  11 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.2em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.2em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  12 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.2em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.25em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓  13 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.25em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.25em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  14 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.25em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 실패(503): 합 0.0000 []
+  ✓  15 [mobile-chromium] › e2e/layout-shift.e2e.ts:105:1 › 화면 1: 카드 API가 실패해도(1000ms 뒤 503) 레이아웃 밀림 합 < 0.1 · 안내 문구 (2.0s)
+[layout-shift] 390px · 화면 1: 칩 줄 scrollWidth 358 / clientWidth 358 · 문서 390 / 390 · 칩 오른쪽 끝 164,296,159
+[layout-shift] 390px · 화면 3: 칩 줄 scrollWidth 358 / clientWidth 358 · 문서 390 / 390 · 칩 오른쪽 끝 245,142,291
+  ✓  16 [mobile-chromium] › e2e/layout-shift.e2e.ts:122:3 › 390px: 상단 칩 3개(문구 · 순서 그대로)가 스크롤 없이 모두 뷰포트 안 — 화면 1 · 설계사 화면(값 온 뒤) · 목록 역할 · 라벨 (397ms)
+[layout-shift] 412px · 화면 1: 칩 줄 scrollWidth 380 / clientWidth 380 · 문서 412 / 412 · 칩 오른쪽 끝 164,296,159
+[layout-shift] 412px · 화면 3: 칩 줄 scrollWidth 380 / clientWidth 380 · 문서 412 / 412 · 칩 오른쪽 끝 245,378,159
+  ✓  17 [mobile-chromium] › e2e/layout-shift.e2e.ts:122:3 › 412px: 상단 칩 3개(문구 · 순서 그대로)가 스크롤 없이 모두 뷰포트 안 — 화면 1 · 설계사 화면(값 온 뒤) · 목록 역할 · 라벨 (312ms)
+[layout-shift] 390px · 넓은 글꼴: 칩 줄 scrollWidth 358 / clientWidth 358 · 칩 오른쪽 끝 최대 335 / 390
+  ✓  18 [mobile-chromium] › e2e/layout-shift.e2e.ts:161:1 › 390px · 넓은 글꼴(자간 0.25em): 설계사 화면 상단 칩 3개가 스크롤 없이 모두 보인다(캡처) (313ms)
+
+  18 passed (31.6s)
+[exit 0, 벽시계 32.1초]

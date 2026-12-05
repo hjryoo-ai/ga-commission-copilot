@@ -207,6 +207,14 @@ $ cd worker && NO_COLOR=1 pnpm exec vitest run test/log.test.ts test/ask-log.tes
 ```
 전체 로그: `docs/evidence/logs/phase-7-observability-test.log`(11-20, 옛 기준 — 당시 출력 그대로), `docs/evidence/logs/phase-7-integration-test.log`(12-04)
 
+## PR #18 머지 · 배포 확인(2026-12-05)
+
+완료 기준 1(배치 1회 완주 로그)은 여전히 **미실행**이다 — 머지와 배포까지 끝났고, 워크플로 첫 실행은 운영자가 한다.
+
+- 경과: 첫 푸시 운영자(2026-12-04 05:39 UTC) → `ci` 실패(런 47275433535 — 위 "결정·편차"의 시간 제한) → 수정 fc679c9 → 재푸시 운영자(2026-12-05 02:10 UTC) → PR #18 생성 Claude(02:11 UTC) → 체크: `ci` 통과(러너 gen 17파일 265건, 벽시계 55.38초 — 시간 제한 수정이 러너에서 확인됨), `eval-on-prompt-change` 실호출 없이 통과(`run=false`, 13초) → 머지 운영자(02:22:26 UTC, main 75ccd3b) → 배포 실행 47467141365 성공(버전 `1f813a16…`, 02:23:27 UTC).
+- 운영 확인(02:37 UTC, 공개 URL): `/api/v1/health` ok(스트림 `fca1971c…`, 라인 5,200) · `/api/v1/me` promptVersions answer=v3 · `/api/v1/budget` `today.reserved` = groq 0 · workers-ai 0 · openrouter 0(칸이 생김), 상한 groq 55 · workers-ai 80 · openrouter 15 · 질문 75 — 예약 행이 없어 예산 동작은 머지 전과 같다. GitHub가 `weekly-generate`를 active 워크플로로 인식.
+- 첫 실행 전 검토(감독): `skip_eval=true`면 WAI=0이라 예약 쓰기가 없고 LLM 호출 0 · 원격은 SELECT만(워크플로 reserve 단계). `actions/download-artifact@v7` 태그는 있다(v7 · v7.0.0). Claude의 예행 실행 시도(`gh workflow run weekly-generate.yml --ref main -f skip_eval=true -f wai_calls=0`)는 세션 권한 분류기가 거부했다(우회하지 않음) — 워크플로 실행은 운영자가 직접 한다.
+
 ## 산출물
 
 - 항목 1: `.github/workflows/weekly-generate.yml`, `.github/workflows/eval-on-prompt-change.yml`(`workflow_call` · 원격 적재 조건), `gen/weekly/chain.ts`(`weekly`) · `reserve.ts`(`weekly:reserve`) · `summary.ts`(`weekly:summary`), `gen/world/plan.ts`(`buildPlan`에 재생 원본 인자), `gen/test/weekly-chain.test.ts` · `weekly-reserve.test.ts`, `worker/src/llm/budget.ts`(`effectiveCaps` · `usageOn` 예약) · `worker/src/db/ScopedQuery.ts`(`budgetRows`에 예약 행) · `worker/src/api/ask.ts`(실효 상한), `contracts/api/v1/copilot-overlay.json`(`BudgetUsage` · `BudgetResponse`), `web/src/api.ts` · `web/src/screens/Budget.tsx`, 시험(worker budget · ask, web budget), `docs/RUNBOOK-replan.md`, 설계서 v0.1.54
@@ -247,8 +255,9 @@ $ cd worker && NO_COLOR=1 pnpm exec vitest run test/log.test.ts test/ask-log.tes
 
 ## 사람 작업
 
-- [ ] 항목 1 첫 수동 실행(main 머지 뒤 `weekly-generate` workflow_dispatch, 기본 입력) — 밤 KST(UTC 날 안에서 끝나게, UTC 23시 전 시작), **평가 60문항은 PR 관문 실런과 24시간 이상 띄운다**(Groq TPD), 설명 배치(daily-explain) 날이 아닌 날. 끝나면 artifact `weekly-summary`(한 표)와 실행 로그를 증거로 — 완료 기준 1 — 담당: 운영자
-- [ ] 첫 실행에서 확인: `/api/v1/budget` today.reserved.workers-ai = 60 · Workers AI cap 20(배포가 이 브랜치를 포함한 뒤), `actions/download-artifact@v7` 동작, 원격 eval_run 적재 행 — 담당: 운영자
+- [ ] 예행(선택) `gh workflow run weekly-generate.yml --ref main -f skip_eval=true -f wai_calls=0` — LLM 호출 0 · 예약 쓰기 없음 · 원격 SELECT만(위 "PR #18 머지 · 배포 확인") — 담당: 운영자
+- [ ] 항목 1 첫 수동 실행(main 머지 완료 2026-12-05 — `gh workflow run weekly-generate.yml --ref main`, 기본 입력) — **2026-12-06 02:05 UTC 이후**(PR #16 실런의 Groq 약 11만 토큰이 풀린 뒤), 밤 KST(UTC 날 안에서 끝나게, UTC 23시 전 시작), **평가 60문항은 PR 관문 실런과 24시간 이상 띄운다**(Groq TPD), 설명 배치(daily-explain) 날이 아닌 날. 끝나면 artifact `weekly-summary`(한 표)와 실행 로그를 증거로 — 완료 기준 1 — 담당: 운영자
+- [ ] 첫 실행에서 확인: `/api/v1/budget` today.reserved.workers-ai = 60 · Workers AI cap 20(배포는 이 브랜치를 포함 — 2026-12-05 02:23 UTC 버전 `1f813a16…`), `actions/download-artifact@v7` 동작, 원격 eval_run 적재 행 — 담당: 운영자
 - [ ] 첫 수동 완주 뒤 cron 켜기(`# schedule:` 두 줄 주석 해제 커밋) — 담당: 운영자
 - [ ] 운영 재플랜(§14.1-6 (c)의 수동 작업 — 실호출 비용을 적고 실행, 필요할 때만) — 담당: 운영자
 

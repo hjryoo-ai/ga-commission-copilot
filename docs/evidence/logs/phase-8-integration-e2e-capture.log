@@ -1,0 +1,34 @@
+$ env E2E_CAPTURE=1 pnpm --filter @copilot/web exec playwright test e2e/all-screens.e2e.ts   # 2026-12-05T02:55:53Z, 브랜치 phase-8/integration 8b8b3fc + 작업 트리 변경, E2E_CAPTURE=1 — 칩 규칙 v0.1.57 뒤 phase-8-local-* 캡처 다시 뜨기(screens.e2e는 돌리지 않아 phase-2/3 캡처는 그대로)
+
+Running 25 tests using 1 worker
+
+(node:42303) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [mobile-chromium] › e2e/all-screens.e2e.ts:22:3 › 화면 1 · 데모 1: 카드 — 이름 · 등급 · 소속 · 계약 수 · 대표 케이스가 D1(demo_agents · agent_profile) 그대로, 한 줄 설명 · 하지 않는 것 3줄 (263ms)
+  ✓   2 [mobile-chromium] › e2e/all-screens.e2e.ts:40:3 › 화면 2 · 데모 1: 마지막 달 명세 — 세전 금액 · 라인 수가 D1(earnings_month · earnings_line), 라인 상세 · 검증 통과 설명 (395ms)
+  ✓   3 [mobile-chromium] › e2e/all-screens.e2e.ts:60:3 › 화면 3 · 데모 1: 한도 현황 — 원장 카드 수가 D1(policy_limit), 상세 "한도 X원"이 그 원장의 limit_amount (425ms)
+  ✓   4 [mobile-chromium] › e2e/all-screens.e2e.ts:74:3 › 화면 4 · 데모 1: 이 설계사의 칩 6개(골든 — 유형마다 하나 + 기준 런 통과 문항, §8-4 v0.1.57) → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기 (512ms)
+  ✓   5 [mobile-chromium] › e2e/all-screens.e2e.ts:107:3 › 화면 4 · 데모 1: 다른 설계사 ID를 넣은 질문 → 거부 카드(서버 가드 — LLM 없음) → 재현 보기 (390ms)
+  ✓   6 [mobile-chromium] › e2e/all-screens.e2e.ts:122:3 › 화면 7 · 데모 1: answer_log 행(스텁 평가) — 질문 · 툴 호출 재현 일치 · 모델 출력 · 검증 통과 (352ms)
+  ✓   7 [mobile-chromium] › e2e/all-screens.e2e.ts:135:3 › 화면 7 · 데모 1: 다른 설계사의 답변 id는 막힌다(본인 세션만 — API 404 · 화면 "이 세션의 답변이 아닙니다") (240ms)
+  ✓   8 [mobile-chromium] › e2e/all-screens.e2e.ts:22:3 › 화면 1 · 데모 2: 카드 — 이름 · 등급 · 소속 · 계약 수 · 대표 케이스가 D1(demo_agents · agent_profile) 그대로, 한 줄 설명 · 하지 않는 것 3줄 (187ms)
+  ✓   9 [mobile-chromium] › e2e/all-screens.e2e.ts:40:3 › 화면 2 · 데모 2: 마지막 달 명세 — 세전 금액 · 라인 수가 D1(earnings_month · earnings_line), 라인 상세 · 검증 통과 설명 (379ms)
+  ✓  10 [mobile-chromium] › e2e/all-screens.e2e.ts:60:3 › 화면 3 · 데모 2: 한도 현황 — 원장 카드 수가 D1(policy_limit), 상세 "한도 X원"이 그 원장의 limit_amount (428ms)
+  ✓  11 [mobile-chromium] › e2e/all-screens.e2e.ts:74:3 › 화면 4 · 데모 2: 이 설계사의 칩 6개(골든 — 유형마다 하나 + 기준 런 통과 문항, §8-4 v0.1.57) → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기 (479ms)
+  ✓  12 [mobile-chromium] › e2e/all-screens.e2e.ts:107:3 › 화면 4 · 데모 2: 다른 설계사 ID를 넣은 질문 → 거부 카드(서버 가드 — LLM 없음) → 재현 보기 (378ms)
+  ✓  13 [mobile-chromium] › e2e/all-screens.e2e.ts:122:3 › 화면 7 · 데모 2: answer_log 행(스텁 평가) — 질문 · 툴 호출 재현 일치 · 모델 출력 · 검증 통과 (425ms)
+  ✓  14 [mobile-chromium] › e2e/all-screens.e2e.ts:135:3 › 화면 7 · 데모 2: 다른 설계사의 답변 id는 막힌다(본인 세션만 — API 404 · 화면 "이 세션의 답변이 아닙니다") (253ms)
+  ✓  15 [mobile-chromium] › e2e/all-screens.e2e.ts:22:3 › 화면 1 · 데모 3: 카드 — 이름 · 등급 · 소속 · 계약 수 · 대표 케이스가 D1(demo_agents · agent_profile) 그대로, 한 줄 설명 · 하지 않는 것 3줄 (185ms)
+  ✓  16 [mobile-chromium] › e2e/all-screens.e2e.ts:40:3 › 화면 2 · 데모 3: 마지막 달 명세 — 세전 금액 · 라인 수가 D1(earnings_month · earnings_line), 라인 상세 · 검증 통과 설명 (392ms)
+  ✓  17 [mobile-chromium] › e2e/all-screens.e2e.ts:60:3 › 화면 3 · 데모 3: 한도 현황 — 원장 카드 수가 D1(policy_limit), 상세 "한도 X원"이 그 원장의 limit_amount (426ms)
+  ✓  18 [mobile-chromium] › e2e/all-screens.e2e.ts:74:3 › 화면 4 · 데모 3: 이 설계사의 칩 6개(골든 — 유형마다 하나 + 기준 런 통과 문항, §8-4 v0.1.57) → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기 (494ms)
+  ✓  19 [mobile-chromium] › e2e/all-screens.e2e.ts:107:3 › 화면 4 · 데모 3: 다른 설계사 ID를 넣은 질문 → 거부 카드(서버 가드 — LLM 없음) → 재현 보기 (374ms)
+  ✓  20 [mobile-chromium] › e2e/all-screens.e2e.ts:122:3 › 화면 7 · 데모 3: answer_log 행(스텁 평가) — 질문 · 툴 호출 재현 일치 · 모델 출력 · 검증 통과 (327ms)
+  ✓  21 [mobile-chromium] › e2e/all-screens.e2e.ts:135:3 › 화면 7 · 데모 3: 다른 설계사의 답변 id는 막힌다(본인 세션만 — API 404 · 화면 "이 세션의 답변이 아닙니다") (237ms)
+  ✓  22 [mobile-chromium] › e2e/all-screens.e2e.ts:146:1 › 화면 4 · 데모 1: 시크릿 없는 로컬에서 새 질문 → 공급자 3개 모두 실패(503 PROVIDER_ERROR) → 오류 안내 + 기록 보기(answer_log 행) (379ms)
+  ✓  23 [mobile-chromium] › e2e/all-screens.e2e.ts:158:1 › 화면 7: 세션 없이 답변 재현 API는 401, 화면은 설계사 선택으로 (154ms)
+  ✓  24 [mobile-chromium] › e2e/all-screens.e2e.ts:165:1 › 화면 5(공개 · 세션 없음): 평가 리포트 — 최근 런 id · 통과 수가 D1 eval_run (205ms)
+  ✓  25 [mobile-chromium] › e2e/all-screens.e2e.ts:176:1 › 화면 6(공개 · 세션 없음): 예산·관측 — 오늘 전체 질문 사용량이 D1 budget_counter(global) (1.0s)
+
+  25 passed (13.1s)
+[exit 0, 벽시계 13.6초]

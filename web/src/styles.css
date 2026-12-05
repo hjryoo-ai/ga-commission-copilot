@@ -82,6 +82,22 @@ a {
   border-style: dashed;
 }
 
+/* 상단 칩 줄(설계서 §8 공통): 줄바꿈은 그대로(좁은 화면에서도 칩 3개가 스크롤 없이 보인다). 대신 칩마다 올 값과 같은 꼴(data-ghost)을
+   보이지 않게 품어 그 폭만큼 자리를 잡는다 — 값이 오기 전 · 뒤 칩 폭이 같아 줄바꿈 위치가 바뀌지 않는다(CI 러너 글꼴에서 화면 1 밀림 0.2918).
+   숨긴 꼴: 높이 0 · visibility hidden(보조 기술에 읽히지 않음) · 줄바꿈 없음. 숫자는 고정폭 숫자(tabular-nums)로 자릿수가 같으면 폭도 같게. */
+.chips.status .chip {
+  font-variant-numeric: tabular-nums;
+}
+
+.chips.status .chip[data-ghost]::after {
+  content: attr(data-ghost);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
 .tabs {
   display: flex;
   gap: 4px;
@@ -143,6 +159,12 @@ button.card {
   margin-top: 6px;
   font-weight: 600;
   color: var(--accent);
+}
+
+/* 화면 1 자리 표시 카드 — 진짜 카드와 같은 크기, 흐리게 */
+.card.agent.placeholder {
+  cursor: default;
+  color: var(--muted);
 }
 
 .card.ledger {

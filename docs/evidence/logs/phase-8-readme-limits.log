@@ -1,0 +1,80 @@
+# Phase 8 항목 1 — 무료 한도 재확인 요약 (2026-12-05 UTC)
+# 대조 기준: 설계서 v0.1.54 §10 → 반영 v0.1.55. 상세 표: docs/limits-check.md "2026-12-05 재확인"
+# 방법: 공식 페이지 GET 1회씩(curl -sS -L, UA "Mozilla/5.0 (compatible; docs-reader)", 저장소·계정 정보 없음).
+#       원문 파일을 grep/문자열 검색해 수치 문장을 그대로 옮겼다. 요약 모델을 거치지 않았다.
+
+## 1. 요청 결과 (이름 HTTP상태 최종URL 바이트)
+cf-workers-limits.md 200 https://developers.cloudflare.com/workers/platform/limits/index.md    28849
+cf-static-billing.md 200 https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/index.md     4936
+cf-workers-pricing.md 200 https://developers.cloudflare.com/workers/platform/pricing/index.md    37219
+cf-d1-pricing.md 200 https://developers.cloudflare.com/d1/platform/pricing/index.md    10988
+cf-vec-pricing.md 200 https://developers.cloudflare.com/vectorize/platform/pricing/index.md     7483
+cf-vec-limits.md 200 https://developers.cloudflare.com/vectorize/platform/limits/index.md     4407
+cf-wai-pricing.md 200 https://developers.cloudflare.com/workers-ai/platform/pricing/index.md    17856
+cf-wai-jsonmode.md 200 https://developers.cloudflare.com/workers-ai/features/json-mode/index.md     6017
+cf-plans.md 200 https://www.cloudflare.com/plans.md    11858
+cf-turnstile-plans.md 200 https://developers.cloudflare.com/turnstile/plans/index.md     4181
+cf-turnstile-ssv.md 200 https://developers.cloudflare.com/turnstile/get-started/server-side-validation/index.md    23905
+cf-ratelimit.md 200 https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/index.md    17845
+cf-aig-pricing.md 200 https://developers.cloudflare.com/ai-gateway/reference/pricing/index.md     5847
+cf-aig-limits.md 200 https://developers.cloudflare.com/ai-gateway/reference/limits/index.md     6265
+cf-obs-pricing.md 200 https://developers.cloudflare.com/observability/pricing/index.md     7958
+cf-workers-logs.md 200 https://developers.cloudflare.com/workers/observability/logs/workers-logs/index.md    18331
+groq-rate-limits.md 200 https://console.groq.com/docs/rate-limits.md     5182
+groq-rate-limits.html 200 https://console.groq.com/docs/rate-limits   321069
+groq-billing-faqs.md 200 https://console.groq.com/docs/billing-faqs.md    10159
+groq-structured.md 200 https://console.groq.com/docs/structured-outputs.md    65560
+or-limits.md 200 https://openrouter.ai/docs/api_reference/limits.md    27734
+or-limits.html 200 https://openrouter.ai/docs/api_reference/limits   543629   (요청 URL /docs/api/reference/limits)
+or-free.md 200 https://openrouter.ai/docs/guides/routing/model-variants/free.md     1840
+or-faq.md 200 https://openrouter.ai/docs/faq.md    18888
+gemini-rl.md 200 https://aistudio.google.com/docs/rate-limits.md    13615   (요청 URL https://ai.google.dev/gemini-api/docs/rate-limits.md.txt)
+gh-billing.json 200 https://docs.github.com/api/article/body?pathname=/en/billing/concepts/product-billing/github-actions    15977
+gh-limits.json 200 https://docs.github.com/api/article/body?pathname=/en/actions/reference/limits    31036
+gh-runner.json 200 https://docs.github.com/api/article/body?pathname=/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job    15472
+vercel-hobby.md 200 https://vercel.com/docs/plans/hobby.md     9963
+vercel-limits.md 200 https://vercel.com/docs/limits.md    63531
+supabase-pricing.html 200 https://supabase.com/pricing   416312
+supabase-pausing.html 200 https://supabase.com/docs/guides/platform/free-project-pausing   168845
+vercel-hobby.html 200 https://vercel.com/docs/plans/hobby   861204
+vercel-fair-use.md 200 https://vercel.com/docs/limits/fair-use-guidelines.md   6589
+
+## 리다이렉트만 확인(본문 받지 않음)
+https://community.groq.com/t/do-i-get-charged-for-anything-on-the-groq-free-plan/832 -> 301 https://groq.com/
+https://ai.google.dev/gemini-api/docs/rate-limits -> 301 https://aistudio.google.com/docs/rate-limits
+
+## 2. 페이지 갱신일 (Cloudflare = index.md 끝 JSON-LD dateModified, Vercel = frontmatter last_updated)
+cf-aig-limits.md dateModified=2026-11-30
+cf-aig-pricing.md dateModified=2026-11-02
+cf-d1-pricing.md dateModified=2026-10-30
+cf-obs-pricing.md dateModified=2026-11-11
+cf-plans.md (표시 없음)
+cf-ratelimit.md dateModified=2026-11-12
+cf-static-billing.md dateModified=2026-11-12
+cf-turnstile-plans.md dateModified=2026-12-01
+cf-turnstile-ssv.md dateModified=2026-12-01
+cf-vec-limits.md dateModified=2026-10-30
+cf-vec-pricing.md dateModified=2026-10-30
+cf-wai-jsonmode.md dateModified=2026-09-14
+cf-wai-pricing.md dateModified=2026-11-18
+cf-workers-limits.md dateModified=2026-11-25
+cf-workers-logs.md dateModified=2026-12-03
+cf-workers-pricing.md dateModified=2026-12-03
+or-limits.html dateModified=2026-12-03T22:23:28.411Z
+supabase-pausing.html dateModified=2026-09-22T17:00:41+00:00
+vercel-hobby.md last_updated: 2026-11-12
+vercel-limits.md last_updated: 2026-09-16
+vercel-fair-use.md last_updated: 2026-11-12
+
+## 3. 결과
+수치 변경: 0건 (Workers · 정적 자산 · D1 · Vectorize · Workers AI 뉴런·단가 5모델 · KV · Turnstile 위젯 · AI Gateway · Observability · Groq 3모델 · OpenRouter · GitHub Actions 모두 설계서와 같다)
+문구·목록·출처 변경: 5건
+  #18 Workers AI 결제 수단 필요 모델 목록 + @cf/thinkingmachines/inkling-2-small
+  #27 Turnstile 토큰 "1회만" -> "1회용, 재사용 탐지는 최종 일관(첫 검증 5초 뒤 재요청 99% 이상 거부)"
+  #35 Groq 무료 조건 출처: community URL 301 -> groq.com, 공식 Billing FAQ로 교체
+  #40 Gemini 무료 조건 + "some projects need verification", 문서 URL 301 -> aistudio.google.com/docs/rate-limits
+  #47 Vercel Hobby "non-commercial, personal use only" 문장을 hobby(.md·HTML)·fair-use 페이지에서 찾지 못함(미확인)
+설계서에 비어 있던 행 채움: GitHub Actions(#43~#45 — 공개 저장소 표준 러너 무료·무제한, larger runner 과금, 동시 20, 잡 6시간)
+원문 미기재 유지: #15 Vectorize Free 초과 동작, #28 Rate Limiting 바인딩 무료 포함 여부
+미확인(사람 작업): #42 Gemini 모델별 Free 수치(콘솔 전용), #47 Vercel 비상업 조건
+§6.2 예산·설계 제약 영향: 없음 (코드 변경 없음)

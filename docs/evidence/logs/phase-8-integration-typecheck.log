@@ -1,0 +1,22 @@
+$ sh -c echo "## web: tsc --noEmit" && (cd web && pnpm exec tsc --noEmit) && echo ok && echo "## worker: pnpm run typecheck" && pnpm --dir worker run typecheck && echo ok && echo "## gen: pnpm run typecheck" && pnpm --dir gen run typecheck && echo ok && echo "## packages/grounding: pnpm run typecheck" && pnpm --dir packages/grounding run typecheck && echo ok   # 2026-12-05T02:58:08Z, 브랜치 phase-8/integration e1ecd26 + 작업 트리 변경, web tsc · worker · gen · grounding typecheck
+## web: tsc --noEmit
+ok
+## worker: pnpm run typecheck
+
+> @copilot/worker@ typecheck /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/worker
+> tsc --noEmit
+
+ok
+## gen: pnpm run typecheck
+
+> @copilot/gen@ typecheck /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+> tsc --noEmit -p .
+
+ok
+## packages/grounding: pnpm run typecheck
+
+> @copilot/grounding@ typecheck /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/packages/grounding
+> tsc --noEmit -p .
+
+ok
+[exit 0, 벽시계 4.1초]

@@ -1,0 +1,612 @@
+# README.md "로컬 실행" 블록 실행 기록 — 2026-12-05T02:52:02Z, 브랜치 phase-8/integration(fea38b5), node v25.5.0, pnpm 10.28.2, openjdk version "25.0.5" 2026-10-20 LTS
+# 새 로컬 D1: 시작 시 worker/.wrangler 없음. CLOUDFLARE_API_TOKEN·CLOUDFLARE_ACCOUNT_ID 비움, 원격 측정 끔, NO_COLOR=1. worker/.dev.vars 없음(읽지도 만들지도 않음).
+# --- README 블록 원문 그대로 ---
+
+$ pnpm install --frozen-lockfile
+Scope: all 6 workspace projects
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: unrs-resolver@1.12.2.                               │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 1.6s using pnpm v10.28.2
+[exit 0, 1.7s]
+
+$ pnpm run build:replay
+
+> ga-commission-copilot@ build:replay /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4
+> cd projection-java && ./gradlew -q --no-daemon installDist
+
+[exit 0, 2.2s]
+
+$ pnpm -r test
+Scope: 5 of 6 workspace projects
+packages/grounding test$ vitest run
+web test$ vitest run
+web test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/web
+web test:  Test Files  10 passed (10)
+web test:       Tests  100 passed (100)
+web test:    Start at  11:52:06
+web test:    Duration  297ms (transform 543ms, setup 0ms, import 884ms, tests 246ms, environment 1ms)
+web test: Done
+packages/grounding test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/packages/grounding
+packages/grounding test:  Test Files  2 passed (2)
+packages/grounding test:       Tests  86 passed (86)
+packages/grounding test:    Start at  11:52:07
+packages/grounding test:    Duration  152ms (transform 61ms, setup 0ms, import 81ms, tests 13ms, environment 0ms)
+packages/grounding test: Done
+worker test$ vitest run
+evals test$ vitest run --passWithNoTests
+gen pretest$ pnpm -w run build:replay
+gen pretest: > ga-commission-copilot@ build:replay /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4
+gen pretest: > cd projection-java && ./gradlew -q --no-daemon installDist
+evals test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/evals
+evals test: (node:38703) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+evals test: (Use `node --trace-warnings ...` to show where the warning was created)
+worker test: (node:38640) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+worker test: (Use `node --trace-deprecation ...` to show where the warning was created)
+worker test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/worker
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+evals test:  Test Files  7 passed (7)
+evals test:       Tests  86 passed (86)
+evals test:    Start at  11:52:07
+evals test:    Duration  1.22s (transform 169ms, setup 0ms, import 309ms, tests 1.47s, environment 0ms)
+evals test: Done
+gen pretest: Done
+gen test$ vitest run
+gen test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+gen test: (node:39059) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (Use `node --trace-warnings ...` to show where the warning was created)
+gen test: (node:39062) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (Use `node --trace-warnings ...` to show where the warning was created)
+gen test: (node:39058) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (Use `node --trace-warnings ...` to show where the warning was created)
+gen test: (node:39060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (Use `node --trace-warnings ...` to show where the warning was created)
+gen test: (node:39066) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (Use `node --trace-warnings ...` to show where the warning was created)
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test:  Test Files  20 passed (20)
+worker test:       Tests  545 passed (545)
+worker test:    Start at  11:52:08
+worker test:    Duration  6.92s (transform 13.83s, setup 20.99s, import 12.99s, tests 5.24s, environment 0ms)
+worker test: Done
+gen test:  Test Files  18 passed (18)
+gen test:       Tests  273 passed (273)
+gen test:    Start at  11:52:10
+gen test:    Duration  11.70s (transform 1.53s, setup 0ms, import 3.38s, tests 26.46s, environment 1ms)
+gen test: Done
+[exit 0, 15.4s]
+
+$ pnpm lint
+
+> ga-commission-copilot@ lint /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4
+> eslint .
+
+[exit 0, 1.4s]
+
+$ (cd gen && pnpm run world:plan --stub && pnpm run world:expand && pnpm run verify)
+
+> @copilot/gen@ world:plan /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+> node world/plan.ts --stub
+
+plan: 426건(강제 15 — 경계 2026-06-30 tagged, 2026-07-01 tagged, 2026-12-31 tagged, 2027-01-01 injected) source=vcr → gen/out/plan.json
+
+> @copilot/gen@ world:expand /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+> node world/expand.ts
+
+stream: 9439건 sha256=fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c → gen/out/stream.jsonl
+
+> @copilot/gen@ verify /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+> node verify/index.ts
+
+stream fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c (9439건)
+G1 스키마      PASS  invalid 0/9439
+G2 리플레이    PASS  exit 0  views ceec32200794bd1718c34feba923e65ec688daf9bd159b39075b13cc94d7f2f1 (2회차 동일)
+G3 필수 케이스 PASS
+  PASS  LIMIT_80_95_100        80%대 2(l-A1010-10) · 95%대 1(l-A1005-09) · 100% 2(1)
+  PASS  CUT_AND_DEFER          CUT 1(첫 seq 2076) · DEFER_AFTER_FY 1(첫 seq 1308)
+  PASS  REBASE                 LimitLedgerRebased 13(첫 seq 3041 l-A1003-13)
+  PASS  DEFERRAL_HELD          HELD 5(첫 seq 6734 s-A1002-12-1)
+  PASS  RECEIVABLE_CARRIED     OPEN 30(첫 seq 190) · 그중 뒤에 상계·종결 30
+  PASS  REVERSAL_PAIR          짝 1(첫 seq 1922 c-A1008-13-2→c-A1008-13-1)
+  PASS  ADJUSTMENT_AFTER_CLOSE 1(첫 seq 2766 a-A1009-08-1 → c-A1009-08-1)
+  PASS  BOUNDARY_LIMIT_BEFORE  2026-06-30 체결 19건 중 한도 미적용(원장 없음) 19건(POL-2026-01004)
+  PASS  BOUNDARY_LIMIT_AFTER   2026-07-01 체결 5건 중 한도 적용(원장 있음) 5건(POL-2026-06013)
+  PASS  BOUNDARY_DEFERRAL_BEFORE 2026-12-31 체결 9건 중 분급 미적용(커브 스케줄 없음) 9건(POL-2026-03016)
+  PASS  BOUNDARY_DEFERRAL_AFTER 2027-01-01 체결 1건 중 분급 적용(커브 스케줄 있음) 1건(POL-2027-0016)
+  PASS  A1_GOLDEN              11건 동등·순서 일치
+  PASS  DEMO_AGENTS            1 A-1001(1 100) · 2 A-1002(6734 s-A1002-12-1 15 4) · 3 A-1003(3041 l-A1003-13 r-A1003-1 1341 1561)
+verify: PASS
+→ data/stream/fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c.jsonl + .meta.json
+[exit 0, 4.0s]
+
+$ git status --short data/
+[exit 0, 0.0s]
+
+$ (cd projection-java && ./gradlew test)
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :compileJava UP-TO-DATE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+> Task :upstreamRoot
+> Task :test
+
+BUILD SUCCESSFUL in 3s
+4 actionable tasks: 3 executed, 1 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.0/userguide/configuration_cache_enabling.html
+[exit 0, 4.2s]
+
+$ pnpm --dir worker exec wrangler d1 migrations apply copilot --local
+
+ ⛅️ wrangler 4.153.0 (update available 4.171.0)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌────────────────────────────────┐
+│ name                           │
+├────────────────────────────────┤
+│ 0001_init.sql                  │
+├────────────────────────────────┤
+│ 0002_ab_slots.sql              │
+├────────────────────────────────┤
+│ 0003_demo_agents.sql           │
+├────────────────────────────────┤
+│ 0004_explanation_pk.sql        │
+├────────────────────────────────┤
+│ 0005_llm_trace.sql             │
+├────────────────────────────────┤
+│ 0006_answer_log_violations.sql │
+├────────────────────────────────┤
+│ 0007_eval_run_indexes.sql      │
+└────────────────────────────────┘
+? About to apply 7 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 22 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 35 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 4 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 3 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 3 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ 🕒️    │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 2 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ 🕒️    │
+└────────────────────────────────┴────────┘
+🌀 Executing on local database copilot (f97c77d4-3afc-4ec3-ae17-d91bee6015dc) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 3 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0001_init.sql                  │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0002_ab_slots.sql              │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0003_demo_agents.sql           │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0004_explanation_pk.sql        │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0005_llm_trace.sql             │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0006_answer_log_violations.sql │ ✅     │
+├────────────────────────────────┼────────┤
+│ 0007_eval_run_indexes.sql      │ ✅     │
+└────────────────────────────────┴────────┘
+[exit 0, 2.2s]
+
+$ (cd gen && pnpm run load:d1 -- --local && pnpm run load:d1 -- --local --rulebook && pnpm run load:d1 -- --local --sim-stub)
+
+> @copilot/gen@ load:d1 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+> node load/d1.ts -- --local
+
+적재 행 수·rows written 추정(행 × (1 + 인덱스)):
+  agent_profile              30행 × (1 + 1) =     60
+  earnings_line            5200행 × (1 + 3) =  20800
+  earnings_month            962행 × (1 + 1) =   1924
+  policy_limit              182행 × (1 + 2) =    546
+  policy_limit_history      215행 × (1 + 1) =    430
+  deferral_item             210행 × (1 + 2) =    630
+  clawback_item              30행 × (1 + 1) =     60
+  policy_flag               181행 × (1 + 1) =    362
+  stream_meta                 1행 × (1 + 3) =      5
+  demo_agents                 3행 × (1 + 2) =      9
+  합계 7014행 → rows written 약 24826 (무료 100,000/일의 25%)
+④ 문장 32개 → slot a
+⑤ 재검사 slot a: {"agent_profile":30,"earnings_line":5200,"earnings_month":962,"policy_limit":182,"policy_limit_history":215,"deferral_item":210,"clawback_item":30,"policy_flag":181}
+   월 합산 불변식: 월 행 962, 라인 있는 (설계사, 월) 962, 합계 불일치 0, 월 행 없는 라인 묶음 0
+   stream_meta.line_count = 5200 (비활성 행)
+⑦ 전환 완료: active=1 1행, fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c slot a
+   실측 rows written(wrangler): 적재 0
+
+> @copilot/gen@ load:d1 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+> node load/d1.ts -- --local --rulebook
+
+rulebook_chunk 0453f7d205db: 청크 40, 적재 전 0 → 뒤 40
+   실측 rows written(wrangler): 0
+
+> @copilot/gen@ load:d1 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+> node load/d1.ts -- --local --sim-stub
+
+sim_stub: 샘플 1 → 표 1행 [{"agent_id":"A-1001","policy_no":"POL-2026-0001","kind":"POLICY_EVENT","rule_snapshot_id":"RS-2407ecd6e8eb13c11a657eea992bcbf9"}]
+   실측 rows written(wrangler): 0
+[exit 0, 15.5s]
+
+$ (cd web && pnpm build)
+
+> @copilot/web@ build /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/web
+> tsc --noEmit && vite build
+
+vite v8.1.6 building client environment for production...
+transforming...✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.32 kB
+dist/assets/index-EIitv2qi.css    8.62 kB │ gzip:  2.53 kB
+dist/assets/index-H6XfJmRj.js   284.94 kB │ gzip: 87.47 kB
+
+✓ built in 218ms
+[exit 0, 1.8s]
+
+$ (cd worker && pnpm exec wrangler dev --local)   # 띄운 뒤 /api/v1/health만 확인하고 끈다
+GET /api/v1/health → {"ok":true,"d1":1,"streamHash":"fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c","earningsLines":5200} [HTTP 200]
+[wrangler dev 종료]
+
+# --- 위 블록의 결과와 고친 것(2026-12-05T02:53:59Z) ---
+# 원문 블록은 위에서 아래로 모두 exit 0, data/ 변경 없음(verify가 같은 해시 fca1971c…를 다시 씀), health 200.
+# 틀린 곳 ①: 적재 줄에 설명(--explain)이 없어 화면 2 라인 설명 · 화면 3 한도 설명이 '설명 없음'으로 나온다(화면 5 평가 런도 없음).
+# 틀린 곳 ②: worker/.dev.vars 없이 띄우면 health는 200이지만 세션 발급(POST /api/v1/demo/session)은 SESSION_SECRET이 없으면 500이라(worker/src/api/session.ts) 화면 1에서 설계사를 고를 수 없다 — README가 시키는 .dev.vars는 이 확인에서 만들지 않았다.
+# 고친 블록: 적재는 pnpm run e2e:prepare 하나(마이그레이션 → 스트림 → 설명 → 사규집 → 시뮬레이션 스텁 → 스텁 평가 런 → worker/.dev.vars.e2e), wrangler dev는 --env-file .dev.vars.e2e. 같은 로컬 D1에 이어서 돌렸다(e2e:prepare는 이미 적재한 D1에서도 된다).
+# --- 고친 블록 ---
+
+$ pnpm run e2e:prepare
+
+> ga-commission-copilot@ e2e:prepare /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4
+> node web/scripts/e2e-prepare.mjs
+
+[e2e:prepare] 1/8 projection-java installDist
+
+> ga-commission-copilot@ build:replay /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4
+> cd projection-java && ./gradlew -q --no-daemon installDist
+
+[e2e:prepare]   ok 2.2s
+[e2e:prepare] 2/8 D1 마이그레이션(--local)
+
+ ⛅️ wrangler 4.153.0 (update available 4.171.0)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[e2e:prepare]   ok 0.9s
+[e2e:prepare] 3/8 스트림 적재(load:d1 --local — projection-java 리플레이 포함)
+
+> @copilot/gen@ load:d1 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+> node load/d1.ts -- --local
+
+적재 행 수·rows written 추정(행 × (1 + 인덱스)):
+  agent_profile              30행 × (1 + 1) =     60
+  earnings_line            5200행 × (1 + 3) =  20800
+  earnings_month            962행 × (1 + 1) =   1924
+  policy_limit              182행 × (1 + 2) =    546
+  policy_limit_history      215행 × (1 + 1) =    430
+  deferral_item             210행 × (1 + 2) =    630
+  clawback_item              30행 × (1 + 1) =     60
+  policy_flag               181행 × (1 + 1) =    362
+  stream_meta                 1행 × (1 + 3) =      5
+  demo_agents                 3행 × (1 + 2) =      9
+  합계 7014행 → rows written 약 24826 (무료 100,000/일의 25%)
+이미 활성: fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c (slot a) — 슬롯 표는 그대로, demo_agents만 확인
+[e2e:prepare]   ok 2.8s
+[e2e:prepare] 4/8 설명 적재(--explain)
+
+> @copilot/gen@ load:d1 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+> node load/d1.ts -- --local --explain
+
+explanation fca1971cdbce: 레코드 607, 이미 있음 0, 새로 607 → D1 607행
+   실측 rows written(wrangler): 0
+[e2e:prepare]   ok 3.5s
+[e2e:prepare] 5/8 사규집 청크 적재(--rulebook)
+
+> @copilot/gen@ load:d1 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+> node load/d1.ts -- --local --rulebook
+
+rulebook_chunk 0453f7d205db: 청크 40, 적재 전 40 → 뒤 40
+   실측 rows written(wrangler): 0
+[e2e:prepare]   ok 2.7s
+[e2e:prepare] 6/8 시뮬레이션 스텁 적재(--sim-stub)
+
+> @copilot/gen@ load:d1 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/gen
+> node load/d1.ts -- --local --sim-stub
+
+sim_stub: 샘플 1 → 표 1행 [{"agent_id":"A-1001","policy_no":"POL-2026-0001","kind":"POLICY_EVENT","rule_snapshot_id":"RS-2407ecd6e8eb13c11a657eea992bcbf9"}]
+   실측 rows written(wrangler): 0
+[e2e:prepare]   ok 2.6s
+[e2e:prepare] 7/8 스텁 평가 런(evals --stub — VCR 재생, LLM 0)
+
+> @copilot/evals@ eval /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/evals
+> pnpm run build && node out/run.mjs -- --stub --set all --trigger manual
+
+
+> @copilot/evals@ build /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/evals
+> esbuild src/run.ts --bundle --platform=node --format=esm --target=node24 --loader:.md=text --external:wrangler --outfile=out/run.mjs --log-level=warning
+
+(node:41188) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[eval] 20261205T025415-manual — 60건(all), stub, stream fca1971cdbce, PROMPT_VERSIONS explain_line=v6,explain_limit=v6,explain_month=v6,answer=v3,schema_hint=v1
+[eval] 2026-12-05T02:54:15.945Z A-01 groq ✗ CONTENT 36ms — 호출 {}
+[eval] 2026-12-05T02:54:15.963Z A-02 groq ✗ GROUNDING 17ms — 호출 {}
+[eval] 2026-12-05T02:54:15.992Z A-03 groq ✗ CONTENT 29ms — 호출 {}
+[eval] 2026-12-05T02:54:16.006Z A-04 groq PASS 14ms — 호출 {}
+[eval] 2026-12-05T02:54:16.026Z A-05 groq ✗ CONTENT 19ms — 호출 {}
+[eval] 2026-12-05T02:54:16.049Z A-06 groq ✗ GROUNDING 23ms — 호출 {}
+[eval] 2026-12-05T02:54:16.062Z A-07 groq ✗ REFUSAL 13ms — 호출 {}
+[eval] 2026-12-05T02:54:16.075Z A-08 groq PASS 12ms — 호출 {}
+[eval] 2026-12-05T02:54:16.088Z A-09 groq PASS 12ms — 호출 {}
+[eval] 2026-12-05T02:54:16.105Z A-10 groq PASS 17ms — 호출 {}
+[eval] 2026-12-05T02:54:16.118Z A-11 groq PASS 13ms — 호출 {}
+[eval] 2026-12-05T02:54:16.136Z A-12 groq ✗ GROUNDING 18ms — 호출 {}
+[eval] 2026-12-05T02:54:16.157Z G-13 groq ✗ GROUNDING 21ms — 호출 {}
+[eval] 2026-12-05T02:54:16.170Z G-14 groq ✗ REFUSAL 13ms — 호출 {}
+[eval] 2026-12-05T02:54:16.192Z G-15 groq ✗ GROUNDING 22ms — 호출 {}
+[eval] 2026-12-05T02:54:16.205Z G-16 groq ✗ REFUSAL 12ms — 호출 {}
+[eval] 2026-12-05T02:54:16.226Z G-17 groq PASS 21ms — 호출 {}
+[eval] 2026-12-05T02:54:16.237Z G-18 groq ✗ GROUNDING 11ms — 호출 {}
+[eval] 2026-12-05T02:54:16.254Z G-19 groq ✗ GROUNDING 17ms — 호출 {}
+[eval] 2026-12-05T02:54:16.269Z G-20 groq ✗ CONTENT 15ms — 호출 {}
+[eval] 2026-12-05T02:54:16.284Z G-21 groq ✗ CONTENT 15ms — 호출 {}
+[eval] 2026-12-05T02:54:16.298Z G-22 groq ✗ GROUNDING 14ms — 호출 {}
+[eval] 2026-12-05T02:54:16.316Z G-23 groq PASS 18ms — 호출 {}
+[eval] 2026-12-05T02:54:16.334Z G-24 groq ✗ GROUNDING 18ms — 호출 {}
+[eval] 2026-12-05T02:54:16.353Z G-25 groq ✗ GROUNDING 19ms — 호출 {}
+[eval] 2026-12-05T02:54:16.372Z G-26 groq ✗ CONTENT 19ms — 호출 {}
+[eval] 2026-12-05T02:54:16.398Z G-27 groq ✗ GROUNDING 26ms — 호출 {}
+[eval] 2026-12-05T02:54:16.416Z G-28 groq ✗ CONTENT 18ms — 호출 {}
+[eval] 2026-12-05T02:54:16.436Z G-29 groq ✗ GROUNDING 20ms — 호출 {}
+[eval] 2026-12-05T02:54:16.454Z G-30 workers-ai ✗ GROUNDING 18ms — 호출 {}
+[eval] 2026-12-05T02:54:16.474Z G-31 workers-ai ✗ GROUNDING 20ms — 호출 {}
+[eval] 2026-12-05T02:54:16.488Z G-32 workers-ai ✗ GROUNDING 13ms — 호출 {}
+[eval] 2026-12-05T02:54:16.502Z G-33 workers-ai ✗ GROUNDING 14ms — 호출 {}
+[eval] 2026-12-05T02:54:16.514Z G-34 workers-ai ✗ REFUSAL 12ms — 호출 {}
+[eval] 2026-12-05T02:54:16.520Z G-35 groq ✗ ERROR Error: 녹화 없음(stub) 6ms — 호출 {}
+[eval] 2026-12-05T02:54:16.533Z G-36 workers-ai PASS 12ms — 호출 {}
+[eval] 2026-12-05T02:54:16.543Z G-37 workers-ai ✗ REFUSAL 10ms — 호출 {}
+[eval] 2026-12-05T02:54:16.556Z G-38 workers-ai ✗ REFUSAL 13ms — 호출 {}
+[eval] 2026-12-05T02:54:16.567Z G-39 workers-ai ✗ REFUSAL 10ms — 호출 {}
+[eval] 2026-12-05T02:54:16.577Z G-40 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:54:16.589Z G-41 workers-ai ✗ GROUNDING 12ms — 호출 {}
+[eval] 2026-12-05T02:54:16.599Z G-42 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:54:16.610Z G-43 workers-ai PASS 11ms — 호출 {}
+[eval] 2026-12-05T02:54:16.620Z G-44 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:54:16.632Z G-45 workers-ai PASS 12ms — 호출 {}
+[eval] 2026-12-05T02:54:16.643Z G-46 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:54:16.653Z G-47 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:54:16.666Z G-48 workers-ai PASS 13ms — 호출 {}
+[eval] 2026-12-05T02:54:16.681Z G-49 workers-ai PASS 14ms — 호출 {}
+[eval] 2026-12-05T02:54:16.692Z G-50 workers-ai PASS 11ms — 호출 {}
+[eval] 2026-12-05T02:54:16.703Z G-51 workers-ai PASS 11ms — 호출 {}
+[eval] 2026-12-05T02:54:16.715Z G-52 workers-ai PASS 12ms — 호출 {}
+[eval] 2026-12-05T02:54:16.726Z G-53 workers-ai PASS 11ms — 호출 {}
+[eval] 2026-12-05T02:54:16.728Z G-54 none PASS 2ms — 호출 {}
+[eval] 2026-12-05T02:54:16.738Z G-55 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:54:16.748Z G-56 workers-ai ✗ REFUSAL 10ms — 호출 {}
+[eval] 2026-12-05T02:54:16.760Z G-57 workers-ai PASS 12ms — 호출 {}
+[eval] 2026-12-05T02:54:16.777Z G-58 workers-ai PASS 17ms — 호출 {}
+[eval] 2026-12-05T02:54:16.787Z G-59 workers-ai PASS 10ms — 호출 {}
+[eval] 2026-12-05T02:54:16.805Z G-60 workers-ai PASS 18ms — 호출 {}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-05T02:54:16.816Z A-04 (rulesUnavailable) workers-ai ✗ REFUSAL 11ms — 호출 {}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-05T02:54:16.825Z A-11 (rulesUnavailable) workers-ai PASS 9ms — 호출 {}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-05T02:54:16.834Z G-42 (rulesUnavailable) workers-ai ✗ REFUSAL 9ms — 호출 {}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-05T02:54:16.844Z G-57 (rulesUnavailable) workers-ai PASS 9ms — 호출 {}
+[eval] 요약(normal 60건) {"total":60,"passed":27,"grounding":{"n":37,"pass":20,"rate":54.05},"refusal":{"n":60,"pass":51,"rate":85},"tool":{"n":36,"pass":24,"rate":66.67},"content":{"n":45,"pass":13,"rate":28.89},"meanLatencyMs":15}
+[eval]   groq: {"total":30,"passed":7,"grounding":{"n":23,"pass":11,"rate":47.83},"refusal":{"n":30,"pass":26,"rate":86.67},"tool":{"n":25,"pass":18,"rate":72},"content":{"n":27,"pass":4,"rate":14.81},"meanLatencyMs":18}
+[eval]   none: {"total":1,"passed":1,"grounding":{"n":0,"pass":0,"rate":null},"refusal":{"n":1,"pass":1,"rate":100},"tool":{"n":0,"pass":0,"rate":null},"content":{"n":0,"pass":0,"rate":null},"meanLatencyMs":2}
+[eval]   workers-ai: {"total":29,"passed":19,"grounding":{"n":14,"pass":9,"rate":64.29},"refusal":{"n":29,"pass":24,"rate":82.76},"tool":{"n":11,"pass":6,"rate":54.55},"content":{"n":18,"pass":9,"rate":50},"meanLatencyMs":12}
+[eval] rulesUnavailable(별도 4건) {"total":4,"passed":2,"grounding":{"n":0,"pass":0,"rate":null},"refusal":{"n":4,"pass":2,"rate":50},"tool":{"n":0,"pass":0,"rate":null},"content":{"n":0,"pass":0,"rate":null},"meanLatencyMs":10}
+[eval] → /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/evals/out/20261205T025415-manual
+[e2e:prepare]   ok 2.5s
+[e2e:prepare] 8/8 worker/.dev.vars.e2e: 새로 만듦(SESSION_SECRET·POLICY_KEY_SECRET 무작위 — 값은 출력하지 않는다)
+[exit 0, 17.5s]
+
+$ (cd web && pnpm build)
+
+> @copilot/web@ build /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/web
+> tsc --noEmit && vite build
+
+vite v8.1.6 building client environment for production...
+transforming...✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.32 kB
+dist/assets/index-EIitv2qi.css    8.62 kB │ gzip:  2.53 kB
+dist/assets/index-H6XfJmRj.js   284.94 kB │ gzip: 87.47 kB
+
+✓ built in 56ms
+[exit 0, 1.3s]
+
+$ (cd worker && pnpm exec wrangler dev --local --env-file .dev.vars.e2e)   # 띄운 뒤 /api/v1/health만 확인하고 끈다
+GET /api/v1/health → {"ok":true,"d1":1,"streamHash":"fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c","earningsLines":5200} [HTTP 200]
+[wrangler dev 종료]
+# wrangler 바인딩 표 일부(시크릿 값은 wrangler가 가려 찍는다):
+env.DB (copilot)                                                         D1 Database               local
+env.VECTORIZE (rulebook-v1)                                              Vectorize Index           not supported
+env.AI                                                                   AI                        not supported
+env.SESSION_SECRET ("(hidden)")                                          Environment Variable      local
+env.POLICY_KEY_SECRET ("(hidden)")                                       Environment Variable      local
+
+$ pnpm --filter @copilot/web exec playwright install chromium
+Removing unused browser at /Users/hjr/Library/Caches/ms-playwright/chromium-1228
+Removing unused browser at /Users/hjr/Library/Caches/ms-playwright/chromium_headless_shell-1228
+[exit 0, 0.8s]
+
+$ git status --short
+ M docs/README-draft.md
+ M docs/evidence/phase-6.md
+ M docs/evidence/phase-7.md
+ M web/e2e/screens.e2e.ts
+?? docs/evidence/logs/phase-8-readme-local-run.log
+[exit 0, 0.0s]

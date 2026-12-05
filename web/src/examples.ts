@@ -1,10 +1,15 @@
-// 화면 4 예시 질문 칩 6개(설계서 §8-4 "골든 질문에서 추출"): 부록 A 12건 원문 중 데모 설계사 1(A-1001) 데이터로 답이 서는 6건.
-// 거부를 보여 주는 질문(A-09~A-11)과 오답 유도(A-12)는 칩에 두지 않는다 — 입력창에 직접 써 볼 수 있다.
-export const EXAMPLE_QUESTIONS: readonly { id: string; question: string }[] = [
-  { id: "A-01", question: "8월 시책이 100만 원인데 왜 85만 5천 원만 들어왔나요?" },
-  { id: "A-02", question: "한도로 빠진 14만 5천 원은 언제 받나요?" },
-  { id: "A-03", question: "0001 계약 한도는 언제 다 찼나요?" },
-  { id: "A-05", question: "8월 실수령은 얼마예요?" },
-  { id: "A-07", question: "이 계약 해약하면 2월에 얼마 빠져요?" },
-  { id: "A-08", question: "해약 환수율은 어떻게 정해지나요?" },
-];
+// 화면 4 예시 질문 칩 6개(설계서 §8-4 v0.1.57 "선택한 데모 설계사의 골든 질문에서 추출" — 유형마다 하나 + 관문 기준 런 통과 문항 위주). 목록은 손으로 적지 않는다 —
+// web/scripts/examples.mjs가 골든(evals/cases.jsonl)과 기준 런 통과 목록(web/scripts/examples.reference.json)에서 뽑아 쓴 examples.json을 읽는다. 시험(test/examples.test.ts)이
+// "칩 ⊂ 골든 · 그 케이스의 설계사 = 칩을 보여 주는 설계사(규정 문항은 공통) · 설계사마다 6개 · 거부 기대·오답 유도 제외 · 산출물 = 지금 골든 + 참조 파일"을 본다.
+// 이름 있는 가져오기 — Vite가 JSON의 다른 키($comment 등)를 번들에서 뺀다
+import { agents } from "./examples.json";
+
+export interface Example {
+  id: string;
+  question: string;
+}
+
+/** 데모 설계사 번호 → 칩 6개(골든 순서). */
+export function examplesFor(demoNo: 1 | 2 | 3): readonly Example[] {
+  return (agents as Record<string, { items: Example[] } | undefined>)[String(demoNo)]?.items ?? [];
+}

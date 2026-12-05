@@ -2,7 +2,11 @@
 import { useState } from "react";
 import { api, type DemoAgentCard } from "../api";
 import { Link, navigate, paths } from "../router";
-import { Chips, Footer, Status, useLoad } from "../ui";
+import { Chips, Footer, useLoad } from "../ui";
+
+/** 데모 설계사 수(설계서 §8-1 — 카드 3장으로 고정). 응답 전 · 실패 때도 같은 자리를 차지해 아래 상자가 밀리지 않게 한다. */
+const DEMO_COUNT = 3;
+const BLANK = "\u00a0";
 
 export function SelectAgent() {
   const s = useLoad(() => api.demoAgents(), []);
@@ -27,7 +31,21 @@ export function SelectAgent() {
       </header>
       <main>
         <h2>데모 설계사 선택</h2>
-        <Status s={s} />
+        {s.state !== "ok" && (
+          // 자리 표시: 진짜 카드와 같은 마크업 · 클래스(줄 수 같음) — 응답 전 · 실패 때 레이아웃 밀림(CLS)을 막는다(Lighthouse 예비 측정 0.241)
+          <ul className="cards" aria-busy={s.state === "loading"}>
+            {Array.from({ length: DEMO_COUNT }, (_, i) => (
+              <li key={i}>
+                <button type="button" className="card agent placeholder" data-testid="demo-agent-placeholder" disabled>
+                  <span className="demo-no">데모 설계사 {i + 1}</span>
+                  <strong>{i > 0 ? BLANK : s.state === "loading" ? "불러오는 중…" : "잠시 후 다시 시도하세요"}</strong>
+                  <span className="meta">{BLANK}</span>
+                  <span className="case">{BLANK}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
         {s.state === "ok" && (
           <ul className="cards">
             {s.data.items.map((c) => (

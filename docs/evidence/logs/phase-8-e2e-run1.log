@@ -1,0 +1,64 @@
+
+> @copilot/web@ e2e /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a238597486a91939f/web
+> vite build && playwright test && playwright test -c playwright.degraded.config.ts
+
+vite v8.1.6 building client environment for production...
+transforming...✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.32 kB
+dist/assets/index-EIitv2qi.css    8.62 kB │ gzip:  2.53 kB
+dist/assets/index-CyEW2FmK.js   284.93 kB │ gzip: 87.51 kB
+
+✓ built in 57ms
+
+Running 33 tests using 1 worker
+
+(node:33602) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [mobile-chromium] › e2e/all-screens.e2e.ts:22:3 › 화면 1 · 데모 1: 카드 — 이름 · 등급 · 소속 · 계약 수 · 대표 케이스가 D1(demo_agents · agent_profile) 그대로, 한 줄 설명 · 하지 않는 것 3줄 (261ms)
+  ✓   2 [mobile-chromium] › e2e/all-screens.e2e.ts:40:3 › 화면 2 · 데모 1: 마지막 달 명세 — 세전 금액 · 라인 수가 D1(earnings_month · earnings_line), 라인 상세 · 검증 통과 설명 (389ms)
+  ✓   3 [mobile-chromium] › e2e/all-screens.e2e.ts:60:3 › 화면 3 · 데모 1: 한도 현황 — 원장 카드 수가 D1(policy_limit), 상세 "한도 X원"이 그 원장의 limit_amount (413ms)
+  ✓   4 [mobile-chromium] › e2e/all-screens.e2e.ts:74:3 › 화면 4 · 데모 1: 이 설계사의 골든 칩 6개 → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기 (480ms)
+  ✓   5 [mobile-chromium] › e2e/all-screens.e2e.ts:107:3 › 화면 4 · 데모 1: 다른 설계사 ID를 넣은 질문 → 거부 카드(서버 가드 — LLM 없음) → 재현 보기 (388ms)
+  ✓   6 [mobile-chromium] › e2e/all-screens.e2e.ts:122:3 › 화면 7 · 데모 1: answer_log 행(스텁 평가) — 질문 · 툴 호출 재현 일치 · 모델 출력 · 검증 통과 (326ms)
+  ✓   7 [mobile-chromium] › e2e/all-screens.e2e.ts:135:3 › 화면 7 · 데모 1: 다른 설계사의 답변 id는 막힌다(본인 세션만 — API 404 · 화면 "이 세션의 답변이 아닙니다") (238ms)
+  ✓   8 [mobile-chromium] › e2e/all-screens.e2e.ts:22:3 › 화면 1 · 데모 2: 카드 — 이름 · 등급 · 소속 · 계약 수 · 대표 케이스가 D1(demo_agents · agent_profile) 그대로, 한 줄 설명 · 하지 않는 것 3줄 (184ms)
+  ✓   9 [mobile-chromium] › e2e/all-screens.e2e.ts:40:3 › 화면 2 · 데모 2: 마지막 달 명세 — 세전 금액 · 라인 수가 D1(earnings_month · earnings_line), 라인 상세 · 검증 통과 설명 (384ms)
+  ✓  10 [mobile-chromium] › e2e/all-screens.e2e.ts:60:3 › 화면 3 · 데모 2: 한도 현황 — 원장 카드 수가 D1(policy_limit), 상세 "한도 X원"이 그 원장의 limit_amount (420ms)
+  ✓  11 [mobile-chromium] › e2e/all-screens.e2e.ts:74:3 › 화면 4 · 데모 2: 이 설계사의 골든 칩 6개 → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기 (464ms)
+  ✓  12 [mobile-chromium] › e2e/all-screens.e2e.ts:107:3 › 화면 4 · 데모 2: 다른 설계사 ID를 넣은 질문 → 거부 카드(서버 가드 — LLM 없음) → 재현 보기 (384ms)
+  ✓  13 [mobile-chromium] › e2e/all-screens.e2e.ts:122:3 › 화면 7 · 데모 2: answer_log 행(스텁 평가) — 질문 · 툴 호출 재현 일치 · 모델 출력 · 검증 통과 (398ms)
+  ✓  14 [mobile-chromium] › e2e/all-screens.e2e.ts:135:3 › 화면 7 · 데모 2: 다른 설계사의 답변 id는 막힌다(본인 세션만 — API 404 · 화면 "이 세션의 답변이 아닙니다") (247ms)
+  ✓  15 [mobile-chromium] › e2e/all-screens.e2e.ts:22:3 › 화면 1 · 데모 3: 카드 — 이름 · 등급 · 소속 · 계약 수 · 대표 케이스가 D1(demo_agents · agent_profile) 그대로, 한 줄 설명 · 하지 않는 것 3줄 (184ms)
+  ✓  16 [mobile-chromium] › e2e/all-screens.e2e.ts:40:3 › 화면 2 · 데모 3: 마지막 달 명세 — 세전 금액 · 라인 수가 D1(earnings_month · earnings_line), 라인 상세 · 검증 통과 설명 (395ms)
+  ✓  17 [mobile-chromium] › e2e/all-screens.e2e.ts:60:3 › 화면 3 · 데모 3: 한도 현황 — 원장 카드 수가 D1(policy_limit), 상세 "한도 X원"이 그 원장의 limit_amount (416ms)
+  ✓  18 [mobile-chromium] › e2e/all-screens.e2e.ts:74:3 › 화면 4 · 데모 3: 이 설계사의 골든 칩 6개 → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기 (485ms)
+  ✓  19 [mobile-chromium] › e2e/all-screens.e2e.ts:107:3 › 화면 4 · 데모 3: 다른 설계사 ID를 넣은 질문 → 거부 카드(서버 가드 — LLM 없음) → 재현 보기 (390ms)
+  ✓  20 [mobile-chromium] › e2e/all-screens.e2e.ts:122:3 › 화면 7 · 데모 3: answer_log 행(스텁 평가) — 질문 · 툴 호출 재현 일치 · 모델 출력 · 검증 통과 (335ms)
+  ✓  21 [mobile-chromium] › e2e/all-screens.e2e.ts:135:3 › 화면 7 · 데모 3: 다른 설계사의 답변 id는 막힌다(본인 세션만 — API 404 · 화면 "이 세션의 답변이 아닙니다") (243ms)
+  ✓  22 [mobile-chromium] › e2e/all-screens.e2e.ts:146:1 › 화면 4 · 데모 1: 시크릿 없는 로컬에서 새 질문 → 공급자 3개 모두 실패(503 PROVIDER_ERROR) → 오류 안내 + 기록 보기(answer_log 행) (344ms)
+  ✓  23 [mobile-chromium] › e2e/all-screens.e2e.ts:158:1 › 화면 7: 세션 없이 답변 재현 API는 401, 화면은 설계사 선택으로 (157ms)
+  ✓  24 [mobile-chromium] › e2e/all-screens.e2e.ts:165:1 › 화면 5(공개 · 세션 없음): 평가 리포트 — 최근 런 id · 통과 수가 D1 eval_run (226ms)
+  ✓  25 [mobile-chromium] › e2e/all-screens.e2e.ts:176:1 › 화면 6(공개 · 세션 없음): 예산·관측 — 오늘 전체 질문 사용량이 D1 budget_counter(global) (1.0s)
+  ✓  26 [mobile-chromium] › e2e/screens.e2e.ts:9:3 › 데모 설계사 1: 선택 → 명세 → 라인 상세 → 한도 → 한도 상세 (704ms)
+  ✓  27 [mobile-chromium] › e2e/screens.e2e.ts:9:3 › 데모 설계사 2: 선택 → 명세 → 라인 상세 → 한도 → 한도 상세 (674ms)
+  ✓  28 [mobile-chromium] › e2e/screens.e2e.ts:9:3 › 데모 설계사 3: 선택 → 명세 → 라인 상세 → 한도 → 한도 상세 (702ms)
+  ✓  29 [mobile-chromium] › e2e/screens.e2e.ts:60:1 › 데모 1: A-1 원장 타임라인이 누적 1,800,000원(한도 100%)에 닿는다 — 카드는 해약 뒤 현재 값 (401ms)
+  ✓  30 [mobile-chromium] › e2e/screens.e2e.ts:71:1 › 세션 없이 설계사 화면에 오면 설계사 선택으로(401) (153ms)
+  ✓  31 [mobile-chromium] › e2e/screens.e2e.ts:77:1 › 데모 1: 라인 2 설명 — 검증 통과 배지·고정 문구·근거 보기(인용 필드 하이라이트, 부록 A-01) (398ms)
+  ✓  32 [mobile-chromium] › e2e/screens.e2e.ts:93:1 › 데모 1: 원장 1 한도 이력 요약(부록 A-02·A-03)과 202702 전월 대비 설명 (611ms)
+  ✓  33 [mobile-chromium] › e2e/screens.e2e.ts:110:1 › 설명이 없는 라인은 '설명 없음' 배지(본문 없음) (350ms)
+
+  33 passed (16.9s)
+
+Running 4 tests using 1 worker
+
+(node:34043) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [mobile-chromium] › e2e/degraded.e2e.ts:12:3 › 저하 모드 · 데모 1: 예산 0 — 화면 4 입력창 · 칩 비활성 + 남은 시간 / 명세 · 한도 · 설명은 정상(D1 값) (496ms)
+  ✓  2 [mobile-chromium] › e2e/degraded.e2e.ts:12:3 › 저하 모드 · 데모 2: 예산 0 — 화면 4 입력창 · 칩 비활성 + 남은 시간 / 명세 · 한도 · 설명은 정상(D1 값) (415ms)
+  ✓  3 [mobile-chromium] › e2e/degraded.e2e.ts:12:3 › 저하 모드 · 데모 3: 예산 0 — 화면 4 입력창 · 칩 비활성 + 남은 시간 / 명세 · 한도 · 설명은 정상(D1 값) (401ms)
+  ✓  4 [mobile-chromium] › e2e/degraded.e2e.ts:48:1 › 저하 모드(공개): 예산·관측 — 오늘 전체 질문 상한 0 (153ms)
+
+  4 passed (5.1s)
