@@ -71,7 +71,7 @@ for (const n of [1, 2, 3] as const) {
     await expect(page.getByTestId("limit-history").locator("li").first()).toBeVisible();
   });
 
-  test(`화면 4 · 데모 ${n}: 이 설계사의 골든 칩 6개 → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기`, async ({ page }) => {
+  test(`화면 4 · 데모 ${n}: 이 설계사의 칩 6개(골든 — 유형마다 하나 + 기준 런 통과 문항, §8-4 v0.1.57) → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기`, async ({ page }) => {
     const ex = examples(n);
     expect(ex.agentId, "칩 산출물의 설계사 = D1 demo_agents").toBe(a.agentId);
     await selectAgent(page, n);
@@ -82,7 +82,7 @@ for (const n of [1, 2, 3] as const) {
     const answerV = (await promptVersions(page)).answer;
     await expect(page.getByTestId("chip-prompt")).toHaveText(`프롬프트 answer=${answerV}`);
     await expect(page.locator("#question")).toBeEnabled();
-    // 칩 중 이 설계사의 재사용 가능한 검증 통과 행이 있는 질문(툴 호출이 있는 것 먼저)
+    // 칩 중 이 설계사의 재사용 가능한 검증 통과 행이 있는 질문(툴 호출이 있는 것 먼저). 다른 설계사의 규정 칩(공통)은 그 설계사 행이라 고르지 않는다
     const rows = a.passAnswers.filter((r) => r.promptVersion === `answer/${answerV}` && ex.items.some((x) => x.question === r.question));
     const row = [...rows].sort((x, y) => y.toolCalls - x.toolCalls)[0];
     expect(row, `데모 ${n}: 칩 질문 중 스텁 평가 검증 통과 행이 없다 — e2e:prepare를 다시`).toBeDefined();
