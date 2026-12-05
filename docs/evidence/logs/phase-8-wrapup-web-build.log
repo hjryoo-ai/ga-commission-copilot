@@ -1,0 +1,15 @@
+$ pnpm --filter @copilot/web run build   # 2026-12-05T03:50:43Z, 브랜치 phase-8/integration f75734a + 작업 트리 변경, web 빌드
+
+> @copilot/web@ build /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/web
+> tsc --noEmit && vite build
+
+vite v8.1.6 building client environment for production...
+transforming...✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.65 kB │ gzip:  0.47 kB
+dist/assets/index-37ZHVm9E.css    8.68 kB │ gzip:  2.54 kB
+dist/assets/index-C4ddym-t.js   285.52 kB │ gzip: 87.56 kB
+
+✓ built in 56ms
+[exit 0, 벽시계 1.3초]

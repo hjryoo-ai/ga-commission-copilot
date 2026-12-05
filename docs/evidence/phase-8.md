@@ -3,7 +3,7 @@
 - 수행일: 2026-12-05(항목 1, 로컬 브랜치 `phase-8/readme` · 항목 2 · 3 · 4 중 번들 상한, 로컬 브랜치 `phase-8/e2e` — 둘 다 `phase-7/weekly` 끝 `fc679c9`에서) · 2026-12-05(통합 — 두 브랜치를 main `75ccd3b` 위 `phase-8/integration`으로 cherry-pick, 보완 5가지)
 - 기준 문서: 설계서 v0.1.57(§8-4 칩 규칙 보완) · v0.1.56 §8(§8-1 · §8-4 칩 · §8 끝 번들 상한) · §1.4 · §12 Phase 8(E2E 실행 방식 v0.1.56 · Playwright CI v0.1.13) · 부록 C, 상위 설계서 §8 · §10(v1.7 번들 상한 정의), PHASES.md Phase 8
 - 도구 버전: node v25.5.0, pnpm 10.28.2, wrangler 4.153.0, @playwright/test 1.64.1, openjdk 25.0.5
-- 상태: 항목 1(README · 무료 한도 재확인) · 항목 2(칩 — v0.1.57 보완) · 항목 3(E2E · CI job) · 항목 4 앞부분(번들 상한 CI) **로컬 완료 — CI 러너에서는 아직 안 돌았다**(푸시 전). 항목 4 뒷부분(Lighthouse) · 항목 5(최종 URL · 총 LLM 호출 수 · 비용 0원 증빙)와 완료 기준 1(공개 URL)은 남았다.
+- 상태: 항목 1(README · 무료 한도 재확인) · 항목 2(칩 — v0.1.57 보완) · 항목 3(E2E · CI job) · 항목 4 앞부분(번들 상한 CI) 완료 — **CI 러너에서도 통과**(PR #19, 2026-12-05). 마무리(같은 날): Lighthouse 예비 측정에서 나온 화면 1 레이아웃 밀림 · SEO 감점 수정, 배포 뒤 측정 · 캡처 스크립트 둘. 남은 것: 배포 뒤 공개 URL 7화면 캡처(완료 기준 1) · Lighthouse 본 측정(항목 4) · 총 LLM 호출 수 · 비용 0원 증빙(항목 5).
 - Phase 7 수용 전 선행: 운영자 2026-12-05 "다음진행"(감독 세션의 "Phase 8 선행" 제안에 대한 답) — CLAUDE.md "다음 Phase 코드를 미리 만들지 않는다"의 예외.
 
 ## 완료 기준 대조
@@ -11,7 +11,7 @@
 | # | 완료 기준(PHASES.md 원문) | 결과 | 증거 |
 |---|---|---|---|
 | 1 | 새 브라우저에서 URL만으로 7개 화면 전부 데이터 표시 | **미확인(공개 URL) — 로컬 서버로만 확인** | 로컬 `wrangler dev --local`에서 7개 화면 × 데모 3명이 D1 값과 맞게 보이는 것은 E2E로 확인(아래 "항목 3"). 공개 URL 캡처는 다른 작업(사람 작업) |
-| 2 | E2E 통과 | **통과(로컬) — CI 러너 미확인** | 통합 뒤(칩 v0.1.57 · 캡처 조건 수정 포함) 로컬 통과: 기본 33(14.8s) + 저하 모드 4(4.9s), 벽시계 20.7초 — `docs/evidence/logs/phase-8-integration-e2e.log`. 통합 전 2회(각 22초)는 `phase-8-e2e-run1.log` · `run2.log`. CI job `e2e`는 푸시 전이라 한 번도 돌지 않았다 |
+| 2 | E2E 통과 | **통과 — 로컬 + CI 러너** | CI 러너 첫 실행(PR #19 — 감독 세션 확인): push 런 47474187250 job `e2e` 성공(03:36:28 → 03:39:03 UTC, 2분 35초) · pull_request 런 47474245710 job `e2e` 성공(03:37:07 → 03:39:14, 2분 7초), 두 런 모두 job `test` 성공. 로컬: 통합 뒤 기본 33(14.8s) + 저하 모드 4(4.9s) — `docs/evidence/logs/phase-8-integration-e2e.log`, 마무리 뒤 기본 37(18.7s — 새 시험 4건 포함) + 저하 모드 4(4.9s), 벽시계 24.6초 — `docs/evidence/logs/phase-8-wrapup-e2e.log`. 마무리 커밋은 아직 러너에서 돌지 않았다(푸시 전) |
 | 3 | README의 모든 증거 링크 유효 | **통과(상대 링크) · 외부 URL은 1회 확인** | 상대 링크 98개 전부 유효 · pending 0 — 시험 `gen/test/readme-links.test.ts` 8건(`pnpm -r test`에 포함), 출력 `docs/evidence/logs/phase-8-integration-readme-links.log`. 외부 URL 4개(`/` · `/evals` · `/budget` · `/api/v1/health`)는 2026-12-05 02:29Z 1회 200(`docs/evidence/logs/phase-8-readme-external.log`) — 통합 뒤 다시 부르지 않았다 |
 
 ## 항목 1 — README.md · 무료 한도 재확인(2026-12-05, 브랜치 `phase-8/readme` → 통합, LLM 호출 0)
@@ -141,6 +141,57 @@ bundle-size: 참고 초기 로드(index.html + 직접 부르는 자산) 89120 B(
 ```
 전체 로그: `docs/evidence/logs/phase-8-e2e-bundle-size.log`. 칩 JSON은 이름 있는 가져오기로 `$comment`를 번들에서 뺐다(vite 보고 JS gzip: 칩 바꾸기 전 86.90 kB → 뒤 87.51 kB).
 
+## 마무리 — CI 러너 첫 실행 · Lighthouse 예비 측정과 수정 · 배포 뒤 측정 스크립트(2026-12-05, `phase-8/integration` 420fe63 위)
+
+### CI 러너 첫 실행(PR #19 — 감독 세션이 확인한 값)
+- push 런 47474187250: job `e2e` 성공(03:36:28 → 03:39:03 UTC, 2분 35초) · job `test` 성공. pull_request 런 47474245710: `e2e` 성공(03:37:07 → 03:39:14, 2분 7초) · `test` 성공. `eval-on-prompt-change`는 실호출 없이 통과.
+- 러너의 번들 값 89,271 B / 250,000 B(로컬 89,085 B와 다르다 — 빌드 환경 차이로 보이며 이 작업에서 원인은 보지 않았다).
+
+### Lighthouse 예비 측정(수정 전 · 공개 URL · 1회 — 감독 세션)
+2026-12-05 03:37 UTC, 공개 URL `/`, lighthouse 13.7.0, 모바일 · simulate 스로틀: 성능 88 · 접근성 100 · 권장 사항 100 · SEO 82. FCP 1.1 s · LCP 1.1 s · TBT 0 ms · **CLS 0.241** · Speed Index 2.1 s.
+- CLS 원인(`layout-shifts`): `section.note`("이 데모가 하지 않는 것" 상자)가 0.241 밀린다 — 위의 데모 설계사 카드가 `/api/v1/demo/agents` 응답 뒤에 그려지며 아래 상자를 민다.
+- SEO 감점: `meta-description` 없음, `robots-txt` 무효(파일이 없어 SPA 폴백 HTML이 나갔다).
+
+### 수정
+- **화면 1 카드 자리 표시**(`web/src/screens/SelectAgent.tsx` · `styles.css`): 응답 전 · 실패 때도 진짜 카드와 같은 마크업 · 클래스(`button.card.agent` — 데모 설계사 n · 이름 · 메타 · 대표 케이스 네 줄)의 자리 표시 3장을 그린다(카드 수 3은 데모 설계사 수로 고정 — 높이는 하드코딩하지 않음). "불러오는 중…" · "잠시 후 다시 시도하세요"는 첫 자리 표시 안에. 자리 표시는 `data-testid="demo-agent-placeholder"`(진짜 카드는 그대로 `demo-agent-<n>`).
+- **메타 설명**(`web/index.html`): `가상 GA 설계사의 수수료 명세와 한도 원장을 정해진 데이터와 가상 사규만 근거로 설명하는 학습용 데모입니다. 모든 데이터는 가상입니다.`
+- **robots.txt**(`web/public/robots.txt` — vite가 dist 맨 위로 복사): `User-agent: *` · `Allow: /` · `Disallow: /api/`(크롤러가 API를 불러 Workers 요청 한도를 쓰지 않게). `worker/wrangler.jsonc`는 그대로 — Static Assets는 있는 파일을 SPA 폴백(`not_found_handling: single-page-application`)보다 먼저 내고 `run_worker_first`는 `/api/*`뿐이라, 로컬 `GET /robots.txt`가 `text/plain`으로 파일 그대로 나왔다(아래 E2E).
+
+### 새 시험(E2E — 기존 job `e2e`의 기본 설정 `**/*.e2e.ts`로 돈다, ci.yml 변경 없음)
+- `web/e2e/layout-shift.e2e.ts`: `page.route`로 `/api/v1/demo/agents`를 **그대로 통과시키되 1초 늦춤**(응답 내용 그대로) → `PerformanceObserver` `layout-shift`(buffered, 입력 직후 제외) 합 < 0.1. 같은 조건에서 503 실패 화면도 < 0.1.
+  - **수정 전 코드(420fe63의 web/src)에서 실패 확인**: 합 **0.2400**(출처 `section.note` · `p` · `footer` · 칩 자리 표시 — Lighthouse 0.241과 같은 크기) → 실패. 503 실패 화면은 0.0000(한 줄 문구가 같은 높이의 한 줄로 바뀜). `docs/evidence/logs/phase-8-wrapup-layout-shift-before.log`.
+  - **수정 뒤**: 지연 응답 **0.0005**(남은 것은 상단 칩 자리 표시 `li.chip placeholder`의 미세 이동) · 503 0.0000 — 통과. `phase-8-wrapup-layout-shift-after.log`.
+- `web/e2e/seo.e2e.ts`: `GET /robots.txt` 200 · `text/plain` · 본문 = 저장소 파일(SPA HTML 아님) · `Disallow: /api/`, 화면 1 HTML의 meta description(가상 · 데모 포함, 금지 표현 없음).
+
+### 로컬 Lighthouse 전/후(참고값 — 로컬 서버라 공개 URL과 다르다)
+대상 `wrangler dev --local --env-file .dev.vars.e2e`(포트 8790)의 `/`, 각 1회. 수정 전 = 420fe63의 `web/src`로 빌드한 dist(robots.txt 없음), 수정 뒤 = 지금 dist.
+
+| | 성능 | 접근성 | 권장 사항 | SEO | FCP | LCP | TBT | CLS | Speed Index |
+|---|---|---|---|---|---|---|---|---|---|
+| 수정 전 | 88 | 100 | 100 | 82 | 0.8 s | 0.8 s | 0 ms | 0.241 | 0.8 s |
+| 수정 뒤 | 100 | 100 | 100 | 100 | 0.8 s | 0.8 s | 0 ms | 0.000 | 0.8 s |
+
+`meta-description` · `robots-txt` 감사 0 → 1. 출력 `docs/evidence/logs/phase-8-wrapup-lighthouse-local.log`(표는 `lighthouse-summary.mjs`로 만듦).
+
+```bash
+$ CHROME_PATH="$HOME/Library/Caches/ms-playwright/chromium-1248/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing" \
+    pnpm dlx lighthouse@13.7.0 <URL>/ --output json --output-path <report.json> --chrome-flags="--headless=new" --quiet   # 모바일 기본 · simulate
+$ node web/scripts/lighthouse-summary.mjs <report.json> [<report.json> …]   # 마크다운 표
+```
+lighthouse는 저장소 의존성이 아니다(`pnpm dlx`로 그때 받는다). 리눅스 · CI에서는 `CHROME_PATH`를 그 환경의 Chromium으로.
+
+### 배포 뒤 측정 · 캡처 스크립트
+- `web/scripts/lighthouse-summary.mjs <report.json …>` — 범주 점수 4개 · FCP · LCP · TBT · CLS · Speed Index · 버전 · formFactor · 스로틀 방식 · 대상 URL · 측정 시각을 마크다운 표로(의존성 없음). 시험 `web/test/lighthouse-summary.test.ts` 5건.
+- `web/scripts/public-capture.mjs --base <URL> --out <폴더> [--ask] [--pace-ms 2500]` — 완료 기준 1("새 브라우저에서 URL만으로")용. Playwright가 설치한 Chromium, 새 컨텍스트(쿠키 없음), Pixel 7.
+  - 기본(LLM 0): 화면 1(카드 3장 = `/api/v1/demo/agents` 이름 · 계약 수) → 데모 1 · 2 · 3마다 화면 2(최근 달 세전 = `/me/earnings/{ym}` · 라인 링크 · 라인 상세 금액 · 설명 블록) · 화면 3(원장 카드 수 = `/me/limits` · 원장 상세 "한도 X원" = `/me/limits/{id}`) · 화면 4(입력창 · 칩 6개 = `web/src/examples.json`, 누르지 않음) → 화면 5(최근 런 통과 수 = `/api/v1/evals`) · 화면 6(전체 질문 상한 = `/api/v1/budget`). 화면마다 "잠시 후 다시 시도하세요"가 없어야 통과. `phase-8-public-*.png` + `public-capture.json` · `public-capture.md`(화면 · 설계사 · 확인한 것 · 결과 · 파일, `/ask` POST 수 · `/api` 요청 수).
+  - `--ask`(명시했을 때만, 질문 최대 1건 · 재시도 없음): 데모 1 칩 중 기준 런 통과 본인 문항(지금 A-04)을 눌러 답 카드 → "이 답변 재현 보기" → 화면 7. `/api/v1/me`의 `turnstile.required && !verified`면 질문을 보내지 않고 "사람 확인에 막힘 — 사람 작업"(끝 코드 0).
+  - 끝 코드: 확인 실패가 있으면 1, 아니면 0. 화면 사이 기본 2.5초 대기.
+  - 시험 `web/test/public-capture.test.ts` 3건(인자 · `--ask` 칩 고르기 · 결과 표). 브라우저 실행은 로컬 서버로 확인(캡처는 임시 폴더 — 커밋 안 함):
+    - 기본: **18/18 통과**, `/ask` POST 0, `/api` 요청 51, 12.0초(`--pace-ms 500`) — `docs/evidence/logs/phase-8-wrapup-public-capture-local.log`. 첫 시도는 데모 3 화면 2에서 "라인 0건" 실패 — 라인 목록이 월 요약과 따로 불러와지는데 기다리지 않았다(스크립트를 고쳐 재실행).
+    - `--ask`: **20/20 통과**, `/ask` POST 1(칩 A-04 → 검증 통과 답 카드 — 로컬은 답 단위 재사용이라 LLM 0) → 화면 7 재현 — `phase-8-wrapup-public-capture-local-ask.log`.
+    - 사람 확인 경로(공개 배포는 Turnstile이 켜져 있다)는 로컬에서 돌리지 않았다 — 로컬 서버에 `TURNSTILE_SECRET`이 없어 `required: false`이고, 켜면 브라우저가 외부 Turnstile 스크립트를 부른다.
+  - 공개 URL에 돌릴 때(감독 세션): ① 기본 모드부터, `--pace-ms`는 기본값 그대로. ② 공개 배포는 Turnstile이 켜져 있어 `--ask`는 "사람 확인에 막힘 — 사람 작업"으로 끝날 가능성이 크다(우회하지 않는다 — 화면 7은 사람이 브라우저로). ③ 화면 4 칩 대조는 배포된 칩이 저장소 `web/src/examples.json`과 같을 때만 통과 — 이 브랜치가 배포된 뒤에 돌린다. ④ 화면 2 · 3 대조는 같은 세션의 API 응답과 하므로 공개 D1 값을 미리 알 필요는 없다. ⑤ 기본 모드도 공개 Worker 요청을 약 50건 쓴다(무료 10만/일 안).
+
 ## 시험 · 검사
 | 검사 | 결과 |
 |---|---|
@@ -149,6 +200,10 @@ bundle-size: 참고 초기 로드(index.html + 직접 부르는 자산) 89120 B(
 | web `tsc --noEmit` · worker · gen · grounding `typecheck` | 통과 — `phase-8-integration-typecheck.log` |
 | `pnpm --filter @copilot/web run build` · `bundle:size` | 통과(89,085 B) — `phase-8-integration-web-build.log` · `phase-8-integration-bundle-size.log` |
 | `pnpm run e2e:prepare` → E2E(기본 + 저하 모드) | 통과(위) — `phase-8-integration-e2e-prepare.log` · `phase-8-integration-e2e.log` |
+| 마무리 뒤 `pnpm -r test` | worker 545 · gen 273 · evals 86 · grounding 86 · web 108(100 + Lighthouse 요약 5 + 공개 캡처 3) — 전부 통과, `phase-8-wrapup-pnpm-r-test.log` |
+| 마무리 뒤 lint · typecheck(web · worker · gen · grounding) · web 빌드 | 통과 — `phase-8-wrapup-lint.log` · `phase-8-wrapup-typecheck.log` · `phase-8-wrapup-web-build.log` |
+| 마무리 뒤 `bundle:size` | 89,349 B / 250,000 B 통과(meta description으로 index.html이 커짐 — 89,085 → 89,349) — `phase-8-wrapup-bundle-size.log` |
+| 마무리 뒤 E2E 전체 | 기본 37 + 저하 모드 4 통과, 벽시계 24.6초, 캡처 변경 없음 — `phase-8-wrapup-e2e.log` |
 
 e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 — web에 @types/node 없음, Playwright가 변환만 한다).
 
@@ -160,6 +215,7 @@ e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 �
 - 설계서 v0.1.56(§8-4 · §8 끝 · §12 Phase 8)
 - 항목 1: `README.md` · `docs/limits-check.md` · `gen/scripts/readme-links.ts` · `gen/test/readme-links.test.ts` · `gen/test/readme-links.pending.txt` · 설계서 v0.1.55(§10)
 - 통합: `web/scripts/examples.reference.json` · 설계서 v0.1.57(§8-4) · `web/e2e/screens.e2e.ts`(캡처 조건) · `docs/README-draft.md`(안내만)
+- 마무리: `web/src/screens/SelectAgent.tsx` · `web/src/styles.css`(자리 표시) · `web/index.html`(meta description) · `web/public/robots.txt` · `web/e2e/layout-shift.e2e.ts` · `web/e2e/seo.e2e.ts` · `web/scripts/lighthouse-summary.mjs` · `lighthouse-summary.d.mts` · `web/test/lighthouse-summary.test.ts` · `web/scripts/public-capture.mjs` · `public-capture.d.mts` · `web/test/public-capture.test.ts`
 
 ## 결정 · 편차
 - Phase 7 수용 전 선행(운영자 2026-12-05 "다음진행").
@@ -174,15 +230,19 @@ e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 �
 - webServer `cwd: ../worker`: `pnpm --dir ../worker exec … --env-file …`이면 pnpm이 `--env-file`을 node 옵션으로 먹는다("node: .dev.vars.e2e: not found", 2026-12-05).
 
 ## 사람 작업
-- [ ] 브랜치 `phase-8/integration` 푸시 · PR — 담당: 운영자(이 작업은 푸시하지 않았다)
-- [ ] CI job `e2e` 첫 러너 실행 확인(시간 · 통과) — 담당: 운영자(PR 뒤)
-- [ ] 공개 URL에서 7개 화면 캡처(완료 기준 1) · Lighthouse 모바일 ≥ 80 캡처(항목 4) — 담당: 운영자
-- [ ] 최종 URL · 총 LLM 호출 수 · 비용 0원 대시보드 캡처(Cloudflare · Groq — 항목 5) — 담당: 운영자
+- [x] 브랜치 `phase-8/integration` 푸시 · PR #19 — 운영자(420fe63, 2026-12-05). 마무리 커밋 세 개는 아직 푸시 전 — 담당: 운영자
+- [x] CI job `e2e` 첫 러너 실행 확인 — PR #19 런 47474187250 · 47474245710 모두 성공(감독 세션 확인, 2026-12-05)
+- [ ] 머지 · 배포 뒤 공개 URL 7화면 캡처(완료 기준 1) — `node web/scripts/public-capture.mjs --base <공개 URL> --out <폴더>`(+ 필요하면 `--ask`, 사람 확인에 막히면 화면 7은 사람이 브라우저로) — 담당: 감독 세션
+- [ ] 머지 · 배포 뒤 Lighthouse 본 측정(모바일 ≥ 80 — 항목 4) — `pnpm dlx lighthouse@13.7.0` → `lighthouse-summary.mjs`, 그 뒤 README에 수치 — 담당: 감독 세션
+- [ ] 총 LLM 호출 수(항목 5) — 담당: 감독 세션
+- [ ] 비용 0원 대시보드 캡처(Cloudflare · Groq — 항목 5) — 담당: 운영자
 - [ ] 무료 한도 미확인 2건(Gemini 모델별 수치 — 콘솔 전용, Vercel 비상업 조건) — 담당: 운영자
 
 ## 남은 이슈
 1. ~~기존 `web/e2e/screens.e2e.ts`가 돌 때마다 phase-2 · 3 캡처를 덮어쓴다~~ → 통합 때 `E2E_CAPTURE=1`일 때만 쓰게 고쳤다(위 "옛 증거 캡처 덮어쓰기 수정").
-2. CI 러너 실행 시간 미확인 — 로컬 준비 25초 + E2E 22초. 러너가 7~8배 느리면 수 분, job 제한 40분.
+2. ~~CI 러너 실행 시간 미확인~~ → PR #19에서 job `e2e` 2분 7초 ~ 2분 35초(제한 40분).
 3. 화면 4 답 카드는 스텁 평가 런의 녹화(`evals/vcr/eval.json`)에 기대므로, 녹화가 바뀌어 칩 질문 중 검증 통과 행이 하나도 없는 설계사가 생기면 그 시험이 실패한다(메시지로 알린다).
-4. Lighthouse · 공개 URL 7화면 캡처 · 총 LLM 호출 수 · 비용 0원 대시보드 캡처 · CI 러너에서 e2e 첫 실행이 남았다.
+4. Lighthouse 본 측정 · 공개 URL 7화면 캡처 · 총 LLM 호출 수 · 비용 0원 대시보드 캡처가 남았다(배포 뒤). README에는 Lighthouse 수치를 아직 넣지 않았다(본 측정 뒤).
+6. 다른 화면의 같은 꼴(데이터가 뒤늦게 그려지며 아래를 민다)은 고치지 않았다 — 화면 2 · 3 · 5 · 6은 `Status`("불러오는 중…" 한 줄) 다음에 데이터를 그리고 그 아래에는 바닥글(footer)만 있다. 바닥글이 화면 안에 보이는 짧은 페이지면 같은 밀림이 잡힐 수 있다(화면 2는 월 요약과 라인 목록을 따로 불러와 두 번 그린다). Lighthouse 측정 대상은 `/`뿐이다.
+7. 러너 번들 값(89,271 B)과 로컬 값(89,085 B)이 다르다 — 원인은 보지 않았다(상한까지 여유 크다).
 5. 칩 참조 목록(`web/scripts/examples.reference.json`)은 관문 기준 런이 바뀌면 손으로 다시 뽑아야 한다 — 시험은 "id ⊂ 골든"만 보고 원격 런과의 일치는 보지 않는다.

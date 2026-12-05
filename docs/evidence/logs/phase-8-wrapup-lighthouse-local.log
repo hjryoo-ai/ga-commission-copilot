@@ -1,0 +1,8 @@
+$ node web/scripts/lighthouse-summary.mjs /private/tmp/claude-501/s/112861727630/scratchpad/lh-before.json /private/tmp/claude-501/s/112861727630/scratchpad/lh-after.json   # 2026-12-05T03:50:04Z, 브랜치 phase-8/integration a6abd7d + 작업 트리 변경, 로컬 서버(wrangler dev --local --env-file .dev.vars.e2e, 포트 8790) / — 1행 = 수정 전(420fe63의 web/src로 빌드한 dist), 2행 = 수정 뒤. 측정: CHROME_PATH=<Playwright chromium-1248> pnpm dlx lighthouse@13.7.0 http://localhost:8790/ --output json --output-path <파일> --chrome-flags=--headless=new --quiet(모바일 기본 · simulate, 각 1회). 로컬 참고값 — 공개 URL과 다르다
+| 대상 URL | 측정 시각 | 버전 | formFactor | 스로틀 | 성능 | 접근성 | 권장 사항 | SEO | FCP | LCP | TBT | CLS | Speed Index |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| http://localhost:8790/ | 2026-12-05T03:49:24.740Z | 13.7.0 | mobile | simulate | 88 | 100 | 100 | 82 | 0.8 s | 0.8 s | 0 ms | 0.241 | 0.8 s |
+| http://localhost:8790/ | 2026-12-05T03:49:44.565Z | 13.7.0 | mobile | simulate | 100 | 100 | 100 | 100 | 0.8 s | 0.8 s | 0 ms | 0.000 | 0.8 s |
+[exit 0, 벽시계 0.1초]
+before meta-description 0 robots-txt 0 layout-shifts items 1
+after meta-description 1 robots-txt 1 layout-shifts items 1
