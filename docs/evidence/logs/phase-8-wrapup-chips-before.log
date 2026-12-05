@@ -1,0 +1,114 @@
+$ pnpm --filter @copilot/web exec playwright test e2e/layout-shift.e2e.ts   # 2026-12-05T04:01:11Z, 브랜치 phase-8/integration 58297b8 + 작업 트리 변경, 수정 전(58297b8의 web/src) + 넓은 글꼴(자간 6단계) · 화면 3 칩 줄 시험 — 넓은 글꼴 경우 실패를 기대
+
+Running 15 tests using 1 worker
+
+(node:62249) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[layout-shift] 화면 1 · 기본 글꼴 · 지연 1000ms: 합 0.0005 · 칩 줄 높이 37.1875 → 37.1875 [{"value":0.00047363855633457766,"sources":["li.chip placeholder","li.chip placeholder"]}]
+  ✓   1 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 기본 글꼴: 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 기본 글꼴 · /me 지연 1000ms: 칩 줄 높이 68.375 → 68.375
+  ✓   2 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 기본 글꼴: /me(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0em) · 지연 1000ms: 합 0.0003 · 칩 줄 높이 33.609375 → 33.609375 [{"value":0.0003351727660704092,"sources":["li.chip placeholder","li.chip placeholder"]}]
+  ✓   3 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓   4 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0em): /me(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.05em) · 지연 1000ms: 합 0.0004 · 칩 줄 높이 33.609375 → 33.609375 [{"value":0.0003868048210065717,"sources":["li.chip placeholder","li.chip placeholder"]}]
+  ✓   5 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.05em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.05em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓   6 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.05em): /me(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.1em) · 지연 1000ms: 합 0.0004 · 칩 줄 높이 33.609375 → 33.609375 [{"value":0.00044190501011649546,"sources":["li.chip placeholder","li.chip placeholder"]}]
+  ✓   7 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.1em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.1em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓   8 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.1em): /me(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.15em) · 지연 1000ms: 합 0.0005 · 칩 줄 높이 33.609375 → 33.609375 [{"value":0.0004985899208225636,"sources":["li.chip placeholder","li.chip placeholder"]}]
+  ✓   9 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.15em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.15em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  10 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.15em): /me(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.2em) · 지연 1000ms: 합 0.2762 · 칩 줄 높이 33.609375 → 61.21875 [{"value":0.2761729184734957,"sources":["main.","p.lead","footer.","h1.","li.chip placeholder"]}]
+  ✘  11 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.2em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+(node:62504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.2em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  12 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.2em): /me(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.25em) · 지연 1000ms: 합 0.2876 · 칩 줄 높이 33.609375 → 61.21875 [{"value":0.2875694964694502,"sources":["main.","p.lead","footer.","h1.","li.chip placeholder"]}]
+  ✘  13 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.25em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+(node:62546) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.25em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  14 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.25em): /me(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 실패(503): 합 0.0000 []
+  ✓  15 [mobile-chromium] › e2e/layout-shift.e2e.ts:103:1 › 화면 1: 카드 API가 실패해도(1000ms 뒤 503) 레이아웃 밀림 합 < 0.1 · 안내 문구 (2.0s)
+
+
+  1) [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.2em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 
+
+    Error: 상단 칩 줄 높이(값 오기 전 → 뒤)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 33.609375
+    Received: 61.21875
+
+      81 |     const r = await shiftTotal(page);
+      82 |     console.log(`[layout-shift] 화면 1 · ${f.name} · 지연 ${DELAY_MS}ms: 합 ${r.total.toFixed(4)} · 칩 줄 높이 ${before} → ${after} ${JSON.stringify(r.shifts)}`);
+    > 83 |     expect(after, "상단 칩 줄 높이(값 오기 전 → 뒤)").toBe(before);
+         |                                            ^
+      84 |     expect(r.total, JSON.stringify(r.shifts)).toBeLessThan(LIMIT);
+      85 |   });
+      86 |
+        at /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/web/e2e/layout-shift.e2e.ts:83:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/layout-shift.e2e.ts-화면-1-·-4fed8--1-카드-자리-표시-·-상단-칩-줄-높이-그대로-mobile-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/layout-shift.e2e.ts-화면-1-·-4fed8--1-카드-자리-표시-·-상단-칩-줄-높이-그대로-mobile-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/layout-shift.e2e.ts-화면-1-·-4fed8--1-카드-자리-표시-·-상단-칩-줄-높이-그대로-mobile-chromium/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/layout-shift.e2e.ts-화면-1-·-4fed8--1-카드-자리-표시-·-상단-칩-줄-높이-그대로-mobile-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.25em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 
+
+    Error: 상단 칩 줄 높이(값 오기 전 → 뒤)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 33.609375
+    Received: 61.21875
+
+      81 |     const r = await shiftTotal(page);
+      82 |     console.log(`[layout-shift] 화면 1 · ${f.name} · 지연 ${DELAY_MS}ms: 합 ${r.total.toFixed(4)} · 칩 줄 높이 ${before} → ${after} ${JSON.stringify(r.shifts)}`);
+    > 83 |     expect(after, "상단 칩 줄 높이(값 오기 전 → 뒤)").toBe(before);
+         |                                            ^
+      84 |     expect(r.total, JSON.stringify(r.shifts)).toBeLessThan(LIMIT);
+      85 |   });
+      86 |
+        at /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/web/e2e/layout-shift.e2e.ts:83:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/layout-shift.e2e.ts-화면-1-·-41df0--1-카드-자리-표시-·-상단-칩-줄-높이-그대로-mobile-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/layout-shift.e2e.ts-화면-1-·-41df0--1-카드-자리-표시-·-상단-칩-줄-높이-그대로-mobile-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/layout-shift.e2e.ts-화면-1-·-41df0--1-카드-자리-표시-·-상단-칩-줄-높이-그대로-mobile-chromium/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/layout-shift.e2e.ts-화면-1-·-41df0--1-카드-자리-표시-·-상단-칩-줄-높이-그대로-mobile-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.2em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 
+    [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.25em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 
+  13 passed (31.3s)
+undefined
+/Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/web:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test e2e/layout-shift.e2e.ts
+[exit 1, 벽시계 31.8초]

@@ -24,7 +24,8 @@ export const NoExplanation = () => <Badge tone="muted">설명 없음</Badge>;
 export function Chips({ asOf, generatedAt, me }: { asOf?: AsOf; generatedAt?: string; me?: Me }) {
   const at = asOf?.generatedAt ?? generatedAt;
   return (
-    <ul className="chips" aria-label="데이터 상태">
+    // 한 줄 고정(줄바꿈 없음 · 넘치면 가로 스크롤) — 값이 오기 전 · 뒤, 글꼴 폭과 관계없이 줄 수가 같아 아래가 밀리지 않는다(재푸시 런 47475837777)
+    <ul className="chips status" aria-label="데이터 상태">
       <li className="chip" data-testid="chip-data">
         {at ? `기준 데이터 ${mmdd(at)} 생성` : "기준 데이터 확인 중"}
         {asOf ? ` · 데모 설계사 ${asOf.demoNo}` : ""}
