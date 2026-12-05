@@ -9,7 +9,8 @@
     "build:replay": "cd projection-java && ./gradlew -q --no-daemon installDist",
     "test": "pnpm -r test",
     "lint": "eslint .",
-    "rebuild": "pnpm --dir gen run rebuild"
+    "rebuild": "pnpm --dir gen run rebuild",
+    "e2e:prepare": "node web/scripts/e2e-prepare.mjs"
   },
   "devDependencies": {
     "eslint": "10.12.0",
