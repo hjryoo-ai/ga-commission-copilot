@@ -3,7 +3,7 @@
 - 수행일: 2026-12-05(항목 1, 로컬 브랜치 `phase-8/readme` · 항목 2 · 3 · 4 중 번들 상한, 로컬 브랜치 `phase-8/e2e` — 둘 다 `phase-7/weekly` 끝 `fc679c9`에서) · 2026-12-05(통합 — 두 브랜치를 main `75ccd3b` 위 `phase-8/integration`으로 cherry-pick, 보완 5가지)
 - 기준 문서: 설계서 v0.1.57(§8-4 칩 규칙 보완) · v0.1.56 §8(§8-1 · §8-4 칩 · §8 끝 번들 상한) · §1.4 · §12 Phase 8(E2E 실행 방식 v0.1.56 · Playwright CI v0.1.13) · 부록 C, 상위 설계서 §8 · §10(v1.7 번들 상한 정의), PHASES.md Phase 8
 - 도구 버전: node v25.5.0, pnpm 10.28.2, wrangler 4.153.0, @playwright/test 1.64.1, openjdk 25.0.5
-- 상태: 항목 1(README · 무료 한도 재확인) · 항목 2(칩 — v0.1.57 보완) · 항목 3(E2E · CI job) · 항목 4 앞부분(번들 상한 CI) 완료 — **CI 러너에서도 통과**(PR #19, 2026-12-05). 마무리(같은 날): Lighthouse 예비 측정에서 나온 화면 1 레이아웃 밀림 · SEO 감점 수정, 배포 뒤 측정 · 캡처 스크립트 둘. 남은 것: 배포 뒤 공개 URL 7화면 캡처(완료 기준 1) · Lighthouse 본 측정(항목 4) · 총 LLM 호출 수 · 비용 0원 증빙(항목 5).
+- 상태: 항목 1(README · 무료 한도 재확인) · 항목 2(칩 — v0.1.57 보완) · 항목 3(E2E · CI job) · 항목 4 앞부분(번들 상한 CI) 완료 — **CI 러너에서도 통과**(PR #19 420fe63, 2026-12-05). 재푸시 58297b8은 러너 job `e2e` 실패(새 밀림 시험 — 상단 칩 줄바꿈, 러너 글꼴) → 칩 줄 수정 커밋은 러너 미확인(푸시 전). 마무리(같은 날): Lighthouse 예비 측정에서 나온 화면 1 레이아웃 밀림 · SEO 감점 수정, 배포 뒤 측정 · 캡처 스크립트 둘. 남은 것: 배포 뒤 공개 URL 7화면 캡처(완료 기준 1) · Lighthouse 본 측정(항목 4) · 총 LLM 호출 수 · 비용 0원 증빙(항목 5).
 - Phase 7 수용 전 선행: 운영자 2026-12-05 "다음진행"(감독 세션의 "Phase 8 선행" 제안에 대한 답) — CLAUDE.md "다음 Phase 코드를 미리 만들지 않는다"의 예외.
 
 ## 완료 기준 대조
@@ -11,7 +11,7 @@
 | # | 완료 기준(PHASES.md 원문) | 결과 | 증거 |
 |---|---|---|---|
 | 1 | 새 브라우저에서 URL만으로 7개 화면 전부 데이터 표시 | **미확인(공개 URL) — 로컬 서버로만 확인** | 로컬 `wrangler dev --local`에서 7개 화면 × 데모 3명이 D1 값과 맞게 보이는 것은 E2E로 확인(아래 "항목 3"). 공개 URL 캡처는 다른 작업(사람 작업) |
-| 2 | E2E 통과 | **통과 — 로컬 + CI 러너** | CI 러너 첫 실행(PR #19 — 감독 세션 확인): push 런 47474187250 job `e2e` 성공(03:36:28 → 03:39:03 UTC, 2분 35초) · pull_request 런 47474245710 job `e2e` 성공(03:37:07 → 03:39:14, 2분 7초), 두 런 모두 job `test` 성공. 로컬: 통합 뒤 기본 33(14.8s) + 저하 모드 4(4.9s) — `docs/evidence/logs/phase-8-integration-e2e.log`, 마무리 뒤 기본 37(18.7s — 새 시험 4건 포함) + 저하 모드 4(4.9s), 벽시계 24.6초 — `docs/evidence/logs/phase-8-wrapup-e2e.log`. 마무리 커밋은 아직 러너에서 돌지 않았다(푸시 전) |
+| 2 | E2E 통과 | **통과(로컬) — 수정 커밋은 CI 러너 미확인** | 420fe63: CI 러너 첫 실행 통과(PR #19 push 런 47474187250 job `e2e` 2분 35초 · pull_request 런 47474245710 2분 7초 — 감독 세션 확인). **58297b8(재푸시): 러너 실패** — 런 47475837777(pull_request, 푸시 런도 같음) job `e2e`에서 `layout-shift.e2e.ts` 화면 1 지연 시험만 밀림 합 0.2918로 실패(나머지 36 + 저하 모드 통과, job `test` 통과). 원인 = 상단 칩 줄바꿈(러너 글꼴) → 수정(아래 "상단 칩 줄 높이 고정"). 수정 뒤 로컬 2회 연속 통과: 기본 52(42.5s · 42.6s) + 저하 모드 4(4.9s), 벽시계 각 48초 — `docs/evidence/logs/phase-8-wrapup-chips-e2e-run1.log` · `run2.log`. 수정 커밋은 푸시 전이라 러너에서 돌지 않았다 |
 | 3 | README의 모든 증거 링크 유효 | **통과(상대 링크) · 외부 URL은 1회 확인** | 상대 링크 98개 전부 유효 · pending 0 — 시험 `gen/test/readme-links.test.ts` 8건(`pnpm -r test`에 포함), 출력 `docs/evidence/logs/phase-8-integration-readme-links.log`. 외부 URL 4개(`/` · `/evals` · `/budget` · `/api/v1/health`)는 2026-12-05 02:29Z 1회 200(`docs/evidence/logs/phase-8-readme-external.log`) — 통합 뒤 다시 부르지 않았다 |
 
 ## 항목 1 — README.md · 무료 한도 재확인(2026-12-05, 브랜치 `phase-8/readme` → 통합, LLM 호출 0)
@@ -192,6 +192,26 @@ lighthouse는 저장소 의존성이 아니다(`pnpm dlx`로 그때 받는다). 
     - 사람 확인 경로(공개 배포는 Turnstile이 켜져 있다)는 로컬에서 돌리지 않았다 — 로컬 서버에 `TURNSTILE_SECRET`이 없어 `required: false`이고, 켜면 브라우저가 외부 Turnstile 스크립트를 부른다.
   - 공개 URL에 돌릴 때(감독 세션): ① 기본 모드부터, `--pace-ms`는 기본값 그대로. ② 공개 배포는 Turnstile이 켜져 있어 `--ask`는 "사람 확인에 막힘 — 사람 작업"으로 끝날 가능성이 크다(우회하지 않는다 — 화면 7은 사람이 브라우저로). ③ 화면 4 칩 대조는 배포된 칩이 저장소 `web/src/examples.json`과 같을 때만 통과 — 이 브랜치가 배포된 뒤에 돌린다. ④ 화면 2 · 3 대조는 같은 세션의 API 응답과 하므로 공개 D1 값을 미리 알 필요는 없다. ⑤ 기본 모드도 공개 Worker 요청을 약 50건 쓴다(무료 10만/일 안).
 
+### 상단 칩 줄 높이 고정(재푸시 런 47475837777 job `e2e` 실패 → 수정)
+- 사실(감독 세션이 러너 캡처 · trace로 확인): 58297b8 재푸시 런에서 `layout-shift.e2e.ts:33` "화면 1: 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1"이 **합 0.2918**로 실패. 출처 `main` · `p.lead` · `h1` · 칩 자리 표시 — 카드가 아니라 상단 칩 줄 아래 전부가 밀렸다. 러너(ubuntu)는 한글 대체 글꼴이 넓어, 첫 칩이 값을 받아 넓어지는 순간 칩 줄이 한 줄 → 두 줄(1행 `기준 데이터 10-30 생성` · `오늘 남은 질문 —`, 2행 `프롬프트 —`)로 접혔다. 맥 로컬은 줄 수가 안 바뀌어 0.0005였다. 503 실패 화면 시험은 0.0000으로 통과.
+- 수정(`web/src/ui.tsx` · `styles.css`): 상단 칩 줄(`ul.chips.status`, 모든 화면 공통)을 **줄바꿈 없는 한 줄 + 넘치면 가로 스크롤**로. 스크롤 막대는 숨긴다(막대가 생기고 없어지며 줄 높이가 바뀌지 않게), 칩은 `white-space: nowrap` · `flex: none`. 줄 수가 글꼴 폭 · 값 길이와 무관하게 1이다. 문구 · 순서(설계서 §8 공통) · 목록 역할 · 라벨 "데이터 상태"는 그대로. 자리 표시 글자 수 맞추기는 쓰지 않았다.
+- 재현 방법과 한계: 러너 글꼴을 로컬에 그대로 가져올 수 없어(웹폰트 · 글꼴 파일 추가 없음) **첫 그리기 전에 `* { font-family: monospace !important; letter-spacing: <n>em !important; }`를 주입**해(Playwright `addInitScript` — `addStyleTag`는 그린 뒤라 글꼴 바뀜 자체가 밀림으로 잡힌다) 넓은 글꼴 기기를 흉내 냈다. 줄이 접히는 문턱은 글꼴마다 달라 자간을 0 · 0.05 · 0.1 · 0.15 · 0.2 · 0.25em 여섯 단계로 돌린다. 글꼴 자체(맥의 monospace + 한글 대체)는 러너와 다르다 — 러너 확인은 다시 푸시한 뒤.
+- 측정(Pixel 7 · 412px, 지연 1초):
+
+| 경우 | 수정 전(58297b8) | 수정 뒤 |
+|---|---|---|
+| 화면 1 · 기본 글꼴 | 합 0.0005 · 칩 줄 37.19 → 37.19px | 0.0005 · 37.19 → 37.19 |
+| 화면 1 · 넓은 글꼴 자간 0 ~ 0.15em | 0.0003 ~ 0.0005 · 33.61 → 33.61 | 0.0003 ~ 0.0005 · 33.61 → 33.61 |
+| 화면 1 · 넓은 글꼴 자간 0.2em | **0.2762 · 33.61 → 61.22px — 실패** | 0.0006 · 33.61 → 33.61 |
+| 화면 1 · 넓은 글꼴 자간 0.25em | **0.2876 · 33.61 → 61.22px — 실패** | 0.0006 · 33.61 → 33.61 |
+| 화면 3 · `/me` 지연 · 기본 글꼴 | 칩 줄 68.38 → 68.38px(값 전 · 뒤 모두 두 줄) | 37.19 → 37.19 |
+| 화면 3 · `/me` 지연 · 넓은 글꼴 6단계 | 61.22 → 61.22(모두 두 줄) | 33.61 → 33.61 |
+
+  화면 3 경우는 수정 전에도 실패하지 않았다 — 설계사 화면의 첫 칩은 `· 데모 설계사 1`이 붙어 길어서, 412px에서는 값이 오기 전에도 이미 두 줄이었다(줄 수가 바뀌지 않음). 수정 뒤에는 한 줄이라 화면 2 · 3 · 4 · 7 머리도 낮아졌다. 로그 `docs/evidence/logs/phase-8-wrapup-chips-before.log` · `phase-8-wrapup-chips-after.log`.
+- 390px 확인(시험 2건 — 기본 · 넓은 글꼴 0.25em, 화면 3): 칩 3개 문구 · 순서 그대로, 한 줄, 칩마다 가로로 스크롤해 칩 전체가 줄 안에 들어온다(잘려 닿을 수 없는 칩 없음). 칩 줄 scrollWidth / clientWidth = 기본 496 / 358 · 넓은 글꼴 601 / 358 — 처음 화면에서는 둘째 칩이 오른쪽 끝에서 잘려 보이고, 밀면 셋째까지 보인다. 캡처(로컬, `E2E_CAPTURE=1`): `docs/evidence/captures/phase-8-local-chips-390.png` · `…-390-scrolled.png`(끝까지 민 상태) · `…-390-wide.png` · `…-390-wide-scrolled.png`. 로그 `phase-8-wrapup-chips-390.log`.
+- 알려 둘 것: 스크롤 막대를 숨겨서, 넘친다는 신호는 오른쪽 끝에서 잘린 칩뿐이다(터치 · 트랙패드로 민다). 칩은 버튼이 아니라 포커스로 닿지 않는다(전과 같다).
+- E2E 수: layout-shift.e2e.ts 2 → 17건(글꼴 7가지 × 화면 1 · 3 + 503 + 390px 2). E2E 벽시계 24초 → 48초.
+
 ## 시험 · 검사
 | 검사 | 결과 |
 |---|---|
@@ -204,6 +224,9 @@ lighthouse는 저장소 의존성이 아니다(`pnpm dlx`로 그때 받는다). 
 | 마무리 뒤 lint · typecheck(web · worker · gen · grounding) · web 빌드 | 통과 — `phase-8-wrapup-lint.log` · `phase-8-wrapup-typecheck.log` · `phase-8-wrapup-web-build.log` |
 | 마무리 뒤 `bundle:size` | 89,349 B / 250,000 B 통과(meta description으로 index.html이 커짐 — 89,085 → 89,349) — `phase-8-wrapup-bundle-size.log` |
 | 마무리 뒤 E2E 전체 | 기본 37 + 저하 모드 4 통과, 벽시계 24.6초, 캡처 변경 없음 — `phase-8-wrapup-e2e.log` |
+| 칩 줄 수정 뒤 `pnpm -r test` | worker 545 · gen 273 · evals 86 · grounding 86 · web 108 — 전부 통과, `phase-8-wrapup-chips-pnpm-r-test.log` |
+| 칩 줄 수정 뒤 lint · web typecheck · 빌드 · `bundle:size` | 통과 · 89,419 B / 250,000 B — `phase-8-wrapup-chips-lint.log` · `…-typecheck.log` · `…-web-build.log` · `…-bundle-size.log` |
+| 칩 줄 수정 뒤 E2E 전체 2회 | 기본 52 + 저하 모드 4, 2회 모두 통과(각 48초), 캡처 변경 없음 — `phase-8-wrapup-chips-e2e-run1.log` · `run2.log` |
 
 e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 — web에 @types/node 없음, Playwright가 변환만 한다).
 
@@ -215,6 +238,7 @@ e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 �
 - 설계서 v0.1.56(§8-4 · §8 끝 · §12 Phase 8)
 - 항목 1: `README.md` · `docs/limits-check.md` · `gen/scripts/readme-links.ts` · `gen/test/readme-links.test.ts` · `gen/test/readme-links.pending.txt` · 설계서 v0.1.55(§10)
 - 통합: `web/scripts/examples.reference.json` · 설계서 v0.1.57(§8-4) · `web/e2e/screens.e2e.ts`(캡처 조건) · `docs/README-draft.md`(안내만)
+- 칩 줄 수정: `web/src/ui.tsx`(`chips status`) · `web/src/styles.css`(`.chips.status`) · `web/e2e/layout-shift.e2e.ts`(넓은 글꼴 · 화면 3 · 390px)
 - 마무리: `web/src/screens/SelectAgent.tsx` · `web/src/styles.css`(자리 표시) · `web/index.html`(meta description) · `web/public/robots.txt` · `web/e2e/layout-shift.e2e.ts` · `web/e2e/seo.e2e.ts` · `web/scripts/lighthouse-summary.mjs` · `lighthouse-summary.d.mts` · `web/test/lighthouse-summary.test.ts` · `web/scripts/public-capture.mjs` · `public-capture.d.mts` · `web/test/public-capture.test.ts`
 
 ## 결정 · 편차
@@ -230,7 +254,8 @@ e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 �
 - webServer `cwd: ../worker`: `pnpm --dir ../worker exec … --env-file …`이면 pnpm이 `--env-file`을 node 옵션으로 먹는다("node: .dev.vars.e2e: not found", 2026-12-05).
 
 ## 사람 작업
-- [x] 브랜치 `phase-8/integration` 푸시 · PR #19 — 운영자(420fe63, 2026-12-05). 마무리 커밋 세 개는 아직 푸시 전 — 담당: 운영자
+- [x] 브랜치 `phase-8/integration` 푸시 · PR #19 — 운영자(420fe63, 2026-12-05) · 재푸시 58297b8(러너 job `e2e` 실패 — 런 47475837777)
+- [ ] 칩 줄 수정 커밋 푸시 → 러너 job `e2e` 통과 확인(넓은 글꼴 재현은 로컬 흉내라 러너 글꼴에서의 확인이 필요) — 담당: 운영자(푸시) · 감독 세션(확인)
 - [x] CI job `e2e` 첫 러너 실행 확인 — PR #19 런 47474187250 · 47474245710 모두 성공(감독 세션 확인, 2026-12-05)
 - [ ] 머지 · 배포 뒤 공개 URL 7화면 캡처(완료 기준 1) — `node web/scripts/public-capture.mjs --base <공개 URL> --out <폴더>`(+ 필요하면 `--ask`, 사람 확인에 막히면 화면 7은 사람이 브라우저로) — 담당: 감독 세션
 - [ ] 머지 · 배포 뒤 Lighthouse 본 측정(모바일 ≥ 80 — 항목 4) — `pnpm dlx lighthouse@13.7.0` → `lighthouse-summary.mjs`, 그 뒤 README에 수치 — 담당: 감독 세션
@@ -245,4 +270,5 @@ e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 �
 4. Lighthouse 본 측정 · 공개 URL 7화면 캡처 · 총 LLM 호출 수 · 비용 0원 대시보드 캡처가 남았다(배포 뒤). README에는 Lighthouse 수치를 아직 넣지 않았다(본 측정 뒤).
 6. 다른 화면의 같은 꼴(데이터가 뒤늦게 그려지며 아래를 민다)은 고치지 않았다 — 화면 2 · 3 · 5 · 6은 `Status`("불러오는 중…" 한 줄) 다음에 데이터를 그리고 그 아래에는 바닥글(footer)만 있다. 바닥글이 화면 안에 보이는 짧은 페이지면 같은 밀림이 잡힐 수 있다(화면 2는 월 요약과 라인 목록을 따로 불러와 두 번 그린다). Lighthouse 측정 대상은 `/`뿐이다.
 7. 러너 번들 값(89,271 B)과 로컬 값(89,085 B)이 다르다 — 원인은 보지 않았다(상한까지 여유 크다).
+8. 상단 칩 줄은 스크롤 막대를 숨긴 가로 스크롤이라 좁은 화면에서는 오른쪽 칩이 잘려 보인다(밀면 보인다). 넘침 신호(그라데이션 등)는 넣지 않았다.
 5. 칩 참조 목록(`web/scripts/examples.reference.json`)은 관문 기준 런이 바뀌면 손으로 다시 뽑아야 한다 — 시험은 "id ⊂ 골든"만 보고 원격 런과의 일치는 보지 않는다.
