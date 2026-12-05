@@ -1,4 +1,5 @@
-# 시험만 돌린다: pnpm lint(의존 방향 — CLAUDE.md 규약 2) + pnpm -r test(web·gen·worker) + projection-java ./gradlew test.
+# 시험만 돌린다: job test = pnpm lint(의존 방향 — CLAUDE.md 규약 2) + pnpm -r test(web·gen·worker) + projection-java ./gradlew test,
+# job e2e(Phase 8) = 번들 상한 + Playwright 전 화면(로컬 D1 · wrangler dev --local).
 # 배포는 deploy.yml, 주간 생성 파이프라인은 Phase 7.
 # 시크릿을 쓰지 않는다 — gen 시험은 VCR 녹화를 재생하고(실호출 없음), worker 시험은 로컬 D1(miniflare)만 쓴다.
 name: ci
@@ -48,3 +49,56 @@ jobs:
       - name: projection-java ./gradlew test
         working-directory: projection-java
         run: ./gradlew --no-daemon test
+
+  # 설계서 v0.1.13 · v0.1.56 §12 Phase 8: Playwright 전 화면(7개 × 데모 설계사 3명 + 저하 모드)과 번들 상한. 원격·시크릿·LLM 호출 없음 —
+  # 로컬 D1(e2e:prepare)과 wrangler dev --local(--env-file .dev.vars.e2e — 이 실행에서 만든 무작위 SESSION_SECRET·POLICY_KEY_SECRET만).
+  # 필수 체크가 아니다(보호 규칙은 운영자 영역). 실패하면 trace·캡처를 artifact로.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NO_COLOR: "1"
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - run: pnpm install --frozen-lockfile
+
+      # PHASES Phase 8 항목 4: dist의 .html·.js·.mjs·.css gzip -9 합 ≤ 250,000 B(web/scripts/bundle-size.mjs — 넘으면 exit 1)
+      - name: web 빌드 + 번들 상한
+        run: |
+          pnpm --filter @copilot/web run build
+          pnpm --filter @copilot/web run bundle:size
+
+      - name: 로컬 D1 준비(projection-java 빌드 → 마이그레이션 → 스트림 → 설명 → 사규집 → 시뮬레이션 스텁 → 스텁 평가 런 → .dev.vars.e2e)
+        run: pnpm run e2e:prepare
+
+      - name: Playwright chromium
+        working-directory: web
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: E2E(기본 + 저하 모드 — webServer는 wrangler dev --local)
+        run: pnpm --filter @copilot/web run e2e
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: e2e-trace
+          path: |
+            web/test-results/
+            web/playwright-report/
+          if-no-files-found: warn
+          retention-days: 14
