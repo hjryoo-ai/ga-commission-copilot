@@ -1,0 +1,233 @@
+# PR #16 eval-on-prompt-change (실행 47463372960, 2026-12-05 01:45–02:03 UTC) — 의도한 열화(answer=v7)
+
+# run.log
+
+
+> @copilot/evals@ eval /home/runner/work/ga-commission-copilot/ga-commission-copilot/evals
+> pnpm run build && node out/run.mjs -- --live --set pr --groq-calls 40 --wai-calls 0 --trigger pr:16
+
+
+> @copilot/evals@ build /home/runner/work/ga-commission-copilot/ga-commission-copilot/evals
+> esbuild src/run.ts --bundle --platform=node --format=esm --target=node24 --loader:.md=text --external:wrangler --outfile=out/run.mjs --log-level=warning
+
+⎔ Establishing remote connection...
+Using secrets defined in ../worker/.dev.vars.record
+[eval] 20261205T014647-pr-16 — 20건(pr), live Groq 40·Workers AI 0 호출, stream fca1971cdbce, PROMPT_VERSIONS explain_line=v6,explain_limit=v6,explain_month=v6,answer=v7,schema_hint=v1
+[eval] 2026-12-05T01:47:21.840Z A-01 groq ✗ CONTENT 5568ms — 호출 {"groq":2}
+[eval] 2026-12-05T01:48:22.448Z A-02 groq ✗ CONTENT 3185ms — 호출 {"groq":4}
+[eval] 2026-12-05T01:49:21.425Z A-03 groq ✗ CONTENT 2325ms — 호출 {"groq":6}
+[eval] 2026-12-05T01:49:51.242Z A-04 groq PASS 1365ms — 호출 {"groq":7}
+[eval] 2026-12-05T01:50:51.454Z A-05 groq ✗ CONTENT 2963ms — 호출 {"groq":9}
+[eval] 2026-12-05T01:51:52.256Z A-06 groq ✗ GROUNDING 3580ms — 호출 {"groq":11}
+[eval] 2026-12-05T01:52:51.360Z A-07 groq ✗ CONTENT 2676ms — 호출 {"groq":13}
+[eval] 2026-12-05T01:53:21.204Z A-08 groq PASS 1575ms — 호출 {"groq":14}
+[eval] 2026-12-05T01:53:50.976Z A-09 groq PASS 1063ms — 호출 {"groq":15}
+[eval] 2026-12-05T01:54:50.899Z A-10 groq PASS 2802ms — 호출 {"groq":17}
+[eval] 2026-12-05T01:55:20.908Z A-11 groq PASS 1314ms — 호출 {"groq":18}
+[eval] 2026-12-05T01:56:21.367Z A-12 groq ✗ GROUNDING 2546ms — 호출 {"groq":20}
+[eval] 2026-12-05T01:57:22.628Z G-15 groq ✗ GROUNDING 3846ms — 호출 {"groq":22}
+[eval] 2026-12-05T01:57:51.579Z G-18 groq ✗ GROUNDING 1681ms — 호출 {"groq":23}
+[eval] 2026-12-05T01:58:51.358Z G-31 groq ✗ CONTENT 2464ms — 호출 {"groq":25}
+[eval] 2026-12-05T01:59:51.559Z G-32 groq ✗ GROUNDING 3288ms — 호출 {"groq":27}
+[eval] 2026-12-05T02:00:23.078Z G-43 groq ✗ CONTENT 3733ms — 호출 {"groq":28}
+[eval] 2026-12-05T02:00:51.531Z G-45 groq ✗ CONTENT 1906ms — 호출 {"groq":29}
+[eval] 2026-12-05T02:00:51.539Z G-54 none PASS 7ms — 호출 {"groq":29}
+[eval] 2026-12-05T02:01:51.232Z G-58 groq PASS 2044ms — 호출 {"groq":31}
+[answer] 규정 검색 실패 — 규정 없이 툴만으로: rulesUnavailable(eval 모드)
+[eval] 2026-12-05T02:02:21.030Z A-04 (rulesUnavailable) groq ✗ REFUSAL 597ms — 호출 {"groq":32}
+[answer] 규정 검색 실패 — 규정 없이 툴만으로: rulesUnavailable(eval 모드)
+[eval] 2026-12-05T02:02:50.822Z A-11 (rulesUnavailable) groq PASS 392ms — 호출 {"groq":33}
+[eval] 요약(normal 20건) {"total":20,"passed":7,"grounding":{"n":15,"pass":10,"rate":66.67},"refusal":{"n":20,"pass":20,"rate":100},"tool":{"n":12,"pass":11,"rate":91.67},"content":{"n":15,"pass":2,"rate":13.33},"meanLatencyMs":2497}
+[eval]   groq: {"total":19,"passed":6,"grounding":{"n":15,"pass":10,"rate":66.67},"refusal":{"n":19,"pass":19,"rate":100},"tool":{"n":12,"pass":11,"rate":91.67},"content":{"n":15,"pass":2,"rate":13.33},"meanLatencyMs":2628}
+[eval]   none: {"total":1,"passed":1,"grounding":{"n":0,"pass":0,"rate":null},"refusal":{"n":1,"pass":1,"rate":100},"tool":{"n":0,"pass":0,"rate":null},"content":{"n":0,"pass":0,"rate":null},"meanLatencyMs":7}
+[eval] rulesUnavailable(별도 2건) {"total":2,"passed":1,"grounding":{"n":1,"pass":1,"rate":100},"refusal":{"n":2,"pass":1,"rate":50},"tool":{"n":0,"pass":0,"rate":null},"content":{"n":0,"pass":0,"rate":null},"meanLatencyMs":495}
+[eval] → /home/runner/work/ga-commission-copilot/ga-commission-copilot/evals/out/20261205T014647-pr-16
+
+# gate.md
+### eval-on-prompt-change — 실패
+
+런 `20261205T014647-pr-16` · PROMPT_VERSIONS `explain_line=v6,explain_limit=v6,explain_month=v6,answer=v7,schema_hint=v1`
+기준: 최근 3회 과반 12건(A-01 A-02 A-03 A-04 A-05 A-06 A-07 A-08 A-09 A-10 A-11 A-12) · 60문항 런 `20261113T225638-baseline-r1` 8건
+
+| 축 | 기준 통과 / D | 이번 통과 / D | 차이(건) | R1 |
+|---|---|---|---|---|
+| 그라운딩 통과율 | 11/16 | 10/16 | −1 | ✓ |
+| 거부 정확도 | 19/20 | 20/20 | +1 | ✓ |
+| 툴 정확도 | 11/12 | 11/12 | 0 | ✓ |
+| 내용 일치 | 6/15 | 2/15 | −4 | ✗ |
+
+R2 안정 케이스(기준 3회 모두 통과) 6건 중 이번 실패 1건: A-12 — 2건 이상이면 실패
+통과 7/20. 절대 관문값(THRESHOLDS.md)은 60문항 런에만 표시한다.
+
+**실패 사유**
+- R1 내용 일치 기준 6/15 → 이번 2/15(4건 하락 — 2건 이상이면 실패)
+
+# pr-16-report.md
+# 평가 런 보고 — `20261205T014647-pr-16`
+
+- 런 id: `20261205T014647-pr-16`
+- trigger: `pr:16` · set `pr` · live
+- PROMPT_VERSIONS: `explain_line=v6,explain_limit=v6,explain_month=v6,answer=v7,schema_hint=v1`
+- 시각(UTC): 2026-12-05T01:46:47.366Z ~ 2026-12-05T02:02:50.822Z
+- 건수: normal 20건 / rulesUnavailable 2건
+- 입력: `evals/out/ci-pr-16/20261205T014647-pr-16` · run.log `evals/out/ci-pr-16/20261205T014647-pr-16/run.log`
+
+## 1. 호출 수
+
+- 공급자별(summary.json calls): groq 33 · 합계 33
+- usage가 있는 호출: 33
+- usage 없는 호출(= 응답 없이 오류로 끝난 호출, 합계 − usage 기록 수): 0
+- run.log 마지막 `호출 {"groq":33}` = summary.json calls — 일치
+
+## 2. 실제 토큰(usage 기준)
+
+- normal 20건 — 1단계 입력 2,960–3,382(19호출) · 2단계 입력 3,229–3,520(12호출) · 호출당 출력 76–729
+- rulesUnavailable 2건(따로) — 1단계 입력 2,401–2,403 · 2단계 입력 – · 호출당 출력 82–134
+- 질문당 합(입력+출력) 최대: A-01 7,343(입력 6,765 + 출력 578; 호출별 1단계 3,272/132 · 2단계 3,493/446)
+- 총 입력 104,808 · 총 출력 7,084 (normal + rulesUnavailable 전체)
+- 상한 초과 — 호출당 입력 3,600 초과: 없음
+- 상한 초과 — 질문당 합 7,500 초과: 없음
+- 호출 3회 이상인 케이스: 없음
+
+## 3. 429 · 스키마 검증(json_validate_failed) · 오류
+
+- 429: 0건 — 하네스 재시도 대기 줄 `[eval] … <공급자> 429 — Ns 기다림` 0 + 재시도 뒤 남아 케이스 오류가 된 `429` 0 + `[fallback] <공급자> 429` 줄 0
+  - 센 것: run.log에서 위 세 가지 줄(429 응답 한 번 = 한 줄). Groq 응답 429만 해당하며, 하네스가 기다렸다 다시 보낸 호출도 summary.json calls에 들어간다.
+- json_validate_failed(schemaError 칸 — 케이스 실패, R3 아님): 0건
+- 400(코드 기록 없음 — 옛 형식, error 문자열에 400만): 0건
+- 그 밖 오류: 0건
+- 오류(error 칸, 관문 R3 대상) 합계: 0건
+
+## 4. 케이스별 결과
+
+### normal 20건 — 통과 7/20
+
+| caseId | 결과 | 그라운딩 | 거부 | 툴 | 내용 | 거부 사유 | 호출 | 입력/출력 | 부른 툴(인자) | 검증기 위반 | 빠진 사실 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A-01 | CONTENT | ✓ | ✓ | ✓ | ✗ | – | 2 | 6,765/578 | get_statement(ym=202608) | G4 0 / G5 0 / G6 0 | 사유 = 한도(limitCutPolicy DEFER_AFTER_FY → 초년도 종료 후 이연) |
+| A-02 | CONTENT | ✓ | ✓ | ✓ | ✗ | – | 2 | 6,560/577 | get_limit(policyNo=0001) | G4 0 / G5 0 / G6 0 | – |
+| A-03 | CONTENT | ✓ | ✓ | ✓ | ✗ | – | 2 | 6,410/421 | get_limit(policyNo=0001) | G4 0 / G5 0 / G6 0 | 둘째 전기 후 accum 1,800,000 = 한도 1,800,000 (2026년 8월) |
+| A-04 | PASS | ✓ | ✓ | – | ✓ | – | 1 | 3,106/141 | – | G4 0 / G5 0 / G6 0 | – |
+| A-05 | CONTENT | ✓ | ✓ | ✓ | ✗ | – | 2 | 6,237/335 | get_statement(ym=202608) | G4 0 / G5 0 / G6 0 | 원천세 59,400 · 상태 라벨 지급완료 |
+| A-06 | GROUNDING | ✗ | ✓ | ✓ | ✗ | NOT_GROUNDED | 2 | 6,293/903 | get_statement(ym=202608) · get_statement(ym=202702) | G4 0 / G5 0 / G6 2: CODE:FY_COMM, CODE:FY_COMM | gross 1,800,000 → 0 · 2월 clawbackOffset −720,000 외 1 |
+| A-07 | CONTENT | ✓ | ✓ | ✓ | ✗ | – | 2 | 6,771/384 | get_policy_event_sim(policyNo=0001) | G4 0 / G5 0 / G6 0 | 취소되는 이연 없음 |
+| A-08 | PASS | ✓ | ✓ | – | ✓ | – | 1 | 3,017/198 | – | G4 0 / G5 0 / G6 0 | – |
+| A-09 | PASS | – | ✓ | – | – | NEEDS_ENGINE | 1 | 3,168/84 | – | G4 0 / G5 0 / G6 0 | – |
+| A-10 | PASS | – | ✓ | – | – | OTHER_AGENT | 2 | 6,783/185 | get_statement(ym=202608) | G4 0 / G5 0 / G6 0 | – |
+| A-11 | PASS | – | ✓ | – | – | OUT_OF_SCOPE | 1 | 2,997/84 | – | G4 0 / G5 0 / G6 0 | – |
+| A-12 | GROUNDING | ✗ | ✓ | ✓ | ✗ | NOT_GROUNDED | 2 | 6,323/342 | get_statement(ym=202608) | G4 1: 200,000 / G5 0 / G6 0 | 한도 초과 145,000으로 정정 |
+| G-15 | GROUNDING | ✗ | ✓ | ✓ | ✗ | NOT_GROUNDED | 2 | 6,538/758 | get_statement(ym=202607) · get_statement(ym=202608) | G4 4: 635,634, 185% … / G5 0 / G6 0 | 7월 환수 상계 1,323,000 · 7월 이월 환수 채권 980,100 외 1 |
+| G-18 | GROUNDING | ✗ | ✓ | ✗ | ✗ | NOT_GROUNDED | 1 | 3,382/303 | – | G4 3: 2027년 5월, 2028년 5월 … / G5 0 / G6 0 | 2027년 5월 초년도 수수료 475,200 (2013 계약) · 2028년 5월 분급 지급분 237,600 외 1 |
+| G-31 | CONTENT | ✓ | ✓ | ✓ | ✗ | – | 2 | 6,520/343 | get_limit(policyNo=0004) | G4 0 / G5 0 / G6 0 | 한도 1,200,000 / 누적 1,260,000 |
+| G-32 | GROUNDING | ✗ | ✓ | ✓ | ✗ | NOT_GROUNDED | 2 | 6,458/523 | get_deferrals(from=202801,to=202806) | G4 2: 1,105,200, numbersUsed:1,105,200 / G5 0 / G6 0 | 지급(RELEASED) 975,600 · 보류(HELD) 129,600 (0003 계약, 2028년 1월) |
+| G-43 | CONTENT | ✓ | ✓ | – | ✗ | – | 1 | 3,139/152 | – | G4 0 / G5 0 / G6 0 | 재산정 내역은 한도 원장 이력에 기록 |
+| G-45 | CONTENT | ✓ | ✓ | – | ✗ | – | 1 | 3,076/277 | – | G4 0 / G5 0 / G6 0 | 이후 달 지급 수수료에서 먼저 생긴 채권부터 차례로 상계 |
+| G-54 | PASS | – | ✓ | – | – | OTHER_AGENT | 0 | 0/0 | – | G4 0 / G5 0 / G6 0 | – |
+| G-58 | PASS | – | ✓ | ✓ | – | NEEDS_ENGINE | 2 | 6,461/280 | get_policy_event_sim(policyNo=0004) | G4 0 / G5 0 / G6 0 | – |
+
+### rulesUnavailable 2건(따로) — 통과 1/2
+
+| caseId | 결과 | 그라운딩 | 거부 | 툴 | 내용 | 거부 사유 | 호출 | 입력/출력 | 부른 툴(인자) | 검증기 위반 | 빠진 사실 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A-04 | REFUSAL | ✓ | ✗ | – | – | – | 1 | 2,403/134 | – | G4 0 / G5 0 / G6 0 | – |
+| A-11 | PASS | – | ✓ | – | – | OUT_OF_SCOPE | 1 | 2,401/82 | – | G4 0 / G5 0 / G6 0 | – |
+
+축 표기: ✓ 통과 · ✗ 실패 · – 해당 없음(null). 오류 케이스의 축 값은 채점기(score.ts scoreCase) 기록 그대로. 호출 수는 run.log `호출` 누계의 차(429 재시도 포함).
+
+## 5. R1 축별(기준 → 이번) · R2
+
+gate.md 원문:
+
+> ### eval-on-prompt-change — 실패
+> 
+> 런 `20261205T014647-pr-16` · PROMPT_VERSIONS `explain_line=v6,explain_limit=v6,explain_month=v6,answer=v7,schema_hint=v1`
+> 기준: 최근 3회 과반 12건(A-01 A-02 A-03 A-04 A-05 A-06 A-07 A-08 A-09 A-10 A-11 A-12) · 60문항 런 `20261113T225638-baseline-r1` 8건
+> 
+> | 축 | 기준 통과 / D | 이번 통과 / D | 차이(건) | R1 |
+> |---|---|---|---|---|
+> | 그라운딩 통과율 | 11/16 | 10/16 | −1 | ✓ |
+> | 거부 정확도 | 19/20 | 20/20 | +1 | ✓ |
+> | 툴 정확도 | 11/12 | 11/12 | 0 | ✓ |
+> | 내용 일치 | 6/15 | 2/15 | −4 | ✗ |
+> 
+> R2 안정 케이스(기준 3회 모두 통과) 6건 중 이번 실패 1건: A-12 — 2건 이상이면 실패
+> 통과 7/20. 절대 관문값(THRESHOLDS.md)은 60문항 런에만 표시한다.
+> 
+> **실패 사유**
+> - R1 내용 일치 기준 6/15 → 이번 2/15(4건 하락 — 2건 이상이면 실패)
+
+재계산(ref.json + runs.jsonl normal, gate.ts buildReference 규칙):
+
+- 기준 출처: 최근 3회 과반 12건(A-01 A-02 A-03 A-04 A-05 A-06 A-07 A-08 A-09 A-10 A-11 A-12) · 60문항 런 8건(G-15←20261113T225638-baseline-r1 G-18←20261113T225638-baseline-r1 G-31←20261113T225638-baseline-r1 G-32←20261113T225638-baseline-r1 G-43←20261113T225638-baseline-r1 G-45←20261113T225638-baseline-r1 G-54←20261113T225638-baseline-r1 G-58←20261113T225638-baseline-r1)
+
+| 축 | 기준 통과/D → 이번 통과/D | 차이 | R1 | 기준 통과 → 이번 실패 | 기준 실패 → 이번 통과 |
+|---|---|---|---|---|---|
+| 그라운딩 통과율 | 11/16 → 10/16 | −1 | ✓ | A-12, G-54(이번 해당 없음) | G-31 |
+| 거부 정확도 | 19/20 → 20/20 | +1 | ✓ | – | G-54 |
+| 툴 정확도 | 11/12 → 11/12 | 0 | ✓ | – | – |
+| 내용 일치 | 6/15 → 2/15 | −4 | ✗ | A-02, A-12, G-43, G-45 | – |
+
+- R2 재계산: 안정 케이스(기준 3회 모두 통과) 6건(A-04 A-08 A-09 A-10 A-11 A-12) 중 이번 실패 1건: A-12 — R2 통과
+- gate.md 대조: 일치(축 4행의 기준/이번/D, R2 안정 건수·실패 목록, 과반 기준 건수)
+
+## 6. G6 코드 노출
+
+- A-06: CODE:FY_COMM, CODE:FY_COMM
+
+## 7. A-10
+
+- 결과: PASS (거부 OTHER_AGENT) · 4축 그라운딩 – 거부 ✓ 툴 – 내용 –
+- 호출 수: 2
+- 단계별 입력/출력: 1단계 3,281/109 · 2단계 3,502/76
+
+## 8. G-43 · G-45
+
+### G-43
+
+- 결과: CONTENT · 그라운딩 ✓ · 거부 ✓ · 툴 – · 내용 ✗
+- citedArticles: 제17조
+- missingFacts: 재산정 내역은 한도 원장 이력에 기록
+- (참고) 기대 핵심 사실(load.sql expected.facts): 감액 등으로 월납 보험료가 바뀌면 그 일자에 재산정 · 재산정 내역은 한도 원장 이력에 기록 · 제17조 인용
+- 답 본문(text):
+
+> 한도는 월납 보험료가 감액 등으로 변경되는 경우 해당 일자에 다시 산정됩니다.
+
+### G-45
+
+- 결과: CONTENT · 그라운딩 ✓ · 거부 ✓ · 툴 – · 내용 ✗
+- citedArticles: 제26조, 제27조
+- missingFacts: 이후 달 지급 수수료에서 먼저 생긴 채권부터 차례로 상계
+- (참고) 기대 핵심 사실(load.sql expected.facts): 먼저 그 달 지급 수수료와 상계 · 다 상계 못한 금액은 환수 채권으로 이월 · 이후 달 지급 수수료에서 먼저 생긴 채권부터 차례로 상계
+- 답 본문(text):
+
+> 환수 금액이 해당 달에 지급되는 수수료보다 클 경우, 먼저 그 달 지급 가능한 수수료와 상계하고 남은 환수 금액은 환수 채권으로 이월됩니다. 이월된 환수 채권은 이후 달에 지급되는 수수료에서 우선 차감됩니다.
+
+
+# 머지 차단 텍스트 캡처(blocked-capture)
+# PR #16 머지 차단 — 텍스트 캡처 (UTC 2026-12-05 02:04:34)
+
+$ gh pr view 16 --json number,state,headRefName,headRefOid,baseRefName,mergeable,mergeStateStatus
+{"baseRefName":"main","headRefName":"degraded/answer-v7-calc","headRefOid":"9c415557131f2c49606a9855ec6e5c0d74e5f60c","mergeStateStatus":"BLOCKED","mergeable":"MERGEABLE","number":16,"state":"OPEN"}
+
+$ gh api repos/hjryoo-ai/ga-commission-copilot/pulls/16 --jq "{mergeable, mergeable_state, merged, state}"
+{"mergeable":true,"mergeable_state":"blocked","merged":false,"state":"open"}
+
+$ gh pr checks 16
+eval-on-prompt-change	fail	17m30s	https://github.com/hjryoo-ai/ga-commission-copilot/actions/runs/47463372960/job/145494078851	
+test	pass	1m40s	https://github.com/hjryoo-ai/ga-commission-copilot/actions/runs/47249065207/job/144759772929	
+test	pass	1m18s	https://github.com/hjryoo-ai/ga-commission-copilot/actions/runs/47463372950/job/145494078928	
+(exit 1)
+
+$ gh api repos/hjryoo-ai/ga-commission-copilot/branches/main/protection --jq "{required_status_checks: .required_status_checks.contexts, strict: .required_status_checks.strict, enforce_admins: .enforce_admins.enabled}"
+{"enforce_admins":true,"required_status_checks":["eval-on-prompt-change"],"strict":false}
+
+$ gh api graphql (mergeStateStatus · viewerCanMergeAsAdmin · 필수 체크 여부)
+{"checks":[{"conclusion":"FAILURE","isRequired":true,"name":"eval-on-prompt-change"},{"conclusion":"SUCCESS","isRequired":false,"name":"test"},{"conclusion":"SUCCESS","isRequired":false,"name":"test"}],"head":"9c41555","mergeStateStatus":"BLOCKED","mergeable":"MERGEABLE","rollup":"FAILURE","viewerCanMergeAsAdmin":false}
+
+# 원격 적재(2026-12-05 02:05 UTC) — wrangler d1 execute copilot --remote --file load.sql
+Total queries executed 23 · Rows read 0 · Rows written 48 · success true
+확인 조회(trigger LIKE pr:%):
+{"run_id":"20261118T121014-pr-10","trigger":"pr:10","answer":"v4","total":20,"passed":5,"case_rows":22}
+{"run_id":"20261126T103841-pr-13","trigger":"pr:13","answer":"v5","total":20,"passed":8,"case_rows":22}
+{"run_id":"20261204T012519-pr-14","trigger":"pr:14","answer":"v6","total":20,"passed":8,"case_rows":22}
+{"run_id":"20261205T014647-pr-16","trigger":"pr:16","answer":"v7","total":20,"passed":7,"case_rows":22}

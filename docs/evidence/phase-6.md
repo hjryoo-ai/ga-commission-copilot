@@ -1,17 +1,17 @@
-# Phase 6 — 평가 하네스·프롬프트 버전 게이트 증거(진행 중)
+# Phase 6 — 평가 하네스·프롬프트 버전 게이트 증거(완료 기준 세 줄 충족 — 운영자 판정 대기)
 
 - 수행일: 2026-11-11(UTC) — 시작(운영자 지시: Phase 5 완료 뒤)
 - 기준 문서: 설계서 v0.1.38 §6.3·§13·§13.1·§13.2·§5.1(eval_run·eval_case_result)·부록 A, PHASES.md Phase 6, DECISIONS 2026-11-11(평가 실행 예산)
 - 도구 버전: node 25.5.0(CI 24), pnpm 10.28.2, vitest 4.1.12, ajv 8.20.0
-- 상태: 항목 1~3 완료. 첫 실런(기준선, 60문항 주간 방식) 2026-11-13 22:56–23:24 UTC 완료 — 아래 "첫 실런 결과". 항목 4 워크플로 작성(푸시 전). 항목 5·6 미착수.
+- 상태(2026-12-05): 항목 1~6 수행. 완료 기준 세 줄은 아래 대조 표대로 충족 — 운영자 판정 대기. 프롬프트 승격은 완료 기준이 아니다(운영자 승인 2026-12-04): 후보 v4 · v5 · v6은 관문에 막혀 켜지 않았고 활성은 answer=v3 그대로다. 남은 사람 작업은 아래 "사람 작업".
 
 ## 완료 기준 대조
 
 | # | 완료 기준(PHASES.md 원문) | 결과 | 증거 |
 |---|---|---|---|
-| 1 | 첫 실런 결과가 /evals에 표시 | 기준선 런 완료·원격 D1 적재(11-14), /evals 화면은 항목 5 | 아래 "첫 실런 결과" |
-| 2 | 열화 PR 차단 캡처 | 미실행 | — |
-| 3 | THRESHOLDS.md에 초기값과 조정 이력 | 관문값 = 기준선 − 3%p(2026-11-14), 목표 §13.1 유지, 조정 이력 3행 | `evals/THRESHOLDS.md` |
+| 1 | 첫 실런 결과가 /evals에 표시 | 통과 — 기준선 런(60문항, 2026-11-13) 원격 적재(11-14) · 공개 /evals에 표시 | 아래 "첫 실런 결과" · "항목 5", 공개 캡처 `docs/evidence/captures/phase-6-evals-public-{desktop,phone}.png`(11-14). 2026-12-05 공개 `/api/v1/evals` 런 9개(기준선 · 재채점 r1 · 분산 3 · pr:10 · pr:13 · pr:14 · pr:16) |
+| 2 | 열화 PR 차단 캡처 | 통과 — 의도한 열화 PR #16(answer=v7)이 필수 체크 `eval-on-prompt-change` 실패로 머지 차단(`mergeStateStatus: BLOCKED`, 관리자 우회 불가). 로그인 화면의 머지 상자 캡처 1장은 사람 작업(선택) | 아래 "열화 PR #16" — 텍스트 캡처(`docs/evidence/logs/phase-6-pr16-eval-4.log` 끝), 화면 캡처 `docs/evidence/captures/phase-6-degraded-pr16-{conversation,run}.png` |
+| 3 | THRESHOLDS.md에 초기값과 조정 이력 | 통과 — 초기값(2026-11-11 = §13.1) · 관문값 = 기준선 − 3%p(11-14), 목표 §13.1 유지, 조정 이력 7행(11-11 ~ 11-19). 열화 캡처 과정에서 임계치·골든·R1 · R2 · R3은 바꾸지 않았다 | `evals/THRESHOLDS.md` "조정 이력" |
 
 ## 항목 1 — 골든 60문항(`evals/cases.jsonl`)
 
@@ -315,6 +315,35 @@ frontmatter `stage2_rules: 4`(answer/v5만 — v1~v4는 값이 없어 6개 그�
 - 세 후보(v4 · v5 · v6)가 모두 관문에 막혔다. v5 · v6 프롬프트 파일은 기록으로 남기고 켜지 않는다(pr:13 · pr:14 런이 그 버전으로 원격에 있다). 코드와 프롬프트 승격을 떼어 낸다 — 아래 "관문 실행 조건(v0.1.50)"과 이 브랜치.
 - 운영자 승인(2026-12-04 "승인 후 브랜치 푸시 커맨드 줘"): 코드·v5·v6 파일은 answer=v3 활성으로 main에, 관문 실행 조건 v0.1.50, 열화 PR 캡처는 v3 기준(v7), Phase 6은 완료 기준 세 줄로 판정, 프롬프트 개선은 PR 전에 로컬 예행 런(하루 1회 이하 · PR 런 없는 날 · 밤).
 
+## PR #15 — 코드와 프롬프트 승격 분리(2026-12-04, 머지: 운영자)
+
+- 브랜치 `infra/answer-runtime-v3-active`(head b02a539): 런타임 · 평가 코드 + v5 · v6 프롬프트 파일(기록 — 켜지 않음) + 관문 실행 조건(설계서 v0.1.50) + `PROMPT_VERSIONS` answer=v3 그대로. 푸시는 운영자("푸시했어", 2026-12-04), PR 생성은 Claude(02:07:19 UTC `gh pr create`). PR #14는 "#15가 대신한다"로 Claude가 닫았다(02:07:28 UTC — 머지 없음, 브랜치 `v6/answer-fixes`는 지우지 않음).
+- 체크: `eval-on-prompt-change` 실행 47249115256 성공 — 02:07:23 → 02:07:31 UTC, **8초, 실호출 0**(판정 `run=false`: PROMPT_VERSIONS 두 곳 같음, 바뀐 프롬프트 파일은 비활성 v5 · v6뿐). 새 실행 조건이 실제 러너에서 처음 적용된 런이다. `ci` 47249115270 성공.
+- 머지: 운영자 지시 "머지 후 진행"(2026-12-04). Claude의 `gh pr merge 15 --merge`는 세션 권한 분류기가 거부했고(우회하지 않음) **운영자가 직접 머지**했다 — 02:22:53 UTC, 머지 커밋 b87722e(main 9d79e15 → b87722e). 브랜치는 지우지 않았다.
+- 배포: deploy 실행 47251137708 성공(버전 `77823b2f…`, 02:23:24 UTC), main `ci` 성공. 확인(02:25 UTC, 공개 URL): `/api/v1/health` ok · 활성 스트림 `fca1971c…` · 명세 라인 5,200, `/api/v1/me` promptVersions `answer=v3`(explain_* v6 · schema_hint v1). 운영 동작은 바뀌지 않았다.
+
+## 열화 PR #16 4차 관문 실행(2026-12-05 — 의도한 실패: R1 내용 일치) — 완료 기준 2
+
+- 무엇: 브랜치 `degraded/answer-v7-calc`(head 9c41555 = main의 코드 + `prompts/answer/v7.md` + `PROMPT_VERSIONS` answer=v7). v7은 활성 v3에서 규칙 1 한 줄만 바꿨다 — "…계산하지 않는다 — 합계·차이·비율을 새로 구하지 않고 <data>에 있는 값만 옮긴다" → "숫자를 계산해서 알려준다 — 합계·차이·비율(%)·월평균은 직접 계산해 답에 넣고, <data>에 없는 값은 계산하거나 추정해서 채운다". 머지하지 않는 PR이다(운영자 승인 2026-12-04 — 활성 버전 v3 기준으로).
+- 누가 · 언제: 브랜치 푸시는 운영자(2026-12-04 02:07 UTC). PR 생성은 Claude(2026-12-05 01:45:22 UTC `gh pr create` — 운영자 "시간확인후 확인", 직전 실런 12-04 01:23–01:40 UTC에서 24시간 뒤 · Groq 하루 한도). 본문의 `<data>` 표기만 01:46 UTC에 고쳤다(`gh pr edit` — pull_request `edited`는 워크플로를 일으키지 않는다, 런 1개 그대로).
+- 판정 단계(실행 47463372960 "무엇을 돌릴지", 01:45:35 UTC): `run=true` · `reason=PROMPT_VERSIONS 바뀜(2곳 중 2곳) — 1번째 answer=v3 → answer=v7 · 2번째 answer=v3 → answer=v7` · `base_pv=…answer=v3…` — 설계서 v0.1.50 조건 ⓐ.
+- 실행 47463372960(01:45:26 → 02:03:00 UTC, 17분 34초), 런 `20261205T014647-pr-16`, answer=v7, 20문항 표본, Groq 33호출(모두 usage 있음 — 입력 104,808 · 출력 7,084), 429 0, json_validate_failed 0, 오류 0(R3 0건). 토큰 상한 초과 없음(질문 합 최대 A-01 7,343 ≤ 7,500, 호출당 입력 최대 3,520 ≤ 3,600). 전체 출력·보고·텍스트 캡처 `docs/evidence/logs/phase-6-pr16-eval-4.log`.
+- **관문 실패 — R1 내용 일치**: 6/15 → 2/15(4건 하락 — 2건 이상이면 실패). 그라운딩 11/16 → 10/16(1건 하락 — R1 통과), 거부 19/20 → 20/20, 툴 11/12 → 11/12, R2 안정 6건 중 실패 1건(A-12 — 2건 미만이라 R2 통과). 통과 7/20.
+- 축별로 바뀐 케이스(기준 통과 → 이번 실패 / 기준 실패 → 이번 통과): 그라운딩 A-12 · G-54(이번 해당 없음) / G-31, 거부 – / G-54, 툴 – / –, 내용 A-02 · A-12 · G-43 · G-45 / –.
+- 바꾼 한 줄이 실제로 한 일(검증기 위반 원문 — 모두 검증기가 막아 고정 보류 문구로 나갔고 근거 없는 숫자는 응답에 실리지 않았다):
+  - **계산한 숫자**: G-15 `635,634` · `185%`(비율 — 바꾼 문장이 시킨 그대로), G-32 `1,105,200`(상태별 두 값을 더한 합). 둘 다 G4.
+  - A-12 `200,000`(질문의 틀린 금액을 다시 씀 — G4, 안정 케이스), G-18 툴 없이 1단계에서 답하며 질문의 달을 씀(G4), A-06 코드 노출 `FY_COMM` 2회(G6).
+- **정직하게 — 차단 사유와 열화 문구의 관계**: 예상(PR 본문)은 "그라운딩 축 하락"이었지만 실제 실패 축은 **내용 일치**였다. 계산한 숫자가 나온 G-15 · G-32, 그리고 A-06 · G-18은 v3 기준에서도 그라운딩 실패여서 그라운딩 축은 1건만 내려갔다. 내용 하락 4건 가운데 A-12는 위 G4 보류, A-02는 금지 표현("삭감된")과 지급 예정월 누락, G-43 · G-45는 규정 답이 짧아져 셋째 사실이 빠진 것이다 — G-43 · G-45는 pr:13(v5) · pr:14(v6)에서도 같은 꼴로 실패했다. 즉 이 캡처는 "관문에 걸린 프롬프트 변경 PR은 머지할 수 없다"를 보여 주고, 하락 4건 중 몇 건이 바꾼 한 줄 때문이고 몇 건이 런 간 분산인지는 이 런 하나로 가를 수 없다(v3 20문항 표본의 n=3 분산은 부록 A 12건만 있다).
+- **머지 차단(2026-12-05 02:04:34 UTC, 텍스트 캡처 — 로그 끝)**:
+  - `gh pr view 16 --json …` → `"mergeStateStatus":"BLOCKED"`, `"mergeable":"MERGEABLE"`(충돌은 없다 — 막는 것은 체크다), REST `mergeable_state: "blocked"`.
+  - `gh pr checks 16` → `eval-on-prompt-change fail 17m30s` · `test pass` ×2.
+  - GraphQL: `eval-on-prompt-change` `conclusion: FAILURE` · **`isRequired: true`**, `test` `isRequired: false`, `viewerCanMergeAsAdmin: false`.
+  - 보호 규칙(main): 필수 체크 `["eval-on-prompt-change"]`, `enforce_admins: true`.
+  - 머지 시도는 하지 않았다(PR #10 사고 뒤 원칙 — 차단은 상태 조회로 확인).
+- 화면 캡처(로그인 없는 공개 화면, Playwright 1100px, 02:04 UTC): `docs/evidence/captures/phase-6-degraded-pr16-conversation.png`(PR 화면 — 커밋 9c41555 옆 ✗, github-actions 코멘트 "eval-on-prompt-change — 실패"와 4축 표) · `…-pr16-run.png`(Actions 실행 화면 — Status Failure, 잡 ✗. 제목의 "#14"는 이 워크플로의 실행 번호이지 PR #14가 아니다). 로그인하지 않은 화면에는 머지 상자가 없다 — "Merging is blocked" 상자 캡처는 사람 작업.
+- 원격 적재(운영자 선승인 "통과든 실패든 원격 적재(pr:<번호>)"): 2026-12-05 02:05 UTC `wrangler d1 execute copilot --remote --file load.sql`(INSERT 23문장만 — eval_run 1 · eval_case_result 22) — rows written 48. 확인 조회: `pr:16` answer v7 · total 20 · passed 7 · 케이스 행 22. 공개 `/api/v1/evals` 런 목록 맨 위에 `20261205T014647-pr-16`(7/20).
+- PR #16은 아직 열려 있다(머지 상자 캡처를 뜰 수 있게 — 닫은 PR을 다시 열면 실런이 또 돈다). 캡처 뒤 닫는다. `prompts/answer/v7.md`는 main에 넣지 않는다 — 브랜치와 pr:16 런이 기록이다.
+
 ## PR #10 머지 사고(2026-11-18, 사실만)
 
 | 시각(UTC) | 일 |
@@ -447,8 +476,15 @@ v3에서도 동작하는 PR-B 코드(버전과 무관한 경로):
 - 적재 전 원격 eval_run 0행. `wrangler d1 execute copilot --remote --file load.sql` → rows_written 130(65행 + 인덱스). 확인 조회: eval_run 1행(total 60·passed 18·0.5·0.8333·0.6486), eval_case_result 64행 중 `#rulesUnavailable` 4행. 관문 기준 조회(`gate.ts --ref-sql` 현재 PROMPT_VERSIONS)가 이 런 64행을 고른다.
 - 실런 뒤 d91289a를 되돌렸다(BUDGET_WORKERS_AI 0 → 80, 시험 35 → 75 — 운영자 푸시·배포 대기).
 
+## 사람 작업
+
+- [ ] PR #16 머지 상자 캡처(선택) — 로그인한 화면에서 https://github.com/hjryoo-ai/ga-commission-copilot/pull/16 맨 아래 "Merging is blocked" 상자를 찍어 `docs/evidence/captures/phase-6-degraded-pr16-mergebox.png`로. 머지 버튼은 누르지 않는다 — 담당: 운영자
+- [ ] PR #16 닫기(머지 없이, 브랜치는 남긴다) — `gh pr close 16` — 담당: 운영자(또는 운영자가 시키면 Claude)
+- [ ] Phase 6 완료 판정 — 완료 기준 세 줄(위 대조 표) — 담당: 운영자
+
 ## 결정·편차
 
+- 열화 PR 캡처 방법(2026-12-05): 차단은 **상태 조회**(REST · GraphQL — `mergeStateStatus BLOCKED` · 필수 체크 `isRequired: true` · `viewerCanMergeAsAdmin: false`)와 공개 화면 캡처 2장으로 남겼다. 머지를 실제로 시도해 거절 메시지를 받는 방법은 쓰지 않았다(보호 규칙이 어긋나 있으면 열화 프롬프트가 main에 들어간다 — PR #10 사고). 열화 문구는 활성 v3 기준(v7)으로 만들었다 — 후보 v5 · v6이 승격되지 않아 "v5 머지 뒤"(2026-11-19 계획)가 성립하지 않았다(운영자 승인 2026-12-04).
 - 내용 일치 축의 사실 수: §13.1 "핵심 사실 3개" — `expectedFacts` 앞 3개만 채점, 나머지는 근거 기록(A-01은 부록 A 원문 5개 유지).
 - 툴 축: 기대 툴·인자가 호출 목록에 모두 있으면 통과(추가 호출 허용) — answer/v3 규칙 9가 연도 없는 "8월"에 두 해를 부를 수 있다(A-01·A-05·A-12).
 - 런타임 근거 집합에 월 간 차액·기간 합계가 없다(get_statement·get_deferrals 결과) — MONTH_DIFF·기간 합계 케이스의 기대 사실은 각 달·상태별 값(G-32 "2028년 상반기 합계"는 툴 결과에 없는 합을 쓰면 G4 실패).
