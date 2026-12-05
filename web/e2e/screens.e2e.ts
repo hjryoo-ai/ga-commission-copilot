@@ -1,9 +1,12 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 // PHASES Phase 2 항목 6: 데모 설계사 3명 × 화면 1~3(설계사 선택 · 월별 명세(+라인 상세) · 한도 현황(+상세)).
 // PHASES Phase 3 항목 5: 설명 블록 · 근거 보기(인용 필드 하이라이트) · 검증 배지(로컬 D1에 VCR 16건 설명을 적재한 상태).
-// 캡처는 docs/evidence/captures/phase-2-*.png·phase-3-*.png(증거 문서).
+// 캡처는 docs/evidence/captures/phase-2-*.png·phase-3-*.png(증거 문서). E2E_CAPTURE=1일 때만 쓴다 — 평소 실행·CI는 옛 Phase 증거 캡처를 덮어쓰지 않는다(helpers.ts shot과 같은 방식).
 const CAPTURES = "../docs/evidence/captures";
+async function capture(page: Page, name: string): Promise<void> {
+  if (process.env.E2E_CAPTURE === "1") await page.screenshot({ path: `${CAPTURES}/${name}`, fullPage: true });
+}
 
 for (const n of [1, 2, 3] as const) {
   test(`데모 설계사 ${n}: 선택 → 명세 → 라인 상세 → 한도 → 한도 상세`, async ({ page }) => {
@@ -12,7 +15,7 @@ for (const n of [1, 2, 3] as const) {
     await expect(page.getByRole("heading", { name: "데모 설계사 선택" })).toBeVisible();
     await expect(page.locator("[data-testid^=demo-agent-]")).toHaveCount(3);
     await expect(page.getByTestId("chip-data")).toHaveText(/^기준 데이터 \d{2}-\d{2} 생성$/);
-    if (n === 1) await page.screenshot({ path: `${CAPTURES}/phase-2-screen1-select.png`, fullPage: true });
+    if (n === 1) await capture(page, `phase-2-screen1-select.png`);
     await page.getByTestId(`demo-agent-${n}`).click();
 
     // 화면 2: 마지막 달 명세
@@ -23,7 +26,7 @@ for (const n of [1, 2, 3] as const) {
     await expect(card.locator(".tag").first()).toHaveText(/^(예상|확정|확정\(세후 예상\)|지급완료)$/);
     await expect(page.getByTestId("lines").getByTestId("line-link").first()).toBeVisible();
     await expect(page.locator("footer")).toHaveText("가상 데모 데이터 · 설계사 참고용 · 비확정 · 고객 제시 불가");
-    await page.screenshot({ path: `${CAPTURES}/phase-2-demo${n}-screen2-statement.png`, fullPage: true });
+    await capture(page, `phase-2-demo${n}-screen2-statement.png`);
 
     // 월 바꾸기 → 다른 달 명세
     const select = page.getByTestId("month-select");
@@ -48,7 +51,7 @@ for (const n of [1, 2, 3] as const) {
     const ledgers = page.getByTestId("ledger-card");
     await expect(ledgers.first()).toBeVisible();
     await expect(ledgers.first().getByRole("img")).toHaveAttribute("aria-label", /^소진율 -?\d+\.\d%$/);
-    await page.screenshot({ path: `${CAPTURES}/phase-2-demo${n}-screen3-limits.png`, fullPage: true });
+    await capture(page, `phase-2-demo${n}-screen3-limits.png`);
     await ledgers.first().click();
     await expect(page).toHaveURL(/\/me\/limits\/.+/);
     expect(page.url()).not.toMatch(/POL-\d{4}-\d{4,5}/);
@@ -65,7 +68,7 @@ test("데모 1: A-1 원장 타임라인이 누적 1,800,000원(한도 100%)에 �
   await page.locator('a[href="/me/limits/1"]').click();
   await expect(page.getByTestId("limit-detail")).toContainText("한도 1,800,000원");
   await expect(page.getByTestId("limit-history")).toContainText("누적 1,800,000원");
-  await page.screenshot({ path: "../docs/evidence/captures/phase-2-demo1-a1-ledger.png", fullPage: true });
+  await capture(page, "phase-2-demo1-a1-ledger.png");
 });
 
 test("세션 없이 설계사 화면에 오면 설계사 선택으로(401)", async ({ page }) => {
@@ -87,7 +90,7 @@ test("데모 1: 라인 2 설명 — 검증 통과 배지·고정 문구·근거 
   await e.getByRole("button", { name: "근거 보기" }).click();
   await expect(page.getByTestId("evidence")).toBeVisible();
   expect(await page.locator(".cited").count()).toBeGreaterThan(0);
-  await page.screenshot({ path: `${CAPTURES}/phase-3-demo1-line2-explanation.png`, fullPage: true });
+  await capture(page, `phase-3-demo1-line2-explanation.png`);
 });
 
 test("데모 1: 원장 1 한도 이력 요약(부록 A-02·A-03)과 202702 전월 대비 설명", async ({ page }) => {
@@ -100,11 +103,11 @@ test("데모 1: 원장 1 한도 이력 요약(부록 A-02·A-03)과 202702 전�
   await expect(e).toContainText("1,800,000원");
   await e.getByRole("button", { name: "근거 보기" }).click();
   expect(await page.locator(".cited").count()).toBeGreaterThan(0);
-  await page.screenshot({ path: `${CAPTURES}/phase-3-demo1-ledger1-explanation.png`, fullPage: true });
+  await capture(page, `phase-3-demo1-ledger1-explanation.png`);
   await page.goto("/me/earnings/202702");
   await page.getByText("전월과 달라진 이유").click();
   await expect(page.getByTestId("explanation")).toContainText("검증 통과");
-  await page.screenshot({ path: `${CAPTURES}/phase-3-demo1-202702-diff.png`, fullPage: true });
+  await capture(page, `phase-3-demo1-202702-diff.png`);
 });
 
 test("설명이 없는 라인은 '설명 없음' 배지(본문 없음)", async ({ page }) => {
