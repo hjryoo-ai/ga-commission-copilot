@@ -11,7 +11,7 @@ export function Shell({ asOf, title, children, budget }: { asOf?: AsOf; title: s
   return (
     <>
       <header>
-        <Chips asOf={asOf} me={me.state === "ok" ? { ...me.data, budget: withAskBudget(me.data.budget, budget) } : undefined} />
+        <Chips agent asOf={asOf} me={me.state === "ok" ? { ...me.data, budget: withAskBudget(me.data.budget, budget) } : undefined} />
         <nav className="tabs" aria-label="화면">
           <Link to={paths.statement()}>명세</Link>
           <Link to={paths.limits()}>한도</Link>

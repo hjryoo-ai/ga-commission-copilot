@@ -82,22 +82,19 @@ a {
   border-style: dashed;
 }
 
-/* 상단 칩 줄(설계서 §8 공통): 한 줄 고정. 줄바꿈하면 값이 와서 칩이 넓어질 때(또는 글꼴이 넓은 기기에서) 줄 수가 바뀌어 아래 전부가 밀린다
-   (CI 러너 한글 대체 글꼴에서 화면 1 밀림 0.2918). 넘치는 칩은 가로 스크롤로 닿는다 — 스크롤 막대는 숨긴다(막대가 생기고 없어지며 높이가 바뀌지 않게). */
-.chips.status {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.chips.status::-webkit-scrollbar {
-  display: none;
-}
-
+/* 상단 칩 줄(설계서 §8 공통): 줄바꿈은 그대로(좁은 화면에서도 칩 3개가 스크롤 없이 보인다). 대신 칩마다 올 값과 같은 꼴(data-ghost)을
+   보이지 않게 품어 그 폭만큼 자리를 잡는다 — 값이 오기 전 · 뒤 칩 폭이 같아 줄바꿈 위치가 바뀌지 않는다(CI 러너 글꼴에서 화면 1 밀림 0.2918).
+   숨긴 꼴: 높이 0 · visibility hidden(보조 기술에 읽히지 않음) · 줄바꿈 없음. 숫자는 고정폭 숫자(tabular-nums)로 자릿수가 같으면 폭도 같게. */
 .chips.status .chip {
-  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.chips.status .chip[data-ghost]::after {
+  content: attr(data-ghost);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
   white-space: nowrap;
 }
 

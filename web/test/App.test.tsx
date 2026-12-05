@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { App } from "../src/App";
 import { match } from "../src/router";
-import { Chips } from "../src/ui";
+import { CHIP_GHOST, Chips } from "../src/ui";
 
 describe("화면 틀", () => {
   it("/ 는 설계사 선택: 제목·하지 않는 것 3줄·고정 문구 푸터(설계서 §2.3·§8-1)", () => {
@@ -28,6 +28,29 @@ describe("화면 틀", () => {
     const out = renderToStaticMarkup(<Chips asOf={asOf} me={{ ...me, budget: { ...me.budget, remainingToday: 0 } }} />);
     expect(out).toContain('class="chip warn"');
     expect(out).toContain("오늘 남은 질문 0회");
+  });
+
+  it("상단 칩 자리 모양(data-ghost) = 올 값과 같은 꼴 — 값 전 · 뒤 같은 자리, 숫자를 0으로 바꾼 값이 자리 모양보다 길지 않다, 설계사 화면은 값 전부터 ' · 데모 설계사 N' 자리", () => {
+    const ghosts = (html: string) => [...html.matchAll(/data-ghost="([^"]*)"/g)].map((m) => m[1]);
+    const texts = (html: string) => [...html.matchAll(/<li class="chip[^"]*"[^>]*>([^<]*)<\/li>/g)].map((m) => m[1]!.replace(/<!-- -->/g, ""));
+    // 값 전: 화면 1(설계사 없음) · 설계사 화면(Shell)
+    expect(ghosts(renderToStaticMarkup(<App path="/" />))).toEqual([CHIP_GHOST.data, CHIP_GHOST.budget, CHIP_GHOST.prompt]);
+    expect(ghosts(renderToStaticMarkup(<App path="/me/limits" />))).toEqual([CHIP_GHOST.data + CHIP_GHOST.agent, CHIP_GHOST.budget, CHIP_GHOST.prompt]);
+    // 값 뒤: 같은 자리 모양, 숫자를 0으로 바꾼 값은 자리 모양 이하(같은 글자 꼴)
+    const asOf = { streamHash: "f".repeat(64), generatedAt: "2026-10-30T12:19:15Z", demoNo: 3 as const };
+    const me = { asOf, dataStatus: "OK" as const, disclaimer: "", agentId: "A-1003", promptVersions: { answer: "v3" }, budget: { remainingToday: 52, userRemaining: 10, resetsAt: "2026-11-07T00:00:00.000Z" } };
+    const html = renderToStaticMarkup(<Chips agent asOf={asOf} me={me} />);
+    const g = ghosts(html);
+    expect(g).toEqual([CHIP_GHOST.data + CHIP_GHOST.agent, CHIP_GHOST.budget, CHIP_GHOST.prompt]);
+    const t = texts(html);
+    expect(t).toEqual(["기준 데이터 10-30 생성 · 데모 설계사 3", "오늘 남은 질문 10회", "프롬프트 answer=v3"]);
+    t.forEach((x, i) => {
+      const z = x.replace(/\d/g, "0");
+      expect(g[i]!.startsWith(z), `${x} ↔ ${g[i]} — 숫자만 0으로 바꾼 값이 자리 모양의 앞부분`).toBe(true);
+      expect(z.length, `${x} ↔ ${g[i]}`).toBeLessThanOrEqual(g[i]!.length);
+    });
+    expect(t[0]!.replace(/\d/g, "0")).toBe(g[0]);
+    expect(t[1]!.replace(/\d/g, "0")).toBe(g[1]);
   });
 
   it("경로는 닫힌 목록", () => {

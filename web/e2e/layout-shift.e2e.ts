@@ -84,12 +84,14 @@ for (const f of FONTS) {
     expect(r.total, JSON.stringify(r.shifts)).toBeLessThan(LIMIT);
   });
 
-  test(`화면 3 · ${f.name}: /me(칩 값)가 ${DELAY_MS}ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값)`, async ({ page }) => {
+  test(`화면 3 · ${f.name}: /me · /me/limits(칩 값)가 ${DELAY_MS}ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값)`, async ({ page }) => {
     await forceFont(page, f.css);
     await selectAgent(page, 1);
     await delay(page, "**/api/v1/me");
+    await delay(page, "**/api/v1/me/limits");
     await page.goto("/me/limits");
     await expect(chipRow(page).locator("li.placeholder")).toHaveCount(2);
+    await expect(page.getByTestId("chip-data")).toHaveText("기준 데이터 확인 중");
     const before = await rowHeight(page);
     await expect(page.getByTestId("chip-budget")).toBeVisible();
     await expect(page.getByTestId("chip-prompt")).toBeVisible();
@@ -114,38 +116,57 @@ test(`화면 1: 카드 API가 실패해도(${DELAY_MS}ms 뒤 503) 레이아웃 �
   expect(r.total, JSON.stringify(r.shifts)).toBeLessThan(LIMIT);
 });
 
-for (const [label, css, file] of [
-  ["기본 글꼴", null, "chips-390"],
-  ["넓은 글꼴(자간 0.25em)", FONTS.at(-1)!.css, "chips-390-wide"],
-] as const) {
-  test(`390px · ${label}: 상단 칩 3개(문구 · 순서 그대로)가 한 줄, 잘려 안 보이는 칩 없이 가로 스크롤로 모두 닿는다 · 목록 역할 · 라벨`, async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await forceFont(page, css);
+// 칩 3개는 좁은 화면에서도 스크롤 없이 다 보여야 한다(설계서 §8 공통 · §1.4 — 프롬프트 버전 칩은 평가자가 봐야 한다).
+// 한때 칩 줄을 한 줄 + 가로 스크롤로 고정했다가(e962d34) 390px에서 셋째 칩이 화면 밖에 숨어 줄바꿈 + 값 꼴 자리 표시로 바꿨다.
+for (const width of [390, 412]) {
+  test(`${width}px: 상단 칩 3개(문구 · 순서 그대로)가 스크롤 없이 모두 뷰포트 안 — 화면 1 · 설계사 화면(값 온 뒤) · 목록 역할 · 라벨`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const check = async (where: string) => {
+      const row = chipRow(page);
+      await expect(row).toHaveAttribute("aria-label", "데이터 상태");
+      await expect(row.getByRole("listitem")).toHaveCount(3);
+      const m = await row.evaluate((el) => ({
+        scrollWidth: el.scrollWidth,
+        clientWidth: el.clientWidth,
+        viewport: document.documentElement.clientWidth,
+        docScroll: document.documentElement.scrollWidth,
+        chips: [...el.children].map((c) => {
+          const r = c.getBoundingClientRect();
+          return { left: r.left, right: r.right, inner: c.scrollWidth <= c.clientWidth + 0.5 };
+        }),
+      }));
+      console.log(`[layout-shift] ${width}px · ${where}: 칩 줄 scrollWidth ${m.scrollWidth} / clientWidth ${m.clientWidth} · 문서 ${m.docScroll} / ${m.viewport} · 칩 오른쪽 끝 ${m.chips.map((c) => Math.round(c.right)).join(",")}`);
+      expect(m.scrollWidth, `${where}: 칩 줄 가로 넘침`).toBeLessThanOrEqual(m.clientWidth);
+      expect(m.docScroll, `${where}: 문서 가로 넘침`).toBeLessThanOrEqual(m.viewport);
+      for (const [i, c] of m.chips.entries()) {
+        expect(c.left, `${where}: 칩 ${i + 1} 왼쪽`).toBeGreaterThanOrEqual(0);
+        expect(c.right, `${where}: 칩 ${i + 1} 오른쪽`).toBeLessThanOrEqual(m.viewport);
+        expect(c.inner, `${where}: 칩 ${i + 1} 글자 잘림`).toBe(true);
+      }
+    };
+    await page.goto("/");
+    await expect(page.getByTestId("chip-data")).toHaveText(/^기준 데이터 \d{2}-\d{2} 생성$/);
+    await check("화면 1");
+    if (width === 390) await shot(page, "chips-390-screen1");
     await selectAgent(page, 1);
     await page.goto("/me/limits");
-    const row = chipRow(page);
-    await expect(page.getByTestId("chip-budget")).toBeVisible();
-    await expect(page.getByTestId("chip-prompt")).toBeVisible();
-    await expect(row).toHaveAttribute("aria-label", "데이터 상태");
-    await expect(row.getByRole("listitem")).toHaveCount(3);
-    await expect(row.getByRole("listitem").nth(0)).toHaveText(/^기준 데이터 \d{2}-\d{2} 생성 · 데모 설계사 1$/);
-    await expect(row.getByRole("listitem").nth(1)).toHaveText(/^오늘 남은 질문 \d+회$/);
-    await expect(row.getByRole("listitem").nth(2)).toHaveText(/^프롬프트 answer=v\d+$/);
-    const m = await row.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, lines: new Set([...el.children].map((c) => Math.round(c.getBoundingClientRect().top))).size }));
-    console.log(`[layout-shift] 390px · ${label}: 칩 줄 scrollWidth ${m.scrollWidth} / clientWidth ${m.clientWidth} · 줄 ${m.lines}`);
-    expect(m.lines, "한 줄").toBe(1);
-    await shot(page, file);
-    // 칩마다 스크롤해서 칩 전체가 줄 안에 들어오는지(글자가 잘려 닿을 수 없는 칩이 없다)
-    for (let i = 0; i < 3; i++) {
-      const chip = row.getByRole("listitem").nth(i);
-      await chip.evaluate((el) => el.scrollIntoView({ inline: "nearest", block: "nearest" }));
-      const fits = await chip.evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        const p = el.parentElement!.getBoundingClientRect();
-        return r.left >= p.left - 0.5 && r.right <= p.right + 0.5 && el.scrollWidth <= el.clientWidth;
-      });
-      expect(fits, `칩 ${i + 1}이 스크롤로 다 보인다`).toBe(true);
-    }
-    if (m.scrollWidth > m.clientWidth) await shot(page, `${file}-scrolled`);
+    await expect(page.getByTestId("chip-budget")).toHaveText(/^오늘 남은 질문 \d+회$/);
+    await expect(page.getByTestId("chip-prompt")).toHaveText(/^프롬프트 answer=v\d+$/);
+    await expect(page.getByTestId("chip-data")).toHaveText(/^기준 데이터 \d{2}-\d{2} 생성 · 데모 설계사 1$/);
+    await check("화면 3");
+    if (width === 390) await shot(page, "chips-390");
   });
 }
+
+test("390px · 넓은 글꼴(자간 0.25em): 설계사 화면 상단 칩 3개가 스크롤 없이 모두 보인다(캡처)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await forceFont(page, FONTS.at(-1)!.css);
+  await selectAgent(page, 1);
+  await page.goto("/me/limits");
+  await expect(page.getByTestId("chip-prompt")).toBeVisible();
+  const m = await chipRow(page).evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, right: Math.max(...[...el.children].map((c) => c.getBoundingClientRect().right)), viewport: document.documentElement.clientWidth }));
+  console.log(`[layout-shift] 390px · 넓은 글꼴: 칩 줄 scrollWidth ${m.scrollWidth} / clientWidth ${m.clientWidth} · 칩 오른쪽 끝 최대 ${Math.round(m.right)} / ${m.viewport}`);
+  await shot(page, "chips-390-wide");
+  expect(m.scrollWidth).toBeLessThanOrEqual(m.clientWidth);
+  expect(m.right).toBeLessThanOrEqual(m.viewport);
+});

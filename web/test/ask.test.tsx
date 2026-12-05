@@ -216,7 +216,7 @@ describe("상단 칩 — /ask 응답의 남은 질문으로(설계서 v0.1.33, /
   const me: Me = { ...common, agentId: "A-1001", promptVersions: { answer: "v3" }, budget: { remainingToday: 35, userRemaining: 10, resetsAt: "2026-11-08T00:00:00.000Z" } };
   const chip = (latest?: { remainingToday: number; userRemaining: number }) => {
     const html = renderToStaticMarkup(<Chips asOf={asOf} me={{ ...me, budget: withAskBudget(me.budget, latest) }} />);
-    return /data-testid="chip-budget">([^<]*)</.exec(html)![1];
+    return /data-testid="chip-budget"[^>]*>([^<]*)</.exec(html)![1];
   };
 
   it("답 1건 뒤 칩이 1 준다(200 응답 budget), 응답이 없으면 /me 값, resetsAt은 /me 것", async () => {

@@ -20,31 +20,47 @@ export function Badge({ children, tone = "plain" }: { children: ReactNode; tone?
 /** 검증 상태 배지(설계서 §8 화면 2) — Phase 2는 설명이 없다(explanation null). */
 export const NoExplanation = () => <Badge tone="muted">설명 없음</Badge>;
 
-/** 상단 칩 3개(설계서 §8 공통): 기준 데이터 · 오늘 남은 질문(v0.1.27 — /me budget) · 프롬프트 answer 버전. /me가 없으면(설계사 선택·불러오는 중) 뒤 두 칸은 자리만. */
-export function Chips({ asOf, generatedAt, me }: { asOf?: AsOf; generatedAt?: string; me?: Me }) {
+/**
+ * 상단 칩 자리 모양(설계서 §8 공통 — 레이아웃 밀림 방지). 칩마다 올 값과 같은 꼴(같은 글자 수 · 같은 종류의 글자, 흔한 값 중 가장 긴 것)을
+ * data-ghost로 품고 CSS(::after — visibility: hidden · 높이 0)가 그 폭만큼 자리를 잡는다. 값이 오기 전 · 뒤 칩 폭이 글꼴과 무관하게 같아
+ * 줄바꿈 위치가 바뀌지 않는다(CI 러너 한글 대체 글꼴에서 화면 1 밀림 0.2918 — 재푸시 런 47475837777). 숨긴 꼴은 보조 기술에 읽히지 않는다
+ * (visibility: hidden), textContent에도 없다(가상 요소).
+ */
+export const CHIP_GHOST = {
+  data: "기준 데이터 00-00 생성",
+  agent: " · 데모 설계사 0",
+  budget: "오늘 남은 질문 00회",
+  prompt: "프롬프트 answer=v00",
+} as const;
+
+/**
+ * 상단 칩 3개(설계서 §8 공통): 기준 데이터 · 오늘 남은 질문(v0.1.27 — /me budget) · 프롬프트 answer 버전. /me가 없으면(설계사 선택·불러오는 중) 뒤 두 칸은 자리만.
+ * agent: 설계사 화면(Shell)이면 true — 값(asOf)이 오기 전부터 첫 칩이 " · 데모 설계사 N" 자리까지 잡는다.
+ */
+export function Chips({ asOf, generatedAt, me, agent = false }: { asOf?: AsOf; generatedAt?: string; me?: Me; agent?: boolean }) {
   const at = asOf?.generatedAt ?? generatedAt;
+  const dataGhost = agent || asOf ? CHIP_GHOST.data + CHIP_GHOST.agent : CHIP_GHOST.data;
   return (
-    // 한 줄 고정(줄바꿈 없음 · 넘치면 가로 스크롤) — 값이 오기 전 · 뒤, 글꼴 폭과 관계없이 줄 수가 같아 아래가 밀리지 않는다(재푸시 런 47475837777)
     <ul className="chips status" aria-label="데이터 상태">
-      <li className="chip" data-testid="chip-data">
+      <li className="chip" data-testid="chip-data" data-ghost={dataGhost}>
         {at ? `기준 데이터 ${mmdd(at)} 생성` : "기준 데이터 확인 중"}
         {asOf ? ` · 데모 설계사 ${asOf.demoNo}` : ""}
       </li>
       {me?.budget ? (
-        <li className={questionsLeft(me.budget) === 0 ? "chip warn" : "chip"} data-testid="chip-budget">
+        <li className={questionsLeft(me.budget) === 0 ? "chip warn" : "chip"} data-testid="chip-budget" data-ghost={CHIP_GHOST.budget}>
           오늘 남은 질문 {questionsLeft(me.budget)}회
         </li>
       ) : (
-        <li className="chip placeholder" aria-disabled="true">
+        <li className="chip placeholder" aria-disabled="true" data-ghost={CHIP_GHOST.budget}>
           오늘 남은 질문 —
         </li>
       )}
       {me?.promptVersions?.answer ? (
-        <li className="chip" data-testid="chip-prompt">
+        <li className="chip" data-testid="chip-prompt" data-ghost={CHIP_GHOST.prompt}>
           프롬프트 answer={me.promptVersions.answer}
         </li>
       ) : (
-        <li className="chip placeholder" aria-disabled="true">
+        <li className="chip placeholder" aria-disabled="true" data-ghost={CHIP_GHOST.prompt}>
           프롬프트 —
         </li>
       )}
