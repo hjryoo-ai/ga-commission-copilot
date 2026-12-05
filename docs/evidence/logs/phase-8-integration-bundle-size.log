@@ -1,0 +1,11 @@
+$ pnpm --filter @copilot/web run bundle:size   # 2026-12-05T02:56:29Z, 브랜치 phase-8/integration 8b8b3fc + 작업 트리 변경, e2e가 만든 web/dist
+
+> @copilot/web@ bundle:size /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/web
+> node scripts/bundle-size.mjs
+
+  assets/index-EIitv2qi.css  raw 8625 B  gzip 2527 B
+  assets/index-H6XfJmRj.js  raw 284949 B  gzip 86237 B
+  index.html  raw 426 B  gzip 321 B
+bundle-size: dist .html·.js·.mjs·.css gzip -9 합 89085 B(89.1KB) / 상한 250000 B(250.0KB) — 통과
+bundle-size: 참고 초기 로드(index.html + 직접 부르는 자산) 89085 B(89.1KB)
+[exit 0, 벽시계 0.3초]

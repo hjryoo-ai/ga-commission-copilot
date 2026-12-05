@@ -28,7 +28,13 @@
 | 6 | `/budget` | 오늘 예산 사용량, 공급자별 호출, 폴백 분포 |
 | 7 | `/answers/:id` | 답변 재현: 검색 청크 → 툴 호출 → 프롬프트 → 모델 출력 → 검증 결과 |
 
-화면 2·3·4·7은 화면 1에서 설계사를 고른 세션에서만 열린다(화면 7은 그 세션이 받은 답변만). 화면 5·6은 누구나 볼 수 있다.
+화면 2·3·4·7은 화면 1에서 설계사를 고른 세션에서만 열린다(화면 7은 그 세션이 받은 답변만). 화면 5·6은 누구나 볼 수 있다. 화면 4의 예시 질문 칩 6개는 고른 설계사의 골든 질문에서 뽑는다(유형마다 하나 + 관문 기준 런에서 통과한 문항 위주, 설계서 §8-4).
+
+E2E(Playwright, 로컬 `wrangler dev --local` — 공개 URL이 아니다)
+- 시험: [`web/e2e/all-screens.e2e.ts`](web/e2e/all-screens.e2e.ts)(화면 7개 × 데모 설계사 3명, 화면 값을 로컬 D1과 대조), [`web/e2e/degraded.e2e.ts`](web/e2e/degraded.e2e.ts)(저하 모드 — 예산 0), [`web/e2e/screens.e2e.ts`](web/e2e/screens.e2e.ts)(Phase 2·3 화면 1~3). 2026-12-05 로컬 실행 기본 33건 + 저하 모드 4건 통과, 응답 대역 없이 진짜 서버로 — [`docs/evidence/logs/phase-8-integration-e2e.log`](docs/evidence/logs/phase-8-integration-e2e.log)
+- 로컬 캡처 16장: [`phase-8-local-screen1-select.png`](docs/evidence/captures/phase-8-local-screen1-select.png), [`phase-8-local-demo1-screen4-ask.png`](docs/evidence/captures/phase-8-local-demo1-screen4-ask.png), [`phase-8-local-demo1-screen7-replay.png`](docs/evidence/captures/phase-8-local-demo1-screen7-replay.png), [`phase-8-local-screen5-evals.png`](docs/evidence/captures/phase-8-local-screen5-evals.png), [`phase-8-local-screen6-budget.png`](docs/evidence/captures/phase-8-local-screen6-budget.png), [`phase-8-local-degraded-demo1-screen4-ask.png`](docs/evidence/captures/phase-8-local-degraded-demo1-screen4-ask.png) 등(`docs/evidence/captures/phase-8-local-*.png`)
+- 번들 상한: web dist의 .html·.js·.mjs·.css를 파일마다 gzip -9로 잰 합 ≤ 250,000 B — 지금 89,085 B. 스크립트 [`web/scripts/bundle-size.mjs`](web/scripts/bundle-size.mjs), 시험 [`web/test/bundle-size.test.ts`](web/test/bundle-size.test.ts), 출력 [`docs/evidence/logs/phase-8-integration-bundle-size.log`](docs/evidence/logs/phase-8-integration-bundle-size.log). CI job `e2e`([`.github/workflows/ci.yml`](.github/workflows/ci.yml))가 번들 상한과 E2E를 돌린다
+- 기록: [`docs/evidence/phase-8.md`](docs/evidence/phase-8.md)
 
 ## 포트폴리오에서 보여 주려는 것 (설계서 부록 C)
 
@@ -166,6 +172,7 @@ answer/v4(PR #10)·v5(PR #13)·v6(PR #14)은 모두 20문항 관문에서 기준
 - PR 관문은 20문항 한 번 실행이라 "한 축 2건 이상 또는 안정 케이스 2건 이상" 떨어진 열화만 가려낸다. 두 축에 1건씩 같은 작은 차이는 통과한다. 열화 PR #16의 하락 4건 중 몇 건이 바꾼 규칙 때문이고 몇 건이 실행 간 분산인지도 런 하나로는 가를 수 없다.
 - 같은 프롬프트·같은 데이터라도 실행마다 답이 갈린다. 부록 A 12문항을 세 번 돌린 통과 수는 8·7·6이었다.
 - 기준선의 공급자별 점수는 같은 문항 비교가 아니다. Groq가 앞 29문항(라인·한도), Workers AI가 뒤 31문항(분급·규정·거부)을 맡았다.
+- 화면 4의 예시 질문 칩은 관문 기준 런(answer=v3 재채점 r1)에서 통과한 문항 위주로 골랐다(18개 중 13개). 잘 되는 질문을 먼저 보여 주는 안내이고, 전체 통과율은 26/60이다(`/evals`). 목록은 [`web/scripts/examples.reference.json`](web/scripts/examples.reference.json)이고 관문 기준 런이 바뀌면 다시 뽑는다.
 - 사전 생성 설명 중 1건(한도 원장 `l-A1003-16`)이 "남은 금액 -60,000원"처럼 부호를 붙여 쓴다. 근거에 있는 값이라 G4는 통과하지만 설명 프롬프트 규칙에는 어긋난다. 처리 방법은 아직 정하지 않았다([`docs/evidence/phase-3.md`](docs/evidence/phase-3.md) 남은 이슈 7).
 
 출처: [`docs/evidence/phase-6.md`](docs/evidence/phase-6.md) "알려진 한계"·"부록 A n=3"·"첫 실런 결과"·"열화 PR #16"
@@ -187,14 +194,17 @@ pnpm lint
 # 불변식·결정론
 (cd projection-java && ./gradlew test)
 
-# 로컬 D1에 적재하고 화면 보기
-pnpm --dir worker exec wrangler d1 migrations apply copilot --local
-(cd gen && pnpm run load:d1 -- --local && pnpm run load:d1 -- --local --rulebook && pnpm run load:d1 -- --local --sim-stub)
+# 로컬 D1에 적재하고 화면 보기(원격·LLM 호출 없음)
+pnpm run e2e:prepare         # 마이그레이션 → 스트림·설명·사규집·시뮬레이션 스텁 적재 → 스텁 평가 런 → worker/.dev.vars.e2e(없을 때만)
 (cd web && pnpm build)       # worker가 web/dist를 정적 자산으로 서빙
-(cd worker && pnpm exec wrangler dev --local)
+(cd worker && pnpm exec wrangler dev --local --env-file .dev.vars.e2e)   # http://localhost:8787
+
+# E2E(화면 7개 × 데모 설계사 3명 + 저하 모드 — e2e:prepare 뒤 24시간 안에)
+pnpm --filter @copilot/web exec playwright install chromium   # 처음 한 번
+pnpm --filter @copilot/web run e2e
 ```
 
-`wrangler dev`에는 세션 서명용 비밀(`SESSION_SECRET`·`POLICY_KEY_SECRET`)이 든 `worker/.dev.vars`가 필요하다. 형식은 `worker/.dev.vars.example`에 있다. 자유 질문(화면 4)은 LLM 키와 원격 바인딩이 있어야 답한다.
+`pnpm run e2e:prepare`([`web/scripts/e2e-prepare.mjs`](web/scripts/e2e-prepare.mjs))는 `wrangler d1 migrations apply copilot --local`과 `gen`의 `load:d1 -- --local`(스트림, `--explain`, `--rulebook`, `--sim-stub`)을 차례로 부르고, 화면 5·7이 비지 않게 녹화 재생 평가 런을 하나 남긴다. 이미 채운 로컬 D1에서 다시 돌려도 된다. `wrangler dev`는 세션 서명용 비밀(`SESSION_SECRET`·`POLICY_KEY_SECRET`)이 없으면 `/api/v1/health`에는 답하지만 화면 1에서 설계사를 고를 수 없다. 위 블록은 `e2e:prepare`가 무작위로 만든 시험용 값(`worker/.dev.vars.e2e`)을 `--env-file`로 읽는다. wrangler는 `--env-file`이 있으면 `worker/.dev.vars`를 읽지 않으므로 거기 둔 LLM 키가 섞이지 않는다(형식은 `worker/.dev.vars.example`). 이 구성에서 자유 질문(화면 4)은 스텁 평가 런이 남긴 골든 질문(예시 칩)만 답 단위 재사용으로 답하고, 새 질문은 LLM 키와 원격 바인딩이 없어 503이다. 위 블록을 새 로컬 D1에서 위에서 아래로 돌린 기록: [`docs/evidence/logs/phase-8-readme-local-run.log`](docs/evidence/logs/phase-8-readme-local-run.log).
 
 ## 문서 지도
 
