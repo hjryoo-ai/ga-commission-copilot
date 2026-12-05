@@ -1,0 +1,13 @@
+$ pnpm --filter @copilot/web exec playwright test e2e/layout-shift.e2e.ts   # 2026-12-05T03:42:37Z, 브랜치 phase-8/integration 420fe63 + 작업 트리 변경, 수정 뒤 화면 1(카드 자리 표시)
+
+Running 2 tests using 1 worker
+
+(node:54965) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[layout-shift] 화면 1 지연 1000ms: 합 0.0005 [{"value":0.00047363855633457766,"sources":["li.chip placeholder","li.chip placeholder"]}]
+  ✓  1 [mobile-chromium] › e2e/layout-shift.e2e.ts:33:1 › 화면 1: 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) (2.0s)
+[layout-shift] 화면 1 실패(503): 합 0.0000 []
+  ✓  2 [mobile-chromium] › e2e/layout-shift.e2e.ts:48:1 › 화면 1: 카드 API가 실패해도(1000ms 뒤 503) 레이아웃 밀림 합 < 0.1 · 안내 문구 (2.0s)
+
+  2 passed (7.4s)
+[exit 0, 벽시계 7.9초]

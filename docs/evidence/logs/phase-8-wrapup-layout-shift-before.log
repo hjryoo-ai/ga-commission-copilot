@@ -1,0 +1,53 @@
+$ pnpm --filter @copilot/web exec playwright test e2e/layout-shift.e2e.ts   # 2026-12-05T03:42:01Z, 브랜치 phase-8/integration 420fe63 + 작업 트리 변경, 수정 전 화면 1(420fe63의 web/src) + 새 시험 — 실패를 기대
+
+Running 2 tests using 1 worker
+
+(node:54681) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[layout-shift] 화면 1 지연 1000ms: 합 0.2400 [{"value":0.2399698532916446,"sources":["section.note","p.","footer.","li.chip placeholder","li.chip placeholder"]}]
+  ✘  1 [mobile-chromium] › e2e/layout-shift.e2e.ts:33:1 › 화면 1: 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) (2.0s)
+(node:54709) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[layout-shift] 화면 1 실패(503): 합 0.0000 []
+  ✓  2 [mobile-chromium] › e2e/layout-shift.e2e.ts:48:1 › 화면 1: 카드 API가 실패해도(1000ms 뒤 503) 레이아웃 밀림 합 < 0.1 · 안내 문구 (2.0s)
+
+
+  1) [mobile-chromium] › e2e/layout-shift.e2e.ts:33:1 › 화면 1: 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) 
+
+    Error: [{"value":0.2399698532916446,"sources":["section.note","p.","footer.","li.chip placeholder","li.chip placeholder"]}]
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 0.1
+    Received:   0.2399698532916446
+
+      43 |   const r = await shiftTotal(page);
+      44 |   console.log(`[layout-shift] 화면 1 지연 ${DELAY_MS}ms: 합 ${r.total.toFixed(4)} ${JSON.stringify(r.shifts)}`);
+    > 45 |   expect(r.total, JSON.stringify(r.shifts)).toBeLessThan(LIMIT);
+         |                                             ^
+      46 | });
+      47 |
+      48 | test(`화면 1: 카드 API가 실패해도(${DELAY_MS}ms 뒤 503) 레이아웃 밀림 합 < ${LIMIT} · 안내 문구`, async ({ page }) => {
+        at /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/web/e2e/layout-shift.e2e.ts:45:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/layout-shift.e2e.ts-화면-1-카-00555-늦어도-레이아웃-밀림-합-0-1-카드-자리-표시--mobile-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/layout-shift.e2e.ts-화면-1-카-00555-늦어도-레이아웃-밀림-합-0-1-카드-자리-표시--mobile-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/layout-shift.e2e.ts-화면-1-카-00555-늦어도-레이아웃-밀림-합-0-1-카드-자리-표시--mobile-chromium/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/layout-shift.e2e.ts-화면-1-카-00555-늦어도-레이아웃-밀림-합-0-1-카드-자리-표시--mobile-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [mobile-chromium] › e2e/layout-shift.e2e.ts:33:1 › 화면 1: 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) 
+  1 passed (7.8s)
+undefined
+/Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-abf0aa5621e8bc5a4/web:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test e2e/layout-shift.e2e.ts
+[exit 1, 벽시계 8.3초]

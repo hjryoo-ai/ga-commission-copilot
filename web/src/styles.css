@@ -145,6 +145,12 @@ button.card {
   color: var(--accent);
 }
 
+/* 화면 1 자리 표시 카드 — 진짜 카드와 같은 크기, 흐리게 */
+.card.agent.placeholder {
+  cursor: default;
+  color: var(--muted);
+}
+
 .card.ledger {
   display: grid;
   gap: 6px;
