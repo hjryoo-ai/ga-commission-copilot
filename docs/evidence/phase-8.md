@@ -11,8 +11,8 @@
 | # | 완료 기준(PHASES.md 원문) | 결과 | 증거 |
 |---|---|---|---|
 | 1 | 새 브라우저에서 URL만으로 7개 화면 전부 데이터 표시 | **부분 — 사람 작업 대기** | 공개 URL에서 새 컨텍스트(쿠키 없음)로 화면 1 · 2 · 3 · 5 · 6과 화면 4의 입력창 · 칩을 확인 — **18/18 통과, LLM 호출 0**(아래 "공개 URL 확인", 캡처 `docs/evidence/captures/phase-8-public-*.png` 18장, 기록 `docs/evidence/logs/phase-8-public-capture.md`). 화면 4의 답 카드와 화면 7(답변 재현)은 공개 배포의 사람 확인(Turnstile, `required: true`) 뒤에만 열려 자동 캡처하지 않았다 — 운영자가 브라우저에서 질문 1건 뒤 두 장 캡처(아래 "사람 작업" ①). 로컬 서버에서는 7개 화면 × 데모 3명을 E2E로 D1과 대조했다(아래 "항목 3") |
-| 2 | E2E 통과 | **통과 — 로컬 + CI 러너** | 마지막 커밋 53c9115(PR #19 머지 커밋에 든 끝): pull_request 런 47477989500 · push 런 47477984512 job `e2e` 성공 — 기본 53 passed(55.7s) + 저하 모드 4 passed(7.3s), job 2분 16초(감독 세션 확인 — 아래 "PR #19 경과"). 로컬: 같은 시험 기본 53 + 저하 모드 4, 2회 연속 통과 — `docs/evidence/logs/phase-8-wrapup-chips2-e2e-run1.log` · `run2.log`. 중간 재푸시 58297b8은 러너에서 1건 실패(런 47475837777 — 상단 칩 줄바꿈) → 고친 뒤 위 런에서 통과 |
-| 3 | README의 모든 증거 링크 유효 | **통과(시험)** | `gen/test/readme-links.test.ts`(`pnpm -r test`에 포함) — 마무리 뒤 README 상대 링크 98개 전부 유효 · pending 0, 출력 `docs/evidence/logs/phase-8-final-readme-links.log`. 외부 URL 4개(`/` · `/evals` · `/budget` · `/api/v1/health`)는 이 작업에서 부르지 않았다 — 마지막 확인은 2026-12-05 02:29Z 1회 200(`docs/evidence/logs/phase-8-readme-external.log`)과 감독 세션의 배포 뒤 확인(04:24 UTC — `/api/v1/health` ok, 공개 캡처 · Lighthouse가 `/` · `/evals` · `/budget`을 열었다) |
+| 2 | E2E 통과 | **통과 — 로컬 + CI 러너** | PR #19의 마지막 커밋 53c9115: pull_request 런 47477989500 · push 런 47477984512 job `e2e` 성공 — 기본 53 passed(55.7s) + 저하 모드 4 passed(7.3s), job 2분 16초(감독 세션 확인 — 아래 "PR #19 경과"). 로컬: 같은 시험 기본 53 + 저하 모드 4, 2회 연속 통과 — `docs/evidence/logs/phase-8-wrapup-chips2-e2e-run1.log` · `run2.log`. 중간 재푸시 58297b8은 러너에서 1건 실패(런 47475837777 — 상단 칩 줄바꿈) → 고친 뒤 위 런에서 통과 |
+| 3 | README의 모든 증거 링크 유효 | **통과(시험)** | `gen/test/readme-links.test.ts`(`pnpm -r test`에 포함) — README 갱신 뒤(E2E · 공개 캡처 · Lighthouse · 총 호출 수 링크 추가 — 통합 때 98개) 상대 링크 111개 전부 유효 · pending 0, 시험 8건 통과, 출력 `docs/evidence/logs/phase-8-final-readme-links.log`. 외부 URL 4개(`/` · `/evals` · `/budget` · `/api/v1/health`)는 이 작업에서 부르지 않았다 — 마지막 확인은 2026-12-05 02:29Z 1회 200(`docs/evidence/logs/phase-8-readme-external.log`)과 감독 세션의 배포 뒤 확인(04:24 UTC — `/api/v1/health` ok, 공개 캡처 · Lighthouse가 `/` · `/evals` · `/budget`을 열었다) |
 
 ## 항목 1 — README.md · 무료 한도 재확인(2026-12-05, 브랜치 `phase-8/readme` → 통합, LLM 호출 0)
 
@@ -200,7 +200,7 @@ lighthouse는 저장소 의존성이 아니다(`pnpm dlx`로 그때 받는다). 
   - 값 칩에도 같은 자리 모양을 둬 칩 폭 = max(자리 모양, 값). 숫자는 `font-variant-numeric: tabular-nums`.
   - 보이는 문구("기준 데이터 확인 중" · "—")와 `textContent`는 그대로 — 숨긴 꼴은 가상 요소라 textContent에 없고, `visibility: hidden`이라 보조 기술에 읽히지 않는다(감독 예시의 `aria-hidden` 스팬 대신 가상 요소를 쓴 이유: 칩 텍스트를 감싸지 않아 기존 시험 · 문구가 그대로다).
   - 칩 줄은 412px(Pixel 7)에서도 두 줄이 됐다(자리 모양이 값보다 조금 넓다) — 값 전 · 뒤 같은 두 줄이라 밀림은 없다.
-- 재현 방법과 한계: 러너 글꼴을 로컬에 그대로 가져올 수 없어(웹폰트 · 글꼴 파일 추가 없음) **첫 그리기 전에 `* { font-family: monospace !important; letter-spacing: <n>em !important; }`를 주입**해(Playwright `addInitScript` — `addStyleTag`는 그린 뒤라 글꼴 바뀜 자체가 밀림으로 잡힌다) 넓은 글꼴 기기를 흉내 냈다. 줄이 접히는 문턱은 글꼴마다 달라 자간을 0 · 0.05 · 0.1 · 0.15 · 0.2 · 0.25em 여섯 단계로 돌린다. 글꼴 자체(맥의 monospace + 한글 대체)는 러너와 다르다 — 러너 확인은 다시 푸시한 뒤.
+- 재현 방법과 한계: 러너 글꼴을 로컬에 그대로 가져올 수 없어(웹폰트 · 글꼴 파일 추가 없음) **첫 그리기 전에 `* { font-family: monospace !important; letter-spacing: <n>em !important; }`를 주입**해(Playwright `addInitScript` — `addStyleTag`는 그린 뒤라 글꼴 바뀜 자체가 밀림으로 잡힌다) 넓은 글꼴 기기를 흉내 냈다. 줄이 접히는 문턱은 글꼴마다 달라 자간을 0 · 0.05 · 0.1 · 0.15 · 0.2 · 0.25em 여섯 단계로 돌린다. 글꼴 자체(맥의 monospace + 한글 대체)는 러너와 다르다 — 러너 확인은 다시 푸시한 뒤. → 확인됨: 53c9115 런 47477989500에서 기본 글꼴 0.0000(칩 줄 68.375 → 68.375px) · 넓은 글꼴 0.0000(61.21875 → 61.21875px, 아래 "PR #19 경과").
 - 측정(Pixel 7 · 412px, 지연 1초 — 화면 3은 `/me` · `/me/limits` 둘 다 지연):
 
 | 경우 | 58297b8(원래) | e962d34(한 줄 + 스크롤 — 철회) | 7aa9cee(지금) |
@@ -348,7 +348,7 @@ lighthouse 13.7.0, 모바일(formFactor mobile) · simulate 스로틀, Playwrigh
 | 최종 정리(`phase-8/final`, main 7d7f2f9 + 설계서 v0.1.58 + 주간 요약 제목) `pnpm -r test` | worker 545 · gen 276(273 + 주간 요약 제목 3) · evals 86 · grounding 86 · web 109 — 전부 통과, `phase-8-final-pnpm-r-test.log` |
 | 같은 때 `pnpm lint` · tsc(web · worker · gen · grounding · evals) | 통과 — `phase-8-final-lint.log` · `phase-8-final-typecheck.log` |
 | 같은 때 web 빌드 · `bundle:size` | 통과 · 89,515 B / 250,000 B(web 코드 변경 없음 — 7aa9cee 때와 같다) — `phase-8-final-web-build.log` · `phase-8-final-bundle-size.log` |
-| 같은 때 README 링크 | 상대 링크 전부 유효 · pending 0 — `phase-8-final-readme-links.log`(README 갱신 뒤 다시 뜬 것) |
+| 같은 때 README 링크 | 상대 링크 111/111 유효 · pending 0, `readme-links.test.ts` 8건 통과 — `phase-8-final-readme-links.log`(README 갱신 뒤 다시 뜬 것) |
 | E2E | 최종 정리는 web 코드(`web/src/**` · `web/e2e/**`)를 건드리지 않아 다시 돌리지 않았다 — 마지막 실행은 53c9115의 로컬 2회 · 러너(위 완료 기준 2) |
 
 e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 — web에 @types/node 없음, Playwright가 변환만 한다).

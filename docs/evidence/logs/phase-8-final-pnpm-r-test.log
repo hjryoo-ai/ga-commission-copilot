@@ -2,16 +2,16 @@ Scope: 5 of 6 workspace projects
 packages/grounding test$ vitest run
 web test$ vitest run
 packages/grounding test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a3f351095f09b5c7d/packages/grounding
+web test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a3f351095f09b5c7d/web
 packages/grounding test:  Test Files  2 passed (2)
 packages/grounding test:       Tests  86 passed (86)
-packages/grounding test:    Start at  13:45:23
-packages/grounding test:    Duration  150ms (transform 60ms, setup 0ms, import 80ms, tests 14ms, environment 0ms)
+packages/grounding test:    Start at  13:48:35
+packages/grounding test:    Duration  222ms (transform 66ms, setup 0ms, import 96ms, tests 14ms, environment 0ms)
 packages/grounding test: Done
-web test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a3f351095f09b5c7d/web
 web test:  Test Files  12 passed (12)
 web test:       Tests  109 passed (109)
-web test:    Start at  13:45:23
-web test:    Duration  317ms (transform 686ms, setup 0ms, import 1.10s, tests 356ms, environment 1ms)
+web test:    Start at  13:48:35
+web test:    Duration  329ms (transform 564ms, setup 0ms, import 984ms, tests 363ms, environment 1ms)
 web test: Done
 evals test$ vitest run --passWithNoTests
 gen pretest$ pnpm -w run build:replay
@@ -19,9 +19,9 @@ worker test$ vitest run
 gen pretest: > ga-commission-copilot@ build:replay /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a3f351095f09b5c7d
 gen pretest: > cd projection-java && ./gradlew -q --no-daemon installDist
 evals test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a3f351095f09b5c7d/evals
-evals test: (node:80396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+evals test: (node:82026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 evals test: (Use `node --trace-warnings ...` to show where the warning was created)
-worker test: (node:80360) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+worker test: (node:81988) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 worker test: (Use `node --trace-deprecation ...` to show where the warning was created)
 worker test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a3f351095f09b5c7d/worker
 worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
@@ -52,43 +52,43 @@ worker test: ▲ [WARNING] AI bindings always access remote resources, and so ma
 worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
 evals test:  Test Files  7 passed (7)
 evals test:       Tests  86 passed (86)
-evals test:    Start at  13:45:24
-evals test:    Duration  1.23s (transform 211ms, setup 0ms, import 306ms, tests 1.48s, environment 0ms)
+evals test:    Start at  13:48:35
+evals test:    Duration  1.34s (transform 211ms, setup 0ms, import 306ms, tests 1.59s, environment 2ms)
 evals test: Done
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
 gen pretest: Done
 gen test$ vitest run
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
 gen test:  RUN  v4.1.12 /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-a3f351095f09b5c7d/gen
-gen test: (node:80749) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
+worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
+gen test: (node:82392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 gen test: (Use `node --trace-warnings ...` to show where the warning was created)
-gen test: (node:80758) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (node:82394) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 gen test: (Use `node --trace-warnings ...` to show where the warning was created)
-gen test: (node:80748) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (node:82385) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 gen test: (Use `node --trace-warnings ...` to show where the warning was created)
-gen test: (node:80755) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (node:82386) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 gen test: (Use `node --trace-warnings ...` to show where the warning was created)
-gen test: (node:80757) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+gen test: (node:82395) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 gen test: (Use `node --trace-warnings ...` to show where the warning was created)
-worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
-worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
-worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
-worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
-worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
-worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
-worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
-worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
-worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
-worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
-worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
-worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
-worker test: ▲ [WARNING] AI bindings always access remote resources, and so may incur usage charges even in local dev. To suppress this warning, set `remote: true` for the binding definition in your configuration file.
-worker test: ▲ [WARNING] Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly. You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource.
 worker test:  Test Files  20 passed (20)
 worker test:       Tests  545 passed (545)
-worker test:    Start at  13:45:25
-worker test:    Duration  6.85s (transform 13.78s, setup 20.68s, import 12.07s, tests 5.05s, environment 0ms)
+worker test:    Start at  13:48:36
+worker test:    Duration  5.09s (transform 9.61s, setup 15.04s, import 13.14s, tests 6.25s, environment 0ms)
 worker test: Done
 gen test:  Test Files  18 passed (18)
 gen test:       Tests  276 passed (276)
-gen test:    Start at  13:45:26
-gen test:    Duration  11.51s (transform 1.61s, setup 0ms, import 3.54s, tests 26.11s, environment 1ms)
+gen test:    Start at  13:48:38
+gen test:    Duration  11.44s (transform 1.62s, setup 0ms, import 3.79s, tests 26.81s, environment 1ms)
 gen test: Done
