@@ -1,0 +1,35 @@
+# Phase 8 항목 1 — 링크 시험과 전체 시험(2026-12-05)
+$ (cd gen && npx vitest run test/readme-links.test.ts --reporter=verbose)
+
+ RUN  v4.1.12 <repo>/gen
+
+ ✓ test/readme-links.test.ts > README 증거 링크 > 상대 링크가 하나 이상 있고, pending을 뺀 모든 대상이 저장소에 있다 1ms
+ ✓ test/readme-links.test.ts > README 증거 링크 > pending 목록의 모든 항목을 README가 실제로 쓴다(남은 줄 없음) 0ms
+ ✓ test/readme-links.test.ts > README 증거 링크 > pending 항목이 생겼으면 알린다(통합 뒤 목록에서 지울 것 — 실패시키지 않음) 0ms
+ ✓ test/readme-links.test.ts > README 증거 링크 > 부록 C 6항목 절이 모두 있고 절마다 증거 링크가 있다 0ms
+ ✓ test/readme-links.test.ts > README 증거 링크 > 공개 문서라 내부 경로·세션 URL이 없다 0ms
+ ✓ test/readme-links.test.ts > 링크 추출 규칙 > 펜스·인라인 코드 안은 링크가 아니고, 앵커·./·끝 슬래시를 떼며, 한글 경로를 디코드한다 0ms
+ ✓ test/readme-links.test.ts > 링크 추출 규칙 > 없는 파일은 missing, pending에 있으면 빠진다, 쓰지 않는 pending은 따로 센다 0ms
+ ✓ test/readme-links.test.ts > 링크 추출 규칙 > 외부 점검 대상은 공개 경로 네 개를 포함하고 /api/v1/ask는 넣지 않는다 0ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  11:30:26
+   Duration  114ms (transform 13ms, setup 0ms, import 19ms, tests 3ms, environment 0ms)
+
+
+$ pnpm -r test   (요약 줄만 — 전체 출력은 같은 명령으로 재현)
+packages/grounding test:  Test Files  2 passed (2)
+packages/grounding test:       Tests  86 passed (86)
+web test:  Test Files  7 passed (7)
+web test:       Tests  74 passed (74)
+evals test:  Test Files  7 passed (7)
+evals test:       Tests  86 passed (86)
+worker test:  Test Files  20 passed (20)
+worker test:       Tests  545 passed (545)
+gen test:  Test Files  18 passed (18)
+gen test:       Tests  273 passed (273)
+$ pnpm lint
+> ga-commission-copilot@ lint <repo>
+> eslint .
+
