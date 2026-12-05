@@ -1,4 +1,4 @@
-// 화면 4 자유 질문(설계서 §8-4, PHASES Phase 4 항목 5): 입력창 + 예시 질문 칩 6개 · 답변 카드(본문·인용·툴 호출 펼침·공급자·모델·지연·재현 링크)
+// 화면 4 자유 질문(설계서 §8-4, PHASES Phase 4 항목 5): 입력창 + 예시 질문 칩 6개(선택한 데모 설계사의 골든 질문 — v0.1.56, Phase 8 항목 2) ·답변 카드(본문·인용·툴 호출 펼침·공급자·모델·지연·재현 링크)
 // · 거부 카드(사유별 고정 문구 — 서버 text 그대로 + 대안 동선) · 예산 소진(429 BUDGET)이면 입력창 비활성 + 남은 시간.
 // · 사람 확인(설계서 v0.1.29 — /me turnstile.required이고 아직 아니면 위젯, 끝나기 전 입력창 비활성) · 분당 한도(429 RATE_LIMITED)는 그 질문에 남은 초.
 // · 질문 기록(설계서 v0.1.34): 이 탭의 sessionStorage에 최근 20건 — 재현 화면에 갔다 돌아와도 남는다. 다른 설계사면 비운다. 저장소가 막히면 메모리에만.
@@ -6,7 +6,7 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { api, type AskBudget, type AskResult, HumanCheckRequired, type MeTurnstile, questionsLeft, RateLimited, Unauthenticated, Unavailable, withAskBudget } from "../api";
 import { DISCLAIMER } from "../disclaimer";
-import { EXAMPLE_QUESTIONS } from "../examples";
+import { type Example, examplesFor } from "../examples";
 import { waitText } from "../format";
 import { GROUNDING_LABEL, REFUSE_LABEL } from "../labels";
 import { Link, navigate, paths } from "../router";
@@ -53,6 +53,21 @@ function Alternatives({ r }: { r: AskResult }) {
     default:
       return <p className="muted">아래 예시 질문처럼 내 명세·한도·분급·규정에 관해 물어 보세요.</p>;
   }
+}
+
+/** 예시 질문 칩(설계서 §8-4): 누르면 그 질문을 바로 보낸다. 설계사를 알기 전(불러오는 중)에는 비어 있다. */
+export function ExampleChips({ items, disabled, onPick }: { items: readonly Example[]; disabled: boolean; onPick: (q: string) => void }) {
+  return (
+    <ul className="chips examples" aria-label="예시 질문">
+      {items.map((x) => (
+        <li key={x.id}>
+          <button type="button" className="chip" disabled={disabled} onClick={() => onPick(x.question)}>
+            {x.question}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function RefusalCard({ r }: { r: AskResult }) {
@@ -235,15 +250,7 @@ export function Ask() {
           </p>
         )}
       </form>
-      <ul className="chips examples" aria-label="예시 질문">
-        {EXAMPLE_QUESTIONS.map((x) => (
-          <li key={x.id}>
-            <button type="button" className="chip" disabled={disabled} onClick={() => void send(x.question)}>
-              {x.question}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <ExampleChips items={me.state === "ok" ? examplesFor(me.data.asOf.demoNo) : []} disabled={disabled} onPick={(q) => void send(q)} />
       <section aria-live="polite">
         {log.map((x, i) => (
           <div key={log.length - i} className="exchange">

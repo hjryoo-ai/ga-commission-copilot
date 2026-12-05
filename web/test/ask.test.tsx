@@ -2,11 +2,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { type AnswerReplay, type AskResult, api, HumanCheckRequired, type Me, RateLimited, Unavailable, withAskBudget } from "../src/api";
 import { App } from "../src/App";
-import { EXAMPLE_QUESTIONS } from "../src/examples";
+import { examplesFor } from "../src/examples";
 import { waitText } from "../src/format";
 import { match } from "../src/router";
 import { Chips } from "../src/ui";
-import { AnswerCard, type Exchange, humanCheckNeeded, LOG_KEY, LOG_MAX, loadLog, saveLog } from "../src/screens/Ask";
+import { AnswerCard, ExampleChips, type Exchange,humanCheckNeeded, LOG_KEY, LOG_MAX, loadLog, saveLog } from "../src/screens/Ask";
 import { HumanCheck, TURNSTILE_SCRIPT } from "../src/screens/HumanCheck";
 import { promptHref, ReplayTimeline } from "../src/screens/AnswerReplay";
 
@@ -42,13 +42,20 @@ describe("화면 4 자유 질문", () => {
     expect(match("/answers/abc")).toEqual({ name: "notFound" });
   });
 
-  it("입력창·예시 질문 칩 6개(부록 A 원문)·탭에 질문", () => {
+  it("입력창·예시 질문 칩 6개(선택한 설계사의 골든 원문 — 설계사를 알기 전에는 칩 없음)·탭에 질문", () => {
     const html = renderToStaticMarkup(<App path="/me/ask" />);
     expect(html).toContain("<textarea");
     expect(html).toContain('maxLength="500"');
-    expect(EXAMPLE_QUESTIONS).toHaveLength(6);
-    for (const x of EXAMPLE_QUESTIONS) expect(html).toContain(x.question);
     expect(html).toContain('href="/me/ask"');
+    expect(html).toContain('aria-label="예시 질문"></ul>');
+    for (const n of [1, 2, 3] as const) {
+      const items = examplesFor(n);
+      expect(items).toHaveLength(6);
+      const chips = renderToStaticMarkup(<ExampleChips items={items} disabled={false} onPick={() => {}} />);
+      for (const x of items) expect(chips).toContain(x.question);
+      expect(chips.match(/<button/g)).toHaveLength(6);
+    }
+    expect(renderToStaticMarkup(<ExampleChips items={examplesFor(1)} disabled onPick={() => {}} />).match(/disabled=""/g)).toHaveLength(6);
   });
 
   it("답변 카드: 검증 배지·본문·고정 문구·인용(툴 필드·조항)·툴 호출 펼침·공급자·모델·지연·재현 링크", () => {
