@@ -11,7 +11,7 @@
 | # | 완료 기준(PHASES.md 원문) | 결과 | 증거 |
 |---|---|---|---|
 | 1 | 새 브라우저에서 URL만으로 7개 화면 전부 데이터 표시 | **미확인(공개 URL) — 로컬 서버로만 확인** | 로컬 `wrangler dev --local`에서 7개 화면 × 데모 3명이 D1 값과 맞게 보이는 것은 E2E로 확인(아래 "항목 3"). 공개 URL 캡처는 다른 작업(사람 작업) |
-| 2 | E2E 통과 | **통과(로컬) — 수정 커밋은 CI 러너 미확인** | 420fe63: CI 러너 첫 실행 통과(PR #19 push 런 47474187250 job `e2e` 2분 35초 · pull_request 런 47474245710 2분 7초 — 감독 세션 확인). **58297b8(재푸시): 러너 실패** — 런 47475837777(pull_request, 푸시 런도 같음) job `e2e`에서 `layout-shift.e2e.ts` 화면 1 지연 시험만 밀림 합 0.2918로 실패(나머지 36 + 저하 모드 통과, job `test` 통과). 원인 = 상단 칩 줄바꿈(러너 글꼴) → 수정(아래 "상단 칩 줄 높이 고정"). 수정 뒤 로컬 2회 연속 통과: 기본 52(42.5s · 42.6s) + 저하 모드 4(4.9s), 벽시계 각 48초 — `docs/evidence/logs/phase-8-wrapup-chips-e2e-run1.log` · `run2.log`. 수정 커밋은 푸시 전이라 러너에서 돌지 않았다 |
+| 2 | E2E 통과 | **통과(로컬) — 수정 커밋은 CI 러너 미확인** | 420fe63: CI 러너 첫 실행 통과(PR #19 push 런 47474187250 job `e2e` 2분 35초 · pull_request 런 47474245710 2분 7초 — 감독 세션 확인). **58297b8(재푸시): 러너 실패** — 런 47475837777(pull_request, 푸시 런도 같음) job `e2e`에서 `layout-shift.e2e.ts` 화면 1 지연 시험만 밀림 합 0.2918로 실패(나머지 36 + 저하 모드 통과, job `test` 통과). 원인 = 상단 칩 줄바꿈(러너 글꼴) → 수정(아래 "상단 칩 줄 높이 고정"). 수정 뒤(7aa9cee — 줄바꿈 유지 + 값 꼴 자리 표시) 로컬 2회 연속 통과: 기본 53(42.5s · 42.8s) + 저하 모드 4(4.9s), 벽시계 각 48초 — `docs/evidence/logs/phase-8-wrapup-chips2-e2e-run1.log` · `run2.log`. 수정 커밋은 푸시 전이라 러너에서 돌지 않았다 |
 | 3 | README의 모든 증거 링크 유효 | **통과(상대 링크) · 외부 URL은 1회 확인** | 상대 링크 98개 전부 유효 · pending 0 — 시험 `gen/test/readme-links.test.ts` 8건(`pnpm -r test`에 포함), 출력 `docs/evidence/logs/phase-8-integration-readme-links.log`. 외부 URL 4개(`/` · `/evals` · `/budget` · `/api/v1/health`)는 2026-12-05 02:29Z 1회 200(`docs/evidence/logs/phase-8-readme-external.log`) — 통합 뒤 다시 부르지 않았다 |
 
 ## 항목 1 — README.md · 무료 한도 재확인(2026-12-05, 브랜치 `phase-8/readme` → 통합, LLM 호출 0)
@@ -194,23 +194,28 @@ lighthouse는 저장소 의존성이 아니다(`pnpm dlx`로 그때 받는다). 
 
 ### 상단 칩 줄 높이 고정(재푸시 런 47475837777 job `e2e` 실패 → 수정)
 - 사실(감독 세션이 러너 캡처 · trace로 확인): 58297b8 재푸시 런에서 `layout-shift.e2e.ts:33` "화면 1: 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1"이 **합 0.2918**로 실패. 출처 `main` · `p.lead` · `h1` · 칩 자리 표시 — 카드가 아니라 상단 칩 줄 아래 전부가 밀렸다. 러너(ubuntu)는 한글 대체 글꼴이 넓어, 첫 칩이 값을 받아 넓어지는 순간 칩 줄이 한 줄 → 두 줄(1행 `기준 데이터 10-30 생성` · `오늘 남은 질문 —`, 2행 `프롬프트 —`)로 접혔다. 맥 로컬은 줄 수가 안 바뀌어 0.0005였다. 503 실패 화면 시험은 0.0000으로 통과.
-- 수정(`web/src/ui.tsx` · `styles.css`): 상단 칩 줄(`ul.chips.status`, 모든 화면 공통)을 **줄바꿈 없는 한 줄 + 넘치면 가로 스크롤**로. 스크롤 막대는 숨긴다(막대가 생기고 없어지며 줄 높이가 바뀌지 않게), 칩은 `white-space: nowrap` · `flex: none`. 줄 수가 글꼴 폭 · 값 길이와 무관하게 1이다. 문구 · 순서(설계서 §8 공통) · 목록 역할 · 라벨 "데이터 상태"는 그대로. 자리 표시 글자 수 맞추기는 쓰지 않았다.
+- 경과: 처음(e962d34)에는 칩 줄을 한 줄 + 가로 스크롤(막대 숨김)로 고정했다 — 밀림은 잡혔지만 390px에서 셋째 칩(프롬프트 버전 — §8 공통 · §1.4에서 평가자가 봐야 하는 값)이 화면 밖에 숨고 "더 있다"는 신호가 없어(감독 검토) 걷어 냈다.
+- 지금 방식(7aa9cee, `web/src/ui.tsx` · `Shell.tsx` · `styles.css`): **줄바꿈은 그대로**(좁은 화면에서도 칩 3개가 스크롤 없이 보인다) + **값과 같은 모양의 자리 표시**. 칩마다 올 값과 같은 꼴(같은 글자 수 · 같은 종류의 글자, 흔한 값 중 가장 긴 것)을 `data-ghost`로 품고 `::after`(`visibility: hidden` · 높이 0 · 줄바꿈 없음)가 그 폭만큼 자리를 잡는다 — 값이 오기 전 · 뒤 칩 폭이 글꼴과 무관하게 같아 줄바꿈 위치가 바뀌지 않는다.
+  - 자리 모양: `기준 데이터 00-00 생성`(설계사 화면은 값 전부터 ` · 데모 설계사 0`까지 — `Shell`이 `agent`를 넘긴다) · `오늘 남은 질문 00회`(사용자 예산 10 = 두 자리) · `프롬프트 answer=v00`(v10 이상까지).
+  - 값 칩에도 같은 자리 모양을 둬 칩 폭 = max(자리 모양, 값). 숫자는 `font-variant-numeric: tabular-nums`.
+  - 보이는 문구("기준 데이터 확인 중" · "—")와 `textContent`는 그대로 — 숨긴 꼴은 가상 요소라 textContent에 없고, `visibility: hidden`이라 보조 기술에 읽히지 않는다(감독 예시의 `aria-hidden` 스팬 대신 가상 요소를 쓴 이유: 칩 텍스트를 감싸지 않아 기존 시험 · 문구가 그대로다).
+  - 칩 줄은 412px(Pixel 7)에서도 두 줄이 됐다(자리 모양이 값보다 조금 넓다) — 값 전 · 뒤 같은 두 줄이라 밀림은 없다.
 - 재현 방법과 한계: 러너 글꼴을 로컬에 그대로 가져올 수 없어(웹폰트 · 글꼴 파일 추가 없음) **첫 그리기 전에 `* { font-family: monospace !important; letter-spacing: <n>em !important; }`를 주입**해(Playwright `addInitScript` — `addStyleTag`는 그린 뒤라 글꼴 바뀜 자체가 밀림으로 잡힌다) 넓은 글꼴 기기를 흉내 냈다. 줄이 접히는 문턱은 글꼴마다 달라 자간을 0 · 0.05 · 0.1 · 0.15 · 0.2 · 0.25em 여섯 단계로 돌린다. 글꼴 자체(맥의 monospace + 한글 대체)는 러너와 다르다 — 러너 확인은 다시 푸시한 뒤.
-- 측정(Pixel 7 · 412px, 지연 1초):
+- 측정(Pixel 7 · 412px, 지연 1초 — 화면 3은 `/me` · `/me/limits` 둘 다 지연):
 
-| 경우 | 수정 전(58297b8) | 수정 뒤 |
-|---|---|---|
-| 화면 1 · 기본 글꼴 | 합 0.0005 · 칩 줄 37.19 → 37.19px | 0.0005 · 37.19 → 37.19 |
-| 화면 1 · 넓은 글꼴 자간 0 ~ 0.15em | 0.0003 ~ 0.0005 · 33.61 → 33.61 | 0.0003 ~ 0.0005 · 33.61 → 33.61 |
-| 화면 1 · 넓은 글꼴 자간 0.2em | **0.2762 · 33.61 → 61.22px — 실패** | 0.0006 · 33.61 → 33.61 |
-| 화면 1 · 넓은 글꼴 자간 0.25em | **0.2876 · 33.61 → 61.22px — 실패** | 0.0006 · 33.61 → 33.61 |
-| 화면 3 · `/me` 지연 · 기본 글꼴 | 칩 줄 68.38 → 68.38px(값 전 · 뒤 모두 두 줄) | 37.19 → 37.19 |
-| 화면 3 · `/me` 지연 · 넓은 글꼴 6단계 | 61.22 → 61.22(모두 두 줄) | 33.61 → 33.61 |
+| 경우 | 58297b8(원래) | e962d34(한 줄 + 스크롤 — 철회) | 7aa9cee(지금) |
+|---|---|---|---|
+| 화면 1 · 기본 글꼴 | 합 0.0005 · 칩 줄 37.19 → 37.19px | 0.0005 · 37.19 → 37.19 | **0.0000** · 68.38 → 68.38 |
+| 화면 1 · 넓은 글꼴 자간 0 ~ 0.15em | 0.0003 ~ 0.0005 · 33.61 → 33.61 | 0.0003 ~ 0.0005 · 33.61 → 33.61 | **0.0000** · 61.22 → 61.22 |
+| 화면 1 · 넓은 글꼴 자간 0.2em | **0.2762 · 33.61 → 61.22px — 실패** | 0.0006 · 33.61 → 33.61 | **0.0000** · 61.22 → 61.22 |
+| 화면 1 · 넓은 글꼴 자간 0.25em | **0.2876 · 33.61 → 61.22px — 실패** | 0.0006 · 33.61 → 33.61 | **0.0000** · 61.22 → 61.22 |
+| 화면 3 · 기본 글꼴 | 칩 줄 68.38 → 68.38px | 37.19 → 37.19 | 68.38 → 68.38 |
+| 화면 3 · 넓은 글꼴 6단계 | 61.22 → 61.22 | 33.61 → 33.61 | 61.22 → 61.22 |
 
-  화면 3 경우는 수정 전에도 실패하지 않았다 — 설계사 화면의 첫 칩은 `· 데모 설계사 1`이 붙어 길어서, 412px에서는 값이 오기 전에도 이미 두 줄이었다(줄 수가 바뀌지 않음). 수정 뒤에는 한 줄이라 화면 2 · 3 · 4 · 7 머리도 낮아졌다. 로그 `docs/evidence/logs/phase-8-wrapup-chips-before.log` · `phase-8-wrapup-chips-after.log`.
-- 390px 확인(시험 2건 — 기본 · 넓은 글꼴 0.25em, 화면 3): 칩 3개 문구 · 순서 그대로, 한 줄, 칩마다 가로로 스크롤해 칩 전체가 줄 안에 들어온다(잘려 닿을 수 없는 칩 없음). 칩 줄 scrollWidth / clientWidth = 기본 496 / 358 · 넓은 글꼴 601 / 358 — 처음 화면에서는 둘째 칩이 오른쪽 끝에서 잘려 보이고, 밀면 셋째까지 보인다. 캡처(로컬, `E2E_CAPTURE=1`): `docs/evidence/captures/phase-8-local-chips-390.png` · `…-390-scrolled.png`(끝까지 민 상태) · `…-390-wide.png` · `…-390-wide-scrolled.png`. 로그 `phase-8-wrapup-chips-390.log`.
-- 알려 둘 것: 스크롤 막대를 숨겨서, 넘친다는 신호는 오른쪽 끝에서 잘린 칩뿐이다(터치 · 트랙패드로 민다). 칩은 버튼이 아니라 포커스로 닿지 않는다(전과 같다).
-- E2E 수: layout-shift.e2e.ts 2 → 17건(글꼴 7가지 × 화면 1 · 3 + 503 + 390px 2). E2E 벽시계 24초 → 48초.
+  58297b8 · e962d34의 화면 3은 `/me`만 늦춘 값이다(첫 칩은 이미 값이 온 상태). 화면 3은 원래 코드에서도 실패하지 않았다 — 설계사 화면 첫 칩은 ` · 데모 설계사 1`이 붙어 길어 412px에서 값 전 · 뒤 모두 두 줄이었다. 로그 `docs/evidence/logs/phase-8-wrapup-chips-before.log`(58297b8) · `phase-8-wrapup-chips-after.log`(e962d34) · `phase-8-wrapup-chips-ghost.log`(지금).
+- 가로 넘침(값 온 뒤, 시험 2건 — 390 · 412px, 화면 1과 화면 3): 칩 줄 scrollWidth / clientWidth = 390px 358 / 358(화면 1 · 3) · 412px 380 / 380, 문서 가로 넘침 0, 칩 3개 모두 뷰포트 안 · 칩 안 글자 잘림 없음. 넓은 글꼴(자간 0.25em) 390px 화면 3도 358 / 358, 칩 오른쪽 끝 최대 335 / 390.
+- 캡처(로컬, `E2E_CAPTURE=1`): `docs/evidence/captures/phase-8-local-chips-390.png`(화면 3 — 칩 3개, 1행 기준 데이터 · 2행 남은 질문 · 프롬프트) · `phase-8-local-chips-390-screen1.png`(화면 1) · `phase-8-local-chips-390-wide.png`(넓은 글꼴). 가로 스크롤 때의 `…-scrolled.png` 두 장은 지웠다.
+- 시험: `layout-shift.e2e.ts` 18건(글꼴 7가지 × 화면 1 · 3 + 503 + 390 · 412px 넘침 2 + 넓은 글꼴 390px 1). e962d34의 가로 스크롤 전용 시험 2건(칩마다 밀어 넣기)은 지웠다. 단위 시험 `web/test/App.test.tsx` "자리 모양 = 값 꼴"(숫자를 0으로 바꾼 값이 자리 모양의 앞부분, 화면 1 · 설계사 화면 값 전 자리 모양) 1건, `web/test/ask.test.tsx` 칩 정규식을 속성 추가에 맞췄다(단언 그대로). E2E 벽시계 48초(같은 페이지 재사용은 지연 시험마다 상태가 달라 하지 않았다).
 
 ## 시험 · 검사
 | 검사 | 결과 |
@@ -224,9 +229,10 @@ lighthouse는 저장소 의존성이 아니다(`pnpm dlx`로 그때 받는다). 
 | 마무리 뒤 lint · typecheck(web · worker · gen · grounding) · web 빌드 | 통과 — `phase-8-wrapup-lint.log` · `phase-8-wrapup-typecheck.log` · `phase-8-wrapup-web-build.log` |
 | 마무리 뒤 `bundle:size` | 89,349 B / 250,000 B 통과(meta description으로 index.html이 커짐 — 89,085 → 89,349) — `phase-8-wrapup-bundle-size.log` |
 | 마무리 뒤 E2E 전체 | 기본 37 + 저하 모드 4 통과, 벽시계 24.6초, 캡처 변경 없음 — `phase-8-wrapup-e2e.log` |
-| 칩 줄 수정 뒤 `pnpm -r test` | worker 545 · gen 273 · evals 86 · grounding 86 · web 108 — 전부 통과, `phase-8-wrapup-chips-pnpm-r-test.log` |
-| 칩 줄 수정 뒤 lint · web typecheck · 빌드 · `bundle:size` | 통과 · 89,419 B / 250,000 B — `phase-8-wrapup-chips-lint.log` · `…-typecheck.log` · `…-web-build.log` · `…-bundle-size.log` |
-| 칩 줄 수정 뒤 E2E 전체 2회 | 기본 52 + 저하 모드 4, 2회 모두 통과(각 48초), 캡처 변경 없음 — `phase-8-wrapup-chips-e2e-run1.log` · `run2.log` |
+| 칩 줄 1차 수정(e962d34, 철회) 뒤 | `pnpm -r test` 통과(web 108) · lint · typecheck · 빌드 · 89,419 B · E2E 기본 52 + 저하 4 ×2 — `phase-8-wrapup-chips-*.log` |
+| 칩 줄 지금 방식(7aa9cee) 뒤 `pnpm -r test` | worker 545 · gen 273 · evals 86 · grounding 86 · web 109 — 전부 통과, `phase-8-wrapup-chips2-pnpm-r-test.log` |
+| 같은 때 lint · web typecheck · 빌드 · `bundle:size` | 통과 · 89,515 B / 250,000 B — `phase-8-wrapup-chips2-lint.log` · `…-typecheck.log` · `…-web-build.log` · `…-bundle-size.log` |
+| 같은 때 E2E 전체 2회 | 기본 53 + 저하 모드 4, 2회 모두 통과(각 48초), 캡처 변경 없음 — `phase-8-wrapup-chips2-e2e-run1.log` · `run2.log` |
 
 e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 — web에 @types/node 없음, Playwright가 변환만 한다).
 
@@ -238,7 +244,7 @@ e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 �
 - 설계서 v0.1.56(§8-4 · §8 끝 · §12 Phase 8)
 - 항목 1: `README.md` · `docs/limits-check.md` · `gen/scripts/readme-links.ts` · `gen/test/readme-links.test.ts` · `gen/test/readme-links.pending.txt` · 설계서 v0.1.55(§10)
 - 통합: `web/scripts/examples.reference.json` · 설계서 v0.1.57(§8-4) · `web/e2e/screens.e2e.ts`(캡처 조건) · `docs/README-draft.md`(안내만)
-- 칩 줄 수정: `web/src/ui.tsx`(`chips status`) · `web/src/styles.css`(`.chips.status`) · `web/e2e/layout-shift.e2e.ts`(넓은 글꼴 · 화면 3 · 390px)
+- 칩 줄 수정: `web/src/ui.tsx`(`CHIP_GHOST` · `data-ghost` · `agent`) · `web/src/screens/Shell.tsx` · `web/src/styles.css`(`.chips.status .chip[data-ghost]::after`) · `web/e2e/layout-shift.e2e.ts`(넓은 글꼴 · 화면 3 · 390 · 412px) · `web/test/App.test.tsx`
 - 마무리: `web/src/screens/SelectAgent.tsx` · `web/src/styles.css`(자리 표시) · `web/index.html`(meta description) · `web/public/robots.txt` · `web/e2e/layout-shift.e2e.ts` · `web/e2e/seo.e2e.ts` · `web/scripts/lighthouse-summary.mjs` · `lighthouse-summary.d.mts` · `web/test/lighthouse-summary.test.ts` · `web/scripts/public-capture.mjs` · `public-capture.d.mts` · `web/test/public-capture.test.ts`
 
 ## 결정 · 편차
@@ -270,5 +276,5 @@ e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 �
 4. Lighthouse 본 측정 · 공개 URL 7화면 캡처 · 총 LLM 호출 수 · 비용 0원 대시보드 캡처가 남았다(배포 뒤). README에는 Lighthouse 수치를 아직 넣지 않았다(본 측정 뒤).
 6. 다른 화면의 같은 꼴(데이터가 뒤늦게 그려지며 아래를 민다)은 고치지 않았다 — 화면 2 · 3 · 5 · 6은 `Status`("불러오는 중…" 한 줄) 다음에 데이터를 그리고 그 아래에는 바닥글(footer)만 있다. 바닥글이 화면 안에 보이는 짧은 페이지면 같은 밀림이 잡힐 수 있다(화면 2는 월 요약과 라인 목록을 따로 불러와 두 번 그린다). Lighthouse 측정 대상은 `/`뿐이다.
 7. 러너 번들 값(89,271 B)과 로컬 값(89,085 B)이 다르다 — 원인은 보지 않았다(상한까지 여유 크다).
-8. 상단 칩 줄은 스크롤 막대를 숨긴 가로 스크롤이라 좁은 화면에서는 오른쪽 칩이 잘려 보인다(밀면 보인다). 넘침 신호(그라데이션 등)는 넣지 않았다.
+8. 상단 칩 자리 모양의 남는 위험: 실제 값이 자리 모양보다 길어지면(남은 질문 100회 이상 — 사용자 예산을 100 이상으로 올릴 때, 프롬프트 버전 세 자리 이상, 데모 설계사 10번 이상) 그 칩이 값 뒤에 넓어져 줄 경계에 걸리면 칩 줄이 한 줄 높이만큼 밀릴 수 있다. 자리 모양은 지금 흔한 값 중 가장 긴 꼴(`00회` · `v00`)로 잡았다.
 5. 칩 참조 목록(`web/scripts/examples.reference.json`)은 관문 기준 런이 바뀌면 손으로 다시 뽑아야 한다 — 시험은 "id ⊂ 골든"만 보고 원격 런과의 일치는 보지 않는다.
