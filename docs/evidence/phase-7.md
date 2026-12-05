@@ -3,13 +3,13 @@
 - 수행일: 2026-11-20(항목 3·4 선행분, 로컬 브랜치 `phase-7/rebuild` · `phase-7/observability`) · 2026-12-04(새 기준 `b02a539` 위로 올려 `phase-7/integration`으로 합침) · 2026-12-04(항목 2, 로컬 브랜치 `phase-7/stream-switch` — `phase-7/integration` 끝 `2ea89cf`에서) · 2026-12-04(항목 1, 로컬 브랜치 `phase-7/weekly` — `phase-7/stream-switch` 끝 `cb70b63`에서)
 - 기준 문서: 설계서 v0.1.54 §3.4-1 · §4.1 머리 · §6.2(평가 배치 예약) · §7(/budget) · §10.4 · §11 CI/CD · §12 Phase 7 · v0.1.53 §4.1(b)(스트림이 바뀔 때) · §5.4(기본 스트림) · v0.1.52 §5.4(재구축) · §7("운영 로그") · §11(관측 · CI/CD) · §14.1-6 · §14.1-10, PHASES.md Phase 7, DECISIONS 2026-12-04(§14.1-6 · §14.1-10)
 - 도구 버전: node v25.5.0, pnpm 10.28.2, wrangler 4.153.0, openjdk 25.0.5
-- 상태: 항목 1(weekly-generate.yml — 워크플로·체인 스크립트·예약 런타임, 로컬 체인 실행·run 블록 리허설까지) · 항목 2(스트림 교체 — 로컬 통합 시험) · 항목 3(재구축) · 항목 4(운영 로그) 로컬 완료. **완료 기준 1(배치 1회 완주 로그)은 미실행** — main 머지 뒤 첫 수동 실행 대기. Phase 6 종료 전 선행(운영자 일임 2026-11-20, 승인 2026-12-04).
+- 상태: 항목 1(weekly-generate.yml — 워크플로·체인 스크립트·예약 런타임, 로컬 체인 실행·run 블록 리허설까지) · 항목 2(스트림 교체 — 로컬 통합 시험) · 항목 3(재구축) · 항목 4(운영 로그) 로컬 완료. **완료 기준 1(배치 1회 완주 로그)은 미실행** — main 머지 뒤 첫 수동 실행 대기. Phase 6 종료 전 선행(운영자 일임 2026-11-20, 승인 2026-12-04). 2026-12-05 운영자 예행 1회(평가 건너뜀 — 체인 7단계 ok · LLM 0, 완주 아님)와 주간 요약 제목 고침("완주"는 체인 ok + 평가 성공일 때만) — 아래 "주간 워크플로 예행".
 
 ## 완료 기준 대조
 
 | # | 완료 기준(PHASES.md 원문) | 결과 | 증거 |
 |---|---|---|---|
-| 1 | 배치 1회 완주 로그(각 단계 소요·LLM 호출 수) | **미실행 — main 머지 뒤 수동 실행 대기** | 워크플로(`weekly-generate.yml`)는 아직 한 번도 돌지 않았다. 한 것은 로컬뿐: 체인 스크립트 로컬 실행(아래 "항목 1" — 6단계 ok · 원격 skipped · LLM 호출 0 · 2.0s)과 워크플로 run 블록 리허설(chain · reserve · summary 블록을 떼어 원격 대신 로컬 D1로, 평가는 건너뜀 — `docs/evidence/logs/phase-7-weekly-rehearsal.log`). 평가 60문항·원격 예약·원격 읽기 확인·artifact 한 표는 첫 수동 실행에서 나온다 |
+| 1 | 배치 1회 완주 로그(각 단계 소요·LLM 호출 수) | **미실행 — 본 실행 대기**(예행 1회는 평가를 건너뛰어 완주가 아니다) | 2026-12-05 운영자 예행(런 47474193942, `skip_eval=true`)에서 체인 7단계 ok · LLM 호출 0 · 예약 없음 · 평가 skipped — 아래 "주간 워크플로 예행". 평가 60문항 · 예약 쓰기 · 원격 적재가 든 본 실행은 아직이다. 그 전 기록: 워크플로는 예행 전까지 한 번도 돌지 않았다. 한 것은 로컬뿐: 체인 스크립트 로컬 실행(아래 "항목 1" — 6단계 ok · 원격 skipped · LLM 호출 0 · 2.0s)과 워크플로 run 블록 리허설(chain · reserve · summary 블록을 떼어 원격 대신 로컬 D1로, 평가는 건너뜀 — `docs/evidence/logs/phase-7-weekly-rehearsal.log`). 평가 60문항·원격 예약·원격 읽기 확인·artifact 한 표는 첫 수동 실행에서 나온다 |
 | 2 | 새 해시 전환 후 화면 정상·구 설명 미노출 | 통과(로컬 통합 시험 — 운영 전환은 하지 않았다) | 아래 "항목 2". DECISIONS 2026-12-04 §14.1-6 (c)대로 운영 스트림(`fca1971c…`)은 바꾸지 않고 시험용 스트림 B1·B2(커밋된 플랜을 계약 하나만 바꿔 전개 — LLM 호출 0)로 증명. gen `test/stream-switch.test.ts`(node:sqlite: A 적재 → B1 비활성 슬롯 적재·재검사 → 이월 설명 591건 → `UPDATE` 한 문장 전환 → 활성 1행·활성 슬롯 = B1 뷰·설명 표에 두 해시·설명 전수 재검증 위반 0 → `--rollback` A, 첫 활성화 뒤 모든 문장 직후 활성 행 정확히 1개) · worker `test/stream-switch.test.ts`(설명 API 세 곳이 활성 해시 설명만, 새 해시에 없는 대상은 null — 구 해시 것을 대신 내지 않음, 전환 뒤 같은 쿠키로 200·슬롯 b 값·ETag 바뀜, 되돌리면 반대). "화면"은 API 응답(계약 스키마 검증)으로 봤다 — 브라우저 캡처·원격 D1 전환은 하지 않았다 |
 | 3 | rebuild 결정론 테스트 통과 | 통과(로컬) | 아래 "항목 3" — `gen/test/rebuild.test.ts` 9건, 로컬 D1 재구축 6회(11-20 5회 + 12-04 통합 1회) 전체 체크섬 모두 `a3399ed9…` |
 
@@ -215,8 +215,35 @@ $ cd worker && NO_COLOR=1 pnpm exec vitest run test/log.test.ts test/ask-log.tes
 - 운영 확인(02:37 UTC, 공개 URL): `/api/v1/health` ok(스트림 `fca1971c…`, 라인 5,200) · `/api/v1/me` promptVersions answer=v3 · `/api/v1/budget` `today.reserved` = groq 0 · workers-ai 0 · openrouter 0(칸이 생김), 상한 groq 55 · workers-ai 80 · openrouter 15 · 질문 75 — 예약 행이 없어 예산 동작은 머지 전과 같다. GitHub가 `weekly-generate`를 active 워크플로로 인식.
 - 첫 실행 전 검토(감독): `skip_eval=true`면 WAI=0이라 예약 쓰기가 없고 LLM 호출 0 · 원격은 SELECT만(워크플로 reserve 단계). `actions/download-artifact@v7` 태그는 있다(v7 · v7.0.0). Claude의 예행 실행 시도(`gh workflow run weekly-generate.yml --ref main -f skip_eval=true -f wai_calls=0`)는 세션 권한 분류기가 거부했다(우회하지 않음) — 워크플로 실행은 운영자가 직접 한다.
 
+## 주간 워크플로 예행(2026-12-05 — 평가 건너뜀)
+
+완료 기준 1은 **그대로 미실행**이다 — 예행은 평가 60문항을 건너뛴 실행이라 "배치 1회 완주"가 아니다. 아래는 운영자가 돌린 예행의 사실(감독 세션이 확인)과 산출물 사본이다.
+
+- 런 47474193942, `workflow_dispatch`(`skip_eval=true` · `wai_calls=0`), 운영자 실행, 2026-12-05 03:36:31 → 03:38:47 UTC, 성공. 잡: chain 03:36:34 → 03:37:53 · reserve 03:37:56 → 03:38:34 · eval **skipped** · summary 03:38:35 → 03:38:47.
+- 체인 7단계 모두 ok(39.1s, **LLM 호출 0**): 플랜 재생(계약 426) · 전개(이벤트 9,439) · G1·G2·G3 · 해시 = ACTIVE `fca1971cdbce` · 사규집 `0453f7d205db`(조항 40 · 청크 40) · 설명 대상 591 = 활성 PASS 591 · 원격 읽기 전용 확인 34.0s(원격 활성 = ACTIVE · 재검증 607행 위반 0).
+- reserve: 요청 0 → 예약 없음(예약 쓰기 없음), 런타임 실효 상한 80. summary: 한 표 생성 — `actions/download-artifact@v7`이 동작했다(아래 "결정·편차"에서 첫 실행으로 미뤄 둔 확인).
+- 흠: summary.md 제목이 평가를 건너뛰었는데도 "주간 배치 — 완주"였다. → 고침(`gen/weekly/summary.ts`, 아래).
+- 예행으로 확인되지 **않은** 것: 예약 쓰기(`reserve:provider:workers-ai`) · `workflow_call`로 부르는 평가 60문항 · 원격 `eval_run` 적재 · `/api/v1/budget` today.reserved.workers-ai = 60.
+- 산출물 사본(artifact `weekly-chain` · `weekly-summary` 원문 그대로): `docs/evidence/logs/phase-7-weekly-rehearsal-47474193942/`(`chain.log` · `chain.json` · `summary.md` · `summary.json`).
+
+### 주간 요약 제목 고침(2026-12-05, `gen/weekly/summary.ts`)
+
+- 전: 제목 = `ok ? "완주" : "미완주"`, `ok`는 "체인 ok + 예약 · 평가가 success 또는 skipped" — 평가를 건너뛰어도 "완주". 실패가 있으면 "미완주"만 나오고 무엇이 실패했는지는 제목에 없었다. 체인 요약(`chain.json`)이 ok인데 chain 잡이 실패한 경우는 실패로 세지 않았다.
+- 뒤: summary.json에 `status`(`complete` · `chain-only` · `incomplete`)와 `failed`(실패한 잡) 칸, 제목은 셋 중 하나 — `ok`의 뜻(실패 없음)은 그대로.
+
+| 경우 | 제목 |
+|---|---|
+| 체인 ok + 평가 success(또는 잡 결과 없이 평가 산출물 있음) | `주간 배치 — 완주` |
+| 실패 없음 + 평가 skipped(예행 47474193942) | `주간 배치 — 체인만(평가 건너뜀)` |
+| 체인 · 예약 · 평가 중 실패(failure · cancelled 등) | `주간 배치 — 미완주(실패: 체인 · 예약(failure) · 평가(cancelled))`처럼 실패한 잡을 모두 |
+
+- 시험 `gen/test/weekly-reserve.test.ts` +3(12 → 15): 평가 skipped(예행과 같은 입력) → 체인만 · 제목에 "완주" 없음, 평가 성공 → 완주(잡 결과 없이 산출물만 있어도), 실패 7가지(체인 ok=false · 체인 요약 없음 + failure · 요약 없음 + success · chain.json ok인데 잡 failure · 예약 failure · 평가 failure · 평가 cancelled, 셋 다 실패면 셋 모두 제목에). 워크플로 YAML은 그대로(같은 인자).
+- 예행 산출물 `chain.json`으로 고친 스크립트를 다시 돌리면(예약 요청 0 · 평가 skipped) 제목이 `## 주간 배치 — 체인만(평가 건너뜀)`이다(로컬, LLM 0). 사본의 `summary.md`는 예행 당시 출력 그대로 둔다.
+- `pnpm -r test` gen 273 → 276, 전부 통과(`docs/evidence/logs/phase-8-final-pnpm-r-test.log`).
+
 ## 산출물
 
+- 예행 산출물 사본 `docs/evidence/logs/phase-7-weekly-rehearsal-47474193942/`, 제목 고침 `gen/weekly/summary.ts` · `gen/test/weekly-reserve.test.ts`(2026-12-05)
 - 항목 1: `.github/workflows/weekly-generate.yml`, `.github/workflows/eval-on-prompt-change.yml`(`workflow_call` · 원격 적재 조건), `gen/weekly/chain.ts`(`weekly`) · `reserve.ts`(`weekly:reserve`) · `summary.ts`(`weekly:summary`), `gen/world/plan.ts`(`buildPlan`에 재생 원본 인자), `gen/test/weekly-chain.test.ts` · `weekly-reserve.test.ts`, `worker/src/llm/budget.ts`(`effectiveCaps` · `usageOn` 예약) · `worker/src/db/ScopedQuery.ts`(`budgetRows`에 예약 행) · `worker/src/api/ask.ts`(실효 상한), `contracts/api/v1/copilot-overlay.json`(`BudgetUsage` · `BudgetResponse`), `web/src/api.ts` · `web/src/screens/Budget.tsx`, 시험(worker budget · ask, web budget), `docs/RUNBOOK-replan.md`, 설계서 v0.1.54
 - 항목 2: `gen/explain/diff.ts`(`explain:diff` — 판정 · `--carry` · 생성 대상), `gen/scripts/stream-variant.ts`(`stream:variant` — 시험용 스트림 B1·B2), `gen/load/views.ts`(`pickStream` ACTIVE 규칙 · 스트림 폴더 인자 · 뷰 임시 폴더), `gen/load/flow.ts` · `d1.ts`(`--no-switch`), `data/stream/ACTIVE`, `gen/test/stream-switch.test.ts` · `pick-stream.test.ts`, `worker/test/stream-switch.test.ts`, 설계서 v0.1.53
 - `gen/load/rebuild.ts`, `gen/load/d1.ts`(설명 레코드 읽기·사규집·스텁 적재를 함수로 분리), `gen/test/rebuild.test.ts`, 루트·gen `package.json`의 `rebuild` 스크립트
@@ -255,15 +282,15 @@ $ cd worker && NO_COLOR=1 pnpm exec vitest run test/log.test.ts test/ask-log.tes
 
 ## 사람 작업
 
-- [ ] 예행(선택) `gh workflow run weekly-generate.yml --ref main -f skip_eval=true -f wai_calls=0` — LLM 호출 0 · 예약 쓰기 없음 · 원격 SELECT만(위 "PR #18 머지 · 배포 확인") — 담당: 운영자
+- [x] 예행(선택) `gh workflow run weekly-generate.yml --ref main -f skip_eval=true -f wai_calls=0` — 운영자 2026-12-05 03:36 UTC(런 47474193942, 아래 "주간 워크플로 예행" — 평가 건너뜀, 완주 아님) — LLM 호출 0 · 예약 쓰기 없음 · 원격 SELECT만(위 "PR #18 머지 · 배포 확인") — 담당: 운영자
 - [ ] 항목 1 첫 수동 실행(main 머지 완료 2026-12-05 — `gh workflow run weekly-generate.yml --ref main`, 기본 입력) — **2026-12-06 02:05 UTC 이후**(PR #16 실런의 Groq 약 11만 토큰이 풀린 뒤), 밤 KST(UTC 날 안에서 끝나게, UTC 23시 전 시작), **평가 60문항은 PR 관문 실런과 24시간 이상 띄운다**(Groq TPD), 설명 배치(daily-explain) 날이 아닌 날. 끝나면 artifact `weekly-summary`(한 표)와 실행 로그를 증거로 — 완료 기준 1 — 담당: 운영자
-- [ ] 첫 실행에서 확인: `/api/v1/budget` today.reserved.workers-ai = 60 · Workers AI cap 20(배포는 이 브랜치를 포함 — 2026-12-05 02:23 UTC 버전 `1f813a16…`), `actions/download-artifact@v7` 동작, 원격 eval_run 적재 행 — 담당: 운영자
+- [ ] 첫 실행에서 확인: `/api/v1/budget` today.reserved.workers-ai = 60 · Workers AI cap 20(배포는 이 브랜치를 포함 — 2026-12-05 02:23 UTC 버전 `1f813a16…`), ~~`actions/download-artifact@v7` 동작~~(예행에서 확인), 원격 eval_run 적재 행 — 담당: 운영자
 - [ ] 첫 수동 완주 뒤 cron 켜기(`# schedule:` 두 줄 주석 해제 커밋) — 담당: 운영자
 - [ ] 운영 재플랜(§14.1-6 (c)의 수동 작업 — 실호출 비용을 적고 실행, 필요할 때만) — 담당: 운영자
 
 ## 남은 이슈
 
-- 항목 1 워크플로는 한 번도 돌지 않았다 — 완료 기준 1 미충족(첫 수동 실행 대기). 스트림 교체 단계(`explain:diff --carry` → 설명 배치 → `load:d1 --no-switch` → `--explain` → 전환)는 주간 체인에 넣지 않고 `docs/RUNBOOK-replan.md`에 적었다.
+- 항목 1 워크플로는 예행 1회(평가 건너뜀)만 돌았다 — 완료 기준 1 미충족(본 실행 대기). 본 실행 뒤 `phase-8.md` "총 LLM 호출 수" 표의 주간 배치 행과 합계도 갱신한다. 스트림 교체 단계(`explain:diff --carry` → 설명 배치 → `load:d1 --no-switch` → `--explain` → 전환)는 주간 체인에 넣지 않고 `docs/RUNBOOK-replan.md`에 적었다.
 - 평가 잡이 `eval-live` 줄에서 PR 관문 실런을 기다리면 예약 날(UTC)을 넘길 수 있다 — 사전 점검은 예약 잡 시점만 본다. 그 경우 평가의 Workers AI 호출이 예약 없는 다음 날에 걸린다(그날 런타임 상한 80과 겹침). 첫 실행은 PR 실런이 없는 시간에.
 - 같은 UTC 날에 주간 배치를 다시 돌리면 앞선 예약 60이 있어 사전 점검이 평가 Workers AI를 0으로 한다(보수적 — 앞선 평가의 호출이 원격 카운터에 없어서).
 - 완료 기준 2는 로컬 통합 시험으로만 확인했다 — 원격 D1 전환·브라우저 화면 캡처는 하지 않았다(운영 재플랜은 수동 작업, DECISIONS 2026-12-04 §14.1-6 (c)). 운영 재플랜 비용: 새 플랜이면 설명 거의 전부(591건 — 강제 주입 계약에서 온 것만 남을 가능성) ÷ 하루 90회 ≈ 7일, 골든 60문항 기대 사실 재도출.

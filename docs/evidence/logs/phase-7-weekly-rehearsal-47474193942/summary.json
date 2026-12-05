@@ -1,0 +1,102 @@
+{
+  "kind": "weekly-summary",
+  "version": 1,
+  "ok": true,
+  "rows": [
+    {
+      "stage": "체인 · 플랜 재생(녹화)",
+      "result": "ok",
+      "durationMs": 80,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 전개",
+      "result": "ok",
+      "durationMs": 136,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 검증 G1·G2·G3",
+      "result": "ok",
+      "durationMs": 2547,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 해시 대조(ACTIVE)",
+      "result": "ok",
+      "durationMs": 0,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 사규집 재생 대조",
+      "result": "ok",
+      "durationMs": 44,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 설명 대상 대조",
+      "result": "ok",
+      "durationMs": 2259,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 원격 읽기 전용 확인",
+      "result": "ok",
+      "durationMs": 33999,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "예약(사전 점검 → 예약 한 문장)",
+      "result": "예약 없음",
+      "durationMs": null,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": "요청 0 — 예약하지 않는다(Groq만) · 런타임 실효 상한 80"
+    },
+    {
+      "stage": "평가 60문항(eval-on-prompt-change 재사용)",
+      "result": "skipped",
+      "durationMs": null,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": "평가 산출물 없음"
+    }
+  ],
+  "llmCalls": {
+    "generation": 0,
+    "evalGroq": 0,
+    "evalWorkersAi": 0
+  }
+}
