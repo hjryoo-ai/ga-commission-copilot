@@ -1,0 +1,10 @@
+== web: pnpm exec tsc --noEmit -p .
+exit=0
+== worker: pnpm exec tsc --noEmit -p .
+exit=0
+== gen: pnpm exec tsc --noEmit -p .
+exit=0
+== packages/grounding: pnpm exec tsc --noEmit -p .
+exit=0
+== evals: pnpm exec tsc --noEmit -p .
+exit=0
