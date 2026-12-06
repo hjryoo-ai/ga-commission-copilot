@@ -28,14 +28,14 @@
 | 6 | `/budget` | 오늘 예산 사용량, 공급자별 호출, 폴백 분포 |
 | 7 | `/answers/:id` | 답변 재현: 검색 청크 → 툴 호출 → 프롬프트 → 모델 출력 → 검증 결과 |
 
-화면 2·3·4·7은 화면 1에서 설계사를 고른 세션에서만 열린다(화면 7은 그 세션이 받은 답변만). 화면 5·6은 누구나 볼 수 있다. 화면 4의 예시 질문 칩 6개는 고른 설계사의 골든 질문에서 뽑는다(유형마다 하나 + 관문 기준 런에서 통과한 문항 위주, 설계서 §8-4).
+화면 2·3·4·7은 화면 1에서 설계사를 고른 세션에서만 열린다(화면 7은 그 세션이 받은 답변만). 화면 5·6은 누구나 볼 수 있다. 화면 4의 예시 질문 칩 6개는 고른 설계사의 골든 질문에서 뽑는다(유형마다 하나 + 활성 프롬프트의 60문항 런 전부에서 통과한 문항 위주, 설계서 §8-4).
 
 E2E(Playwright, 로컬 `wrangler dev --local` — 공개 URL이 아니다)
-- 시험: [`web/e2e/all-screens.e2e.ts`](web/e2e/all-screens.e2e.ts)(화면 7개 × 데모 설계사 3명, 화면 값을 로컬 D1과 대조), [`web/e2e/degraded.e2e.ts`](web/e2e/degraded.e2e.ts)(저하 모드 — 예산 0), [`web/e2e/screens.e2e.ts`](web/e2e/screens.e2e.ts)(Phase 2·3 화면 1~3), [`web/e2e/layout-shift.e2e.ts`](web/e2e/layout-shift.e2e.ts)(늦은 응답·넓은 글꼴에서 레이아웃 밀림 < 0.1), [`web/e2e/seo.e2e.ts`](web/e2e/seo.e2e.ts)(robots.txt·메타 설명). 기본 53건 + 저하 모드 4건이 로컬에서 2회 연속 통과했고(2026-12-05), CI 러너(job `e2e`)에서도 통과했다(PR #19 마지막 커밋, 2026-12-05). 응답 대역 없이 진짜 서버로 — [`docs/evidence/logs/phase-8-wrapup-chips2-e2e-run1.log`](docs/evidence/logs/phase-8-wrapup-chips2-e2e-run1.log), 러너 런 번호는 [`docs/evidence/phase-8.md`](docs/evidence/phase-8.md) "PR #19 경과"
+- 시험: [`web/e2e/all-screens.e2e.ts`](web/e2e/all-screens.e2e.ts)(화면 7개 × 데모 설계사 3명, 화면 값을 로컬 D1과 대조), [`web/e2e/degraded.e2e.ts`](web/e2e/degraded.e2e.ts)(저하 모드 — 예산 0), [`web/e2e/screens.e2e.ts`](web/e2e/screens.e2e.ts)(Phase 2·3 화면 1~3), [`web/e2e/layout-shift.e2e.ts`](web/e2e/layout-shift.e2e.ts)(늦은 응답·넓은 글꼴에서 레이아웃 밀림 < 0.1), [`web/e2e/seo.e2e.ts`](web/e2e/seo.e2e.ts)(robots.txt·메타 설명). 기본 53건 + 저하 모드 4건이 로컬에서 2회 연속 통과했고(2026-12-05), CI 러너(job `e2e`)에서도 통과했다(PR #19 마지막 커밋, 2026-12-05). 칩을 다시 뽑은 뒤(2026-12-06) 로컬 1회 통과 — [`docs/evidence/logs/phase-7-close-e2e.log`](docs/evidence/logs/phase-7-close-e2e.log). 응답 대역 없이 진짜 서버로 — [`docs/evidence/logs/phase-8-wrapup-chips2-e2e-run1.log`](docs/evidence/logs/phase-8-wrapup-chips2-e2e-run1.log), 러너 런 번호는 [`docs/evidence/phase-8.md`](docs/evidence/phase-8.md) "PR #19 경과"
 - 로컬 캡처 16장: [`phase-8-local-screen1-select.png`](docs/evidence/captures/phase-8-local-screen1-select.png), [`phase-8-local-demo1-screen4-ask.png`](docs/evidence/captures/phase-8-local-demo1-screen4-ask.png), [`phase-8-local-demo1-screen7-replay.png`](docs/evidence/captures/phase-8-local-demo1-screen7-replay.png), [`phase-8-local-screen5-evals.png`](docs/evidence/captures/phase-8-local-screen5-evals.png), [`phase-8-local-screen6-budget.png`](docs/evidence/captures/phase-8-local-screen6-budget.png), [`phase-8-local-degraded-demo1-screen4-ask.png`](docs/evidence/captures/phase-8-local-degraded-demo1-screen4-ask.png) 등(`docs/evidence/captures/phase-8-local-*.png`)
 - 공개 URL 캡처 18장(2026-12-05 배포 뒤, 쿠키 없는 새 브라우저, LLM 호출 0 — 18/18 통과): [`phase-8-public-screen1-select.png`](docs/evidence/captures/phase-8-public-screen1-select.png), [`phase-8-public-demo1-screen2-statement.png`](docs/evidence/captures/phase-8-public-demo1-screen2-statement.png), [`phase-8-public-demo2-screen3-limits.png`](docs/evidence/captures/phase-8-public-demo2-screen3-limits.png), [`phase-8-public-demo3-screen4-ask.png`](docs/evidence/captures/phase-8-public-demo3-screen4-ask.png), [`phase-8-public-screen5-evals.png`](docs/evidence/captures/phase-8-public-screen5-evals.png), [`phase-8-public-screen6-budget.png`](docs/evidence/captures/phase-8-public-screen6-budget.png) 등(`docs/evidence/captures/phase-8-public-*.png`), 화면별 대조 기록 [`docs/evidence/logs/phase-8-public-capture.md`](docs/evidence/logs/phase-8-public-capture.md). 화면 4의 답 카드와 화면 7은 사람 확인(Turnstile) 뒤에만 열려 자동으로 캡처하지 않았다
 - Lighthouse 모바일(2026-12-05, 공개 `/`, lighthouse 13.7.0 · simulate 스로틀): 3회 모두 성능 100 · 접근성 100 · 권장 사항 100 · SEO 100. 고치기 전에는 성능 88 · SEO 82, CLS 0.241 → 고친 뒤 0.000(화면 1 카드 자리 표시 · 메타 설명 · robots.txt). 표 [`docs/evidence/logs/phase-8-lighthouse-summary.md`](docs/evidence/logs/phase-8-lighthouse-summary.md), 캡처 [`phase-8-lighthouse-mobile-root.png`](docs/evidence/captures/phase-8-lighthouse-mobile-root.png)
-- 번들 상한: web dist의 .html·.js·.mjs·.css를 파일마다 gzip -9로 잰 합 ≤ 250,000 B — 지금 89,515 B(main 빌드). 스크립트 [`web/scripts/bundle-size.mjs`](web/scripts/bundle-size.mjs), 시험 [`web/test/bundle-size.test.ts`](web/test/bundle-size.test.ts), 출력 [`docs/evidence/logs/phase-8-final-bundle-size.log`](docs/evidence/logs/phase-8-final-bundle-size.log). CI job `e2e`([`.github/workflows/ci.yml`](.github/workflows/ci.yml))가 번들 상한과 E2E를 돌린다
+- 번들 상한: web dist의 .html·.js·.mjs·.css를 파일마다 gzip -9로 잰 합 ≤ 250,000 B — 지금 89,482 B(2026-12-06 칩 재선정 뒤 로컬 빌드). 스크립트 [`web/scripts/bundle-size.mjs`](web/scripts/bundle-size.mjs), 시험 [`web/test/bundle-size.test.ts`](web/test/bundle-size.test.ts), 출력 [`docs/evidence/logs/phase-7-close-bundle-size.log`](docs/evidence/logs/phase-7-close-bundle-size.log). CI job `e2e`([`.github/workflows/ci.yml`](.github/workflows/ci.yml))가 번들 상한과 E2E를 돌린다
 - 기록: [`docs/evidence/phase-8.md`](docs/evidence/phase-8.md)
 
 ## 포트폴리오에서 보여 주려는 것 (설계서 부록 C)
@@ -44,13 +44,14 @@ E2E(Playwright, 로컬 `wrangler dev --local` — 공개 URL이 아니다)
 
 LLM 출력은 저장·응답 전에 모두 `GroundingVerifier`를 거친다. G4는 답의 숫자 토큰이 근거(툴 결과·검색된 조항)에 있는지, G5는 인용한 필드 경로·조항 번호가 실제로 받은 근거에 있는지, G6은 금지 표현·데이터 코드·다른 설계사 ID가 없는지 본다. 하나라도 걸리면 답 대신 고정 보류 문구가 나간다. 금액 연산은 합계·잔여·소진율만 허용하고 그 코드는 `DerivedNumbers`에만 둔다.
 
-골든 60문항 중 오답을 유도하는 문항이 8개다(`evals/cases.jsonl`의 `misleading: true`). 현재 활성 프롬프트(answer=v3)의 60문항 런(재채점 r1)에서 이 8개 중 통과한 문항은 0개다. 6개(A-12·G-19·G-22·G-25·G-29·G-31)는 검증기가 근거 없는 숫자·인용·코드를 잡아 답을 막았고, 나머지 2개는 내용 누락(G-21)과 잘못된 거부(G-38)로 실패했다. 즉 틀린 숫자가 사용자에게 나가는 것은 막았지만 맞는 답을 내는 데는 실패했다. A-12는 부록 A n=3 반복 세 런에서는 모두 통과했다.
+골든 60문항 중 오답을 유도하는 문항이 8개다(`evals/cases.jsonl`의 `misleading: true`). 현재 활성 프롬프트(answer=v3)의 60문항 런(재채점 r1)에서 이 8개 중 통과한 문항은 0개다. 6개(A-12·G-19·G-22·G-25·G-29·G-31)는 검증기가 근거 없는 숫자·인용·코드를 잡아 답을 막았고, 나머지 2개는 내용 누락(G-21)과 잘못된 거부(G-38)로 실패했다. 즉 틀린 숫자가 사용자에게 나가는 것은 막았지만 맞는 답을 내는 데는 실패했다. A-12는 부록 A n=3 반복 세 런에서는 모두 통과했다. 같은 프롬프트의 두 번째 60문항 런(주간 배치, 2026-12-06)에서도 8개 중 통과 0개였다 — 6개(A-12·G-21·G-22·G-25·G-29·G-31)는 검증기가 막았고, 2개(G-19·G-38)는 거부하지 말아야 할 질문을 거부했다.
 
 증거
 - 검증기와 시험: [`packages/grounding/src/verifier.ts`](packages/grounding/src/verifier.ts), [`packages/grounding/src/DerivedNumbers.ts`](packages/grounding/src/DerivedNumbers.ts), [`packages/grounding/test/verifier.test.ts`](packages/grounding/test/verifier.test.ts)
 - 금액 연산 위치·툴 읽기 전용·`tenant_id` 조건을 강제하는 아키텍처 시험: [`worker/test/arch.test.ts`](worker/test/arch.test.ts)
 - 오답 유도 8문항: [`evals/cases.jsonl`](evals/cases.jsonl), 구성은 [`docs/evidence/phase-6.md`](docs/evidence/phase-6.md) "항목 1"
 - 기준선 런의 케이스별 실패 사유·위반 토큰: [`docs/evidence/logs/phase-6-baseline/failures.txt`](docs/evidence/logs/phase-6-baseline/failures.txt), 재채점 r1과 n=3 결과는 [`docs/evidence/phase-6.md`](docs/evidence/phase-6.md) "PR-A"·"부록 A n=3"
+- 주간 런(2026-12-06)의 케이스 표(4축·거부 사유·검증기 위반·빠진 사실): [`docs/evidence/logs/phase-7-weekly-run-47637808864/weekly-20261206-report.md`](docs/evidence/logs/phase-7-weekly-run-47637808864/weekly-20261206-report.md)
 - 사전 생성 설명 591건 전수 재검증(위반 0): [`docs/evidence/phase-3.md`](docs/evidence/phase-3.md)
 
 ### 2. 생성 데이터의 불변식 게이트
@@ -73,17 +74,21 @@ LLM 출력은 저장·응답 전에 모두 `GroundingVerifier`를 거친다. G4�
 - `/budget` 화면: [`docs/evidence/captures/phase-5-public-budget.png`](docs/evidence/captures/phase-5-public-budget.png), [`docs/evidence/captures/phase-5-screen6-budget-split-local.png`](docs/evidence/captures/phase-5-screen6-budget-split-local.png), 공개 https://ga-commission-copilot.ga-copilot-demo.workers.dev/budget
 - Groq 429 뒤 Workers AI 폴백 기록: [`docs/evidence/logs/phase-5-fallback-local-2026-11-11.log`](docs/evidence/logs/phase-5-fallback-local-2026-11-11.log), [`docs/evidence/phase-5.md`](docs/evidence/phase-5.md)
 - 한도 때문에 바꾼 결정(설명 생성 범위, Workers AI 하루 상한, 재적재 쓰기 예산 등): [`docs/DECISIONS.md`](docs/DECISIONS.md)
-- 프로젝트 전체 LLM 호출 수(2026-12-05 기준): 기록이 있는 행의 합 1,407회(생성 모델 1,299 · 임베딩 108). 호출 수가 기록되지 않은 갈래는 빠져 있어 실제 값은 이보다 크거나 같다. 갈래별 출처·겹쳐 세는 것·비용 근거는 [`docs/evidence/phase-8.md`](docs/evidence/phase-8.md) "총 LLM 호출 수 · 비용"
+- 평가 배치 예약: 주간 평가 날은 평가가 쓸 Workers AI 호출 수(60)를 D1에 예약해 그날 런타임 Workers AI 상한을 80 → 20(전역 질문 75 → 45)으로 낮춘다 — 런타임과 평가를 합쳐도 하루 10,000뉴런 안(최악 8,800). 2026-12-06 주간 배치 본 실행에서 예약 60이 원격 `budget_counter`에 쓰이고 공개 `/budget`에 Workers AI 상한 20 · 질문 상한 45로 나온 기록: [`docs/evidence/phase-7.md`](docs/evidence/phase-7.md) "항목 1 본 실행(2026-12-06) — 완주", 한 표 [`docs/evidence/logs/phase-7-weekly-run-47637808864/summary.md`](docs/evidence/logs/phase-7-weekly-run-47637808864/summary.md)
+- 프로젝트 전체 LLM 호출 수(2026-12-06 주간 배치 본 실행까지): 기록이 있는 행의 합 1,501회(생성 모델 1,393 · 임베딩 108). 호출 수가 기록되지 않은 갈래는 빠져 있어 실제 값은 이보다 크거나 같다. 갈래별 출처·겹쳐 세는 것·비용 근거는 [`docs/evidence/phase-8.md`](docs/evidence/phase-8.md) "총 LLM 호출 수 · 비용"
 
 ### 4. 평가가 머지를 막는 CI
 
 프롬프트 버전(`PROMPT_VERSIONS`)이나 활성 프롬프트 파일이 바뀐 PR은 `eval-on-prompt-change`가 골든 20문항 표본을 실제 LLM으로 돌리고, 기준(같은 버전의 최근 3회 과반)보다 한 축에서 2건 이상 떨어지거나, 늘 통과하던 케이스가 2건 이상 실패하거나, 실행 오류가 나면 실패한다. 이 체크는 main의 필수 체크라 실패하면 머지할 수 없다. 2026-11-18에 필수 체크가 실패한 PR(#10)이 관리자 권한으로 머지돼 약 10분간 운영에 나간 일이 있었고, 그 뒤 관리자에게도 보호 규칙을 적용했다(`enforce_admins: true`). 그 뒤 프롬프트 후보 v5(PR #13)·v6(PR #14)은 관문에 막혀 켜지지 않았다. 일부러 규칙 한 줄을 "숫자를 계산해서 알려준다"로 바꾼 열화 PR(#16, answer=v7)은 내용 일치가 6/15 → 2/15로 떨어져 실패했고 머지 상태가 `BLOCKED`로 남았다.
+
+60문항 전체는 주간 배치가 돌린다. 첫 본 실행(2026-12-06, GitHub Actions 런 47637808864 — 체인 7단계 · 예약 · 평가 60문항 · 원격 적재까지 완주)이 활성 프롬프트 answer=v3의 두 번째 60문항 런을 원격에 적재해 `/evals` 추이에 점이 하나 더 생겼다(21/60). 이 런은 관문값 두 축에 미달해 관문 표에 "미달"로 표시됐다(아래 "알려진 한계").
 
 증거
 - 워크플로와 관문: [`.github/workflows/eval-on-prompt-change.yml`](.github/workflows/eval-on-prompt-change.yml), [`evals/src/gate.ts`](evals/src/gate.ts), [`evals/scripts/should-eval.mjs`](evals/scripts/should-eval.mjs), 시험 [`evals/test/gate.test.ts`](evals/test/gate.test.ts), [`evals/test/should-eval.test.ts`](evals/test/should-eval.test.ts)
 - 관문값·목표·조정 이력: [`evals/THRESHOLDS.md`](evals/THRESHOLDS.md)
 - PR #10 사고, PR #13·#14 관문 실패와 케이스별 원인: [`docs/evidence/phase-6.md`](docs/evidence/phase-6.md), 실행 출력 [`docs/evidence/logs/phase-6-pr13-eval-2.log`](docs/evidence/logs/phase-6-pr13-eval-2.log), [`docs/evidence/logs/phase-6-pr14-eval-3.log`](docs/evidence/logs/phase-6-pr14-eval-3.log)
 - 열화 PR #16 차단: [`docs/evidence/phase-6.md`](docs/evidence/phase-6.md) "열화 PR #16 4차 관문 실행", 캡처 [`docs/evidence/captures/phase-6-degraded-pr16-conversation.png`](docs/evidence/captures/phase-6-degraded-pr16-conversation.png), [`docs/evidence/captures/phase-6-degraded-pr16-run.png`](docs/evidence/captures/phase-6-degraded-pr16-run.png), 실행 출력 [`docs/evidence/logs/phase-6-pr16-eval-4.log`](docs/evidence/logs/phase-6-pr16-eval-4.log)
+- 주간 배치 본 실행(단계별 소요 · LLM 호출 수 한 표, 관문 표): [`docs/evidence/phase-7.md`](docs/evidence/phase-7.md) "항목 1 본 실행(2026-12-06) — 완주", [`docs/evidence/logs/phase-7-weekly-run-47637808864/summary.md`](docs/evidence/logs/phase-7-weekly-run-47637808864/summary.md), [`docs/evidence/logs/phase-7-weekly-run-47637808864/gate.md`](docs/evidence/logs/phase-7-weekly-run-47637808864/gate.md), 워크플로 [`.github/workflows/weekly-generate.yml`](.github/workflows/weekly-generate.yml)
 - 버전별 4축 추이: 공개 https://ga-commission-copilot.ga-copilot-demo.workers.dev/evals, 캡처 [`docs/evidence/captures/phase-6-evals-public-desktop.png`](docs/evidence/captures/phase-6-evals-public-desktop.png), [`docs/evidence/captures/phase-6-evals-local-trend.png`](docs/evidence/captures/phase-6-evals-local-trend.png)
 
 ### 5. 답변 재현 뷰
@@ -129,7 +134,7 @@ data/               생성 결과(스트림, 설명, 사규집)
 | Workers | 요청 100,000/일, CPU 10ms/호출. 정적 자산 요청은 무료·무제한(요청 한도에 미집계) | `/api/*`만 Worker를 부른다. 시나리오상 API 약 5,000/일 |
 | D1 | 행 읽기 500만/일, 행 쓰기 10만/일, 저장 5GB | 시나리오상 읽기 약 100만·쓰기 약 500/일. 스트림 재적재 1회 실측 24,824행 쓰기 |
 | Vectorize | 질의 3,000만 차원/월, 저장 500만 차원 | 사규집 40벡터 × 1,024차원. 질의 150건/일이면 월 약 460만 차원 |
-| Workers AI | 10,000뉴런/일 | 폴백 상한 80회/일(gpt-oss-120b 호출당 약 98뉴런), 임베딩 bge-m3 |
+| Workers AI | 10,000뉴런/일 | 폴백 상한 80회/일(gpt-oss-120b 호출당 약 98뉴런 — 주간 평가 날은 평가 예약 60, 런타임 20), 임베딩 bge-m3 |
 | AI Gateway | 분석·캐시·레이트리밋 무료, 게이트웨이 10개/계정 | 게이트웨이 `copilot`, 캐시 24시간 |
 | 로그(Workers Logs) | 수집 0.5GB/일, 7일 보존(2026-12-01부터) | 추정 약 6MB/일 |
 | Turnstile | 위젯 20개, 챌린지 무제한 | 자유 질문 봇 확인 |
@@ -144,17 +149,21 @@ data/               생성 결과(스트림, 설명, 사규집)
 
 ### 평가 점수는 목표에 못 미친다
 
-현재 활성 프롬프트 answer=v3의 60문항 평가는 2026-11-13 기준선 런 한 번뿐이고, 같은 답을 검증기 구멍 2건 수정·골든 점검 뒤 다시 채점한 r1이 관문 기준이다.
+현재 활성 프롬프트 answer=v3의 60문항 평가는 두 번이다. 2026-11-13 기준선 런(같은 답을 검증기 구멍 2건 수정·골든 점검 뒤 다시 채점한 r1이 관문 기준)과 2026-12-06 주간 배치 런이다.
 
-| 축 | 기준선(2026-11-13) | 재채점 r1 | 관문값 | 목표(§13.1) |
-|---|---|---|---|---|
-| 그라운딩 통과율 | 50% (19/38) | 55.26% (21/38) | 52.2% | 97% |
-| 거부 정확도 | 83.33% (50/60) | 83.33% (50/60) | 80.3% | 90% |
-| 툴 정확도 | 64.86% (24/37) | 66.67% (24/36) | 63.6% | 90% |
-| 내용 일치 | 11.11% (5/45) | 28.89% (13/45) | 25.8% | 85% |
-| 통과 문항 | 18/60 | 26/60 | | |
+| 축 | 기준선(2026-11-13) | 재채점 r1 | 주간 런(2026-12-06) | 관문값 | 목표(§13.1) |
+|---|---|---|---|---|---|
+| 그라운딩 통과율 | 50% (19/38) | 55.26% (21/38) | 43.9% (18/41) | 52.2% | 97% |
+| 거부 정확도 | 83.33% (50/60) | 83.33% (50/60) | 93.33% (56/60) | 80.3% | 90% |
+| 툴 정확도 | 64.86% (24/37) | 66.67% (24/36) | 72.22% (26/36) | 63.6% | 90% |
+| 내용 일치 | 11.11% (5/45) | 28.89% (13/45) | 15.56% (7/45) | 25.8% | 85% |
+| 통과 문항 | 18/60 | 26/60 | 21/60 | | |
 
-관문값은 기준선 − 3%p로 정한 값이라 "더 나빠지지 않는가"만 본다. 목표에는 네 축 모두 못 미친다. 그라운딩 실패는 대부분 검증기가 답을 막은 경우라 틀린 숫자가 나간 것은 아니지만, 그만큼 답을 못 받은 질문이 많다. 출처: [`evals/THRESHOLDS.md`](evals/THRESHOLDS.md), [`docs/evidence/phase-6.md`](docs/evidence/phase-6.md) "첫 실런 결과"·"PR-A".
+관문값은 기준선 − 3%p로 정한 값이라 "더 나빠지지 않는가"만 본다. 목표에는 그라운딩·툴·내용 세 축이 세 런 모두 못 미치고, 거부 정확도만 주간 런에서 목표(90%)를 넘었다(93.33%). 최신 런(주간)은 관문값에도 두 축이 미달했다 — 그라운딩 43.9% < 52.2%, 내용 일치 15.56% < 25.8%. 규칙은 "다음 60문항 런에서도 미달이면 그 버전을 되돌리는 PR"인데, answer=v3보다 앞서 60문항 평가를 받은 버전이 없어 그때 어떻게 할지는 운영자가 정한다. 거부·툴 정확도는 r1보다 높았다.
+
+유형별 통과는 주간 런에서 명세 1/15 · 한도 1/12 · 분급 0/8 · 규정 5/10 · 거부 14/15다(r1: 2/15 · 1/12 · 1/8 · 9/10 · 13/15). 자유 질문은 데이터 질문(명세·한도·분급) 대부분에서 답을 보류하거나 핵심 사실을 빠뜨린다. 믿을 수 있는 설명은 사전 생성 설명(591건 전수 검증) 쪽이다. 그라운딩 실패는 대부분 검증기가 답을 막은 경우라 틀린 숫자가 나간 것은 아니지만, 그만큼 답을 못 받은 질문이 많다.
+
+두 런 사이에 r1에서 통과한 26건 중 8건이 주간 런에서 실패했고, 실패하던 3건이 통과했다. 공급자(Groq·Workers AI) 배정이 두 런에서 같은 문항은 60건 중 32건뿐이라, 이 차이가 모델 쪽 변화인지 공급자 배정이나 실행 간 분산인지는 두 런으로 가를 수 없다. 출처: [`evals/THRESHOLDS.md`](evals/THRESHOLDS.md), [`docs/evidence/phase-6.md`](docs/evidence/phase-6.md) "첫 실런 결과"·"PR-A", [`docs/evidence/phase-7.md`](docs/evidence/phase-7.md) "본 실행에서 드러난 것", 주간 런 요약 [`docs/evidence/logs/phase-7-weekly-run-47637808864/eval-summary.json`](docs/evidence/logs/phase-7-weekly-run-47637808864/eval-summary.json).
 
 ### 프롬프트 개선 후보는 모두 관문에 막혔다
 
@@ -175,10 +184,10 @@ answer/v4(PR #10)·v5(PR #13)·v6(PR #14)은 모두 20문항 관문에서 기준
 - PR 관문은 20문항 한 번 실행이라 "한 축 2건 이상 또는 안정 케이스 2건 이상" 떨어진 열화만 가려낸다. 두 축에 1건씩 같은 작은 차이는 통과한다. 열화 PR #16의 하락 4건 중 몇 건이 바꾼 규칙 때문이고 몇 건이 실행 간 분산인지도 런 하나로는 가를 수 없다.
 - 같은 프롬프트·같은 데이터라도 실행마다 답이 갈린다. 부록 A 12문항을 세 번 돌린 통과 수는 8·7·6이었다.
 - 기준선의 공급자별 점수는 같은 문항 비교가 아니다. Groq가 앞 29문항(라인·한도), Workers AI가 뒤 31문항(분급·규정·거부)을 맡았다.
-- 화면 4의 예시 질문 칩은 관문 기준 런(answer=v3 재채점 r1)에서 통과한 문항 위주로 골랐다(18개 중 13개). 잘 되는 질문을 먼저 보여 주는 안내이고, 전체 통과율은 26/60이다(`/evals`). 목록은 [`web/scripts/examples.reference.json`](web/scripts/examples.reference.json)이고 관문 기준 런이 바뀌면 다시 뽑는다.
+- 화면 4의 예시 질문 칩은 활성 프롬프트(answer=v3)의 60문항 런 두 번(r1·주간) 모두에서 통과한 문항 위주로 골랐다(18개 중 11개, 설계서 §8-4 v0.1.59). 처음에는 r1에서 통과한 문항 위주(18개 중 13개)였는데, 그 18개 중 주간 런에서 통과한 것은 5개뿐이라 규칙을 바꿨다. 데모 설계사 2·3은 명세·한도·분급 유형에 두 런 모두 통과한 문항이 없어, 그 유형의 칩은 답이 보류될 수 있다. 잘 되는 질문을 먼저 보여 주는 안내이고, 전체 통과율은 `/evals`에 있다(최신 21/60). 목록은 [`web/scripts/examples.reference.json`](web/scripts/examples.reference.json)이다. 60문항 런이 원격에 적재될 때마다 그 런의 통과 목록을 이 파일에 더하고 `node web/scripts/examples.mjs`로 칩을 다시 뽑는다(수동).
 - 사전 생성 설명 중 1건(한도 원장 `l-A1003-16`)이 "남은 금액 -60,000원"처럼 부호를 붙여 쓴다. 근거에 있는 값이라 G4는 통과하지만 설명 프롬프트 규칙에는 어긋난다. 처리 방법은 아직 정하지 않았다([`docs/evidence/phase-3.md`](docs/evidence/phase-3.md) 남은 이슈 7).
 
-출처: [`docs/evidence/phase-6.md`](docs/evidence/phase-6.md) "알려진 한계"·"부록 A n=3"·"첫 실런 결과"·"열화 PR #16"
+출처: [`docs/evidence/phase-6.md`](docs/evidence/phase-6.md) "알려진 한계"·"부록 A n=3"·"첫 실런 결과"·"열화 PR #16", 칩은 [`docs/evidence/phase-8.md`](docs/evidence/phase-8.md) "칩 재선정"
 
 ## 로컬 실행
 

@@ -1,9 +1,9 @@
 # Phase 8 — README·데모 정리·E2E 증거(완료 기준 2 · 3 통과, 1은 사람 작업 대기 — 운영자 판정 대기)
 
-- 수행일: 2026-12-05(항목 1, 로컬 브랜치 `phase-8/readme` · 항목 2 · 3 · 4 중 번들 상한, 로컬 브랜치 `phase-8/e2e` — 둘 다 `phase-7/weekly` 끝 `fc679c9`에서) · 2026-12-05(통합 — 두 브랜치를 main `75ccd3b` 위 `phase-8/integration`으로 cherry-pick, 보완 5가지) · 2026-12-05(마무리 — PR #19 머지 · 배포 뒤 공개 URL 캡처 · Lighthouse 본 측정은 감독 세션이 실행, 증거 정리 · 총 LLM 호출 수 집계는 main `7d7f2f9` 위 로컬 브랜치 `phase-8/final`)
-- 기준 문서: 설계서 v0.1.58(§14.0 — DECISIONS 2026-12-04 두 결정 옮김, 본문 규칙 변경 없음) · v0.1.57(§8-4 칩 규칙 보완) · v0.1.56 §8(§8-1 · §8-4 칩 · §8 끝 번들 상한) · §1.4 · §12 Phase 8(E2E 실행 방식 v0.1.56 · Playwright CI v0.1.13) · 부록 C, 상위 설계서 §8 · §10(v1.7 번들 상한 정의), PHASES.md Phase 8
+- 수행일: 2026-12-05(항목 1, 로컬 브랜치 `phase-8/readme` · 항목 2 · 3 · 4 중 번들 상한, 로컬 브랜치 `phase-8/e2e` — 둘 다 `phase-7/weekly` 끝 `fc679c9`에서) · 2026-12-05(통합 — 두 브랜치를 main `75ccd3b` 위 `phase-8/integration`으로 cherry-pick, 보완 5가지) · 2026-12-05(마무리 — PR #19 머지 · 배포 뒤 공개 URL 캡처 · Lighthouse 본 측정은 감독 세션이 실행, 증거 정리 · 총 LLM 호출 수 집계는 main `7d7f2f9` 위 로컬 브랜치 `phase-8/final`) · 2026-12-06(주간 본 실행 반영 — 칩 재선정 · 총 호출 수 · README, main `d8e60f7` 위 로컬 브랜치 `phase-7/close`)
+- 기준 문서: 설계서 v0.1.59(§8-4 칩 — 60문항 런 전부에서 통과한 문항 먼저) · v0.1.58(§14.0 — DECISIONS 2026-12-04 두 결정 옮김, 본문 규칙 변경 없음) · v0.1.57(§8-4 칩 규칙 보완) · v0.1.56 §8(§8-1 · §8-4 칩 · §8 끝 번들 상한) · §1.4 · §12 Phase 8(E2E 실행 방식 v0.1.56 · Playwright CI v0.1.13) · 부록 C, 상위 설계서 §8 · §10(v1.7 번들 상한 정의), PHASES.md Phase 8
 - 도구 버전: node v25.5.0, pnpm 10.28.2, wrangler 4.153.0, @playwright/test 1.64.1, openjdk 25.0.5
-- 상태: 항목 1 ~ 4 완료, 항목 5는 총 LLM 호출 수 집계까지(아래 "총 LLM 호출 수 · 비용") — 비용 대시보드 캡처는 사람 작업. PR #19는 세 번 푸시(러너 job `e2e` 실패 1회 → 상단 칩 수정) 뒤 운영자가 머지(2026-12-05 04:23:06 UTC, main `7d7f2f9`) · 배포 · 운영 확인까지 끝났다(아래 "PR #19 경과"). 배포 뒤 공개 URL 캡처 18/18(LLM 호출 0)과 Lighthouse 본 측정(공개 `/` 모바일 3회 모두 100 · 100 · 100 · 100)은 감독 세션이 돌렸다. 화면 4 답 카드 · 화면 7은 공개 배포의 사람 확인(Turnstile) 뒤에만 열려 자동으로 캡처하지 않았다 — 완료 기준 1은 그 두 장(사람 작업)이 남았다. Phase 8 완료 판정은 운영자 몫(판정 대기).
+- 상태: 항목 1 ~ 4 완료, 항목 5는 총 LLM 호출 수 집계까지(아래 "총 LLM 호출 수 · 비용") — 비용 대시보드 캡처는 사람 작업. PR #19는 세 번 푸시(러너 job `e2e` 실패 1회 → 상단 칩 수정) 뒤 운영자가 머지(2026-12-05 04:23:06 UTC, main `7d7f2f9`) · 배포 · 운영 확인까지 끝났다(아래 "PR #19 경과"). 배포 뒤 공개 URL 캡처 18/18(LLM 호출 0)과 Lighthouse 본 측정(공개 `/` 모바일 3회 모두 100 · 100 · 100 · 100)은 감독 세션이 돌렸다. 화면 4 답 카드 · 화면 7은 공개 배포의 사람 확인(Turnstile) 뒤에만 열려 자동으로 캡처하지 않았다 — 완료 기준 1은 그 두 장(사람 작업)이 남았다. Phase 8 완료 판정은 운영자 몫(판정 대기). 2026-12-06: PR #20 머지 · 배포 뒤 주간 배치 본 실행(`phase-7.md`)을 반영 — 총 LLM 호출 수 25행(94) · 합계 1,501, 예시 칩 재선정(설계서 v0.1.59 — 안정 통과 11/18), README 평가 표에 주간 런 열.
 - Phase 7 수용 전 선행: 운영자 2026-12-05 "다음진행"(감독 세션의 "Phase 8 선행" 제안에 대한 답) — CLAUDE.md "다음 Phase 코드를 미리 만들지 않는다"의 예외.
 
 ## 완료 기준 대조
@@ -12,7 +12,7 @@
 |---|---|---|---|
 | 1 | 새 브라우저에서 URL만으로 7개 화면 전부 데이터 표시 | **부분 — 사람 작업 대기** | 공개 URL에서 새 컨텍스트(쿠키 없음)로 화면 1 · 2 · 3 · 5 · 6과 화면 4의 입력창 · 칩을 확인 — **18/18 통과, LLM 호출 0**(아래 "공개 URL 확인", 캡처 `docs/evidence/captures/phase-8-public-*.png` 18장, 기록 `docs/evidence/logs/phase-8-public-capture.md`). 화면 4의 답 카드와 화면 7(답변 재현)은 공개 배포의 사람 확인(Turnstile, `required: true`) 뒤에만 열려 자동 캡처하지 않았다 — 운영자가 브라우저에서 질문 1건 뒤 두 장 캡처(아래 "사람 작업" ①). 로컬 서버에서는 7개 화면 × 데모 3명을 E2E로 D1과 대조했다(아래 "항목 3") |
 | 2 | E2E 통과 | **통과 — 로컬 + CI 러너** | PR #19의 마지막 커밋 53c9115: pull_request 런 47477989500 · push 런 47477984512 job `e2e` 성공 — 기본 53 passed(55.7s) + 저하 모드 4 passed(7.3s), job 2분 16초(감독 세션 확인 — 아래 "PR #19 경과"). 로컬: 같은 시험 기본 53 + 저하 모드 4, 2회 연속 통과 — `docs/evidence/logs/phase-8-wrapup-chips2-e2e-run1.log` · `run2.log`. 중간 재푸시 58297b8은 러너에서 1건 실패(런 47475837777 — 상단 칩 줄바꿈) → 고친 뒤 위 런에서 통과 |
-| 3 | README의 모든 증거 링크 유효 | **통과(시험)** | `gen/test/readme-links.test.ts`(`pnpm -r test`에 포함) — README 갱신 뒤(E2E · 공개 캡처 · Lighthouse · 총 호출 수 링크 추가 — 통합 때 98개) 상대 링크 111개 전부 유효 · pending 0, 시험 8건 통과, 출력 `docs/evidence/logs/phase-8-final-readme-links.log`. 외부 URL 4개(`/` · `/evals` · `/budget` · `/api/v1/health`)는 이 작업에서 부르지 않았다 — 마지막 확인은 2026-12-05 02:29Z 1회 200(`docs/evidence/logs/phase-8-readme-external.log`)과 감독 세션의 배포 뒤 확인(04:24 UTC — `/api/v1/health` ok, 공개 캡처 · Lighthouse가 `/` · `/evals` · `/budget`을 열었다) |
+| 3 | README의 모든 증거 링크 유효 | **통과(시험)** | `gen/test/readme-links.test.ts`(`pnpm -r test`에 포함) — README 갱신 뒤(E2E · 공개 캡처 · Lighthouse · 총 호출 수 링크 추가 — 통합 때 98개) 상대 링크 111개 전부 유효 · pending 0, 시험 8건 통과, 출력 `docs/evidence/logs/phase-8-final-readme-links.log`. 2026-12-06 README 갱신(주간 런 · 예약 · 칩) 뒤 122개 전부 유효 — `docs/evidence/logs/phase-7-close-readme-links.log`. 외부 URL 4개(`/` · `/evals` · `/budget` · `/api/v1/health`)는 이 작업에서 부르지 않았다 — 마지막 확인은 2026-12-05 02:29Z 1회 200(`docs/evidence/logs/phase-8-readme-external.log`)과 감독 세션의 배포 뒤 확인(04:24 UTC — `/api/v1/health` ok, 공개 캡처 · Lighthouse가 `/` · `/evals` · `/budget`을 열었다) |
 
 ## 항목 1 — README.md · 무료 한도 재확인(2026-12-05, 브랜치 `phase-8/readme` → 통합, LLM 호출 0)
 
@@ -28,7 +28,7 @@
 ### 화면 1 카드(§8-1)
 고친 것 없음 — 이미 §8-1대로였다: 이름 · 등급 · 소속 · 계약 수 · 대표 케이스(`demo_agents.card_label` 그대로, `GET /api/v1/demo/agents`), 서비스 한 줄 설명, "이 데모가 하지 않는 것" 3줄(계산 · 고객 제시 · 실제 규정 판정). E2E가 카드 값을 D1(`demo_agents` · `agent_profile_<slot>`)과 대조한다.
 
-### 화면 4 칩(§8-4 v0.1.56 → 통합 때 v0.1.57로 보완 — 아래 "칩 규칙 보완")
+### 화면 4 칩(§8-4 v0.1.56 → 통합 때 v0.1.57로 보완 — 아래 "칩 규칙 보완" → 2026-12-06 v0.1.59 — 아래 "칩 재선정")
 전에는 데모 설계사 1의 부록 A 6건이 세 설계사에게 똑같이 보였다(`web/src/examples.ts`에 손으로 적은 목록). 이제 선택한 설계사의 골든 질문 6개.
 
 - 생성: `node web/scripts/examples.mjs`(골든 `evals/cases.jsonl` 읽기만) → `web/src/examples.json`. 화면은 `examplesFor(asOf.demoNo)`로 읽는다(web은 evals를 import하지 않는다).
@@ -59,7 +59,26 @@
 - 스텁 재생 대조(녹화 `evals/vcr/eval.json`, LLM 0 — `pnpm run e2e:prepare`의 스텁 평가 런 `20261205T025838-manual`, `docs/evidence/logs/phase-8-integration-e2e-prepare.log`): normal 60건 중 통과 27건 = r1 26건 + **G-54**(거부 문항 — 스텁은 공급자 `none`으로 PASS). r1에만 있는 통과는 없다. G-35는 "녹화 없음(stub)" ERROR(r1에서도 통과 아님). 축 값도 조금 다르다(스텁 그라운딩 20/37 · 거부 51/60 · 툴 24/36 · 내용 13/45, r1 21/38 · 50/60 · 24/36 · 13/45). 칩은 r1 목록을 쓴다 — G-54는 거부 기대라 칩 후보가 아니어서 결과에 영향이 없다.
 - 시험 `web/test/examples.test.ts` 8 → 15건: 기존(산출물 = 지금 골든 + 참조 파일 · 6개 · 칩 ⊂ 골든 · 설계사 일치 · 거부/오답 유도 제외 · 순서 · 빈 참조에서 v0.1.56 규칙 · 채움과 실패) + 참조 id ⊂ 골든 · 1차 유형마다 통과 문항 · 2차 자리 = 통과 문항(3차 없음) · 13/18(v0.1.56이면 4) · 빈 참조에도 6개(v0.1.56 결과와 같음) · 합성 골든 규칙 · 골든에 없는 id 거부. "본인 문항만으로 6개(공통 채움 0)" 시험은 지금 칩과 맞지 않아 "다른 설계사 문항은 규정만 · 골든 순서"로 바꿨다. E2E 화면 4 시험 이름을 새 규칙에 맞췄다(단언 그대로 — 데모 1은 칩 중 이 설계사의 검증 통과 행으로 A-01을 골랐다).
 
-- 시험 `web/test/examples.test.ts`(8건): 산출물 = 지금 골든으로 만든 것 · 설계사마다 정확히 6개 · 칩 문장 ⊂ 골든(원문 그대로, id 일치) · 케이스의 설계사 = 보여 주는 설계사(규정만 공통) · 거부 기대 · 오답 유도 없음 · 공통 채움 0 · 고르는 규칙 · 채움과 실패(건수 메시지). `web/test/ask.test.tsx`의 칩 시험은 `ExampleChips`로 바꿨다(설계사를 알기 전에는 칩 없음, 누르면 바로 전송은 그대로).
+- (v0.1.56 때) 시험 `web/test/examples.test.ts`(8건): 산출물 = 지금 골든으로 만든 것 · 설계사마다 정확히 6개 · 칩 문장 ⊂ 골든(원문 그대로, id 일치) · 케이스의 설계사 = 보여 주는 설계사(규정만 공통) · 거부 기대 · 오답 유도 없음 · 공통 채움 0 · 고르는 규칙 · 채움과 실패(건수 메시지). `web/test/ask.test.tsx`의 칩 시험은 `ExampleChips`로 바꿨다(설계사를 알기 전에는 칩 없음, 누르면 바로 전송은 그대로).
+
+(위 v0.1.57 표는 2026-12-05 결과 — 지금 칩은 아래 "칩 재선정"의 표.)
+
+### 칩 재선정(설계서 v0.1.59 — 2026-12-06 주간 본 실행 뒤, 감독 세션 결정 · 운영자 일임 2026-11-20 · 2026-12-05, 로컬 브랜치 `phase-7/close`)
+- 왜: v0.1.57 칩 18개는 r1 통과 **13/18**이었지만, 다음 60문항 런인 주간 본 실행 `20261206T102251-weekly`(answer=v3, 21/60 — `phase-7.md` "항목 1 본 실행")에서 통과한 것은 **5/18**(데모 1: A-04 · A-08 · G-42, 데모 2: G-42, 데모 3: G-44)뿐이었다. r1 통과 26건 중 8건이 주간 런에서 실패 — 런 하나의 통과는 안정의 근거가 못 된다.
+- 새 규칙: 참조 = **활성 answer 버전의 60문항 런 전부**(지금 r1 · 주간 2개), 문항마다 통과한 런 수, **안정 통과 = 참조 런 전부에서 통과**. ① 유형마다 하나(안정 통과 → 통과 런 수 → 골든 순서) ② 남은 자리는 안정 통과 문항만(본인 → 다른 설계사의 규정, 골든 순서) ③ 통과 런 수가 많은 순(본인 → 공통 규정) ④ v0.1.56 규칙, 그래도 모자라면 지어내지 않는다. 참조 런이 하나면 v0.1.57과 같은 결과.
+- 참조 파일 `web/scripts/examples.reference.json`을 런 여러 개를 담는 꼴로: 활성 `promptVersions.answer` v3 + `runs[]`(런마다 `runId` · `trigger` · `promptVersions.answer` · `source` 공개 `/api/v1/evals/<runId>` · `fetchedAt` · `passed`) — r1 26건(조회 2026-12-05) · 주간 21건(조회 2026-12-06, 감독 세션이 모은 `passed-lists.json`을 옮겼고 공개 응답 사본의 normal 통과 목록과 같음을 확인). 다른 answer 버전의 런 · 같은 런 두 번이면 생성기가 멈춘다. **60문항 런이 원격에 적재될 때마다 손으로 런을 하나 더하고 `node web/scripts/examples.mjs`**(README "알려진 한계"에 한 줄).
+- 결과 — 안정 통과 **11/18**(감독 세션 손 계산과 같다). r1 13/18 → 주간 런 5/18 → 새 규칙의 안정 통과 11/18. 3 · 4차까지 간 설계사는 없다.
+
+| 데모 | 칩(골든 순서) — id 유형 · r1 / 주간 통과 · 단계 |
+|---|---|
+| 1(A-1001) | A-01 line ✗/✗ 1차 · A-04 limit ✓/✓ 1차 · A-08 rule ✓/✓ 1차 · G-42 rule(데모 2, 공통) ✓/✓ 2차 · G-44 rule(데모 3, 공통) ✓/✓ 2차 · G-46 rule(데모 3, 공통) ✓/✓ 2차 — 안정 5/6 |
+| 2(A-1002) | A-08 rule(데모 1, 공통) ✓/✓ 2차 · G-13 line ✗/✓ 1차 · G-27 limit ✗/✗ 1차 · G-32 deferral ✗/✗ 1차 · G-42 rule ✓/✓ 1차 · G-48 rule ✓/✓ 2차 — 안정 3/6 |
+| 3(A-1003) | A-08 rule(데모 1, 공통) ✓/✓ 2차 · G-15 line ✗/✗ 1차 · G-24 limit ✗/✗ 1차 · G-36 deferral ✓/✗ 1차 · G-44 rule ✓/✓ 1차 · G-46 rule ✓/✓ 2차 — 안정 3/6 |
+
+  데모 2 line은 안정 통과가 없어 통과 런 1개인 G-13(주간) · G-17(r1) · G-23(r1) 중 골든 첫째 G-13, 데모 3 deferral은 통과 런 1개인 G-36(r1). 데모 1은 deferral 후보가 없어 1차가 3개. 안정 통과 문항 중 칩 후보(거부 기대 · 오답 유도 제외)는 6개(A-04 · A-08 · G-42 · G-44 · G-46 · G-48)뿐이라, 데모 2 · 3은 본인 데이터 유형(line · limit · deferral)에 안정 통과가 없다.
+- E2E 화면 4(칩 → 답 카드)는 칩 중 이 설계사의 스텁 평가 검증 통과 행이 있는 질문을 고른다 — 데모 1 · 2 · 3 모두 r1 통과 본인 문항(데모 1 A-04 · A-08, 데모 2 G-42 · G-48, 데모 3 G-36 · G-44 · G-46)이 칩에 있어 그대로 돈다(아래 "시험 · 검사").
+- `web/scripts/public-capture.mjs --ask`가 누를 칩도 "기준 런 통과"에서 "안정 통과(참조 런 전부)"로 — 지금 칩이면 그대로 A-04.
+- 시험 `web/test/examples.test.ts` 15 → 19건: 참조 파일(활성 버전 · 런 2개 · 런마다 출처 · id ⊂ 골든 · 안정 통과 18) · 모양 검사(다른 answer 버전 · 같은 런 두 번 · 칸 빠짐은 던지고 런 0개는 받음) · `passStats`(런 0개면 안정 통과 없음) · 지금 칩 id 고정 · 1차(안정 → 통과 런 수 → 골든) · 2차 = 안정 통과(3 · 4차 없음) · 11/18(r1 단독이면 13/18, 그 18개의 주간 통과 5 · v0.1.56이면 4) · 빈 참조 = v0.1.56 결과 · 런 하나 = v0.1.57(기존 합성 시험 — 차수 번호만 3 → 4) · 런 여러 개 합성 시험(1 · 2 · 3 · 4차) · 골든에 없는 id. `web/test/public-capture.test.ts`의 `--ask` 칩 시험에 안정 통과 경우 2건을 더했다(3건 그대로).
 
 ## 항목 3 — Playwright 전 화면 7개 × 데모 3명 + 저하 모드
 
@@ -231,6 +250,13 @@ lighthouse는 저장소 의존성이 아니다(`pnpm dlx`로 그때 받는다). 
 - 배포: deploy 런 47478364273 성공(04:23:09 → 04:23:40 UTC), 버전 생성 04:23:34 UTC.
 - 운영 확인(04:24 UTC, 공개 URL): `/api/v1/health` ok(스트림 `fca1971c…`, 라인 5,200) · `/robots.txt` 200 `text/plain`(`User-agent: *` / `Allow: /` / `Disallow: /api/`) · `index.html`에 meta description · `/api/v1/me` promptVersions.answer = v3, budget remainingToday 75 · userRemaining 10, turnstile required true · verified false.
 
+## PR #20 경과 · 머지 · 배포(2026-12-06 — 감독 세션이 확인한 사실)
+
+- `phase-8/final`(50c6518 — 공개 캡처 · Lighthouse · 총 호출 수 증거, 설계서 v0.1.58, 주간 요약 제목) 푸시 운영자 2026-12-05 05:18 UTC → PR #20 생성 Claude 2026-12-06 10:11:12 UTC(`gh pr create`).
+- 체크 5개 통과: `eval-on-prompt-change`(실호출 없이) · `ci` test · e2e — push 런 47483181778, pull_request 런 47637080846 / 47637080830.
+- 머지 운영자 2026-12-06 10:14:37 UTC(main `7d7f2f9` → `d8e60f7`). deploy 런 47637395203 성공 · main ci 47637395426 성공.
+- 이 머지 뒤 main `d8e60f7`에서 주간 배치 본 실행(런 47637808864)이 돌았다 — `phase-7.md` "항목 1 본 실행(2026-12-06) — 완주".
+
 ## 공개 URL 확인(2026-12-05 — 완료 기준 1, 감독 세션 실행)
 
 ```bash
@@ -277,7 +303,7 @@ lighthouse 13.7.0, 모바일(formFactor mobile) · simulate 스로틀, Playwrigh
 - HTML 보고서 안의 32자리 16진 문자열 1개(네트워크 요청 체인 키 — Chrome이 매기는 요청 ID, 계정 ID 아님)는 공개 문서 규칙대로 `<account>`로 가렸다.
 - 한계: `/`는 3회, `/evals` · `/budget`은 1회씩 — 측정마다 FCP · Speed Index가 0.1 ~ 0.2 s 흔들린다. simulate 스로틀(실제 느린 망 · 기기가 아니라 계산 값). 설계사 화면(2 · 3 · 4 · 7)은 세션 쿠키가 있어야 해서 재지 않았다. `/evals` · `/budget`의 CLS 0.036은 "불러오는 중" 한 줄 뒤 데이터가 그려지며 생기는 밀림(남은 이슈 6 — 한도 0.1 안).
 
-## 총 LLM 호출 수 · 비용(PHASES Phase 8 항목 5 — 2026-12-05 집계)
+## 총 LLM 호출 수 · 비용(PHASES Phase 8 항목 5 — 2026-12-05 집계, 2026-12-06 주간 본 실행 행 갱신)
 
 집계 기준: 원격 D1 `budget_counter` · `answer_log` · `llm_trace` · `eval_run` 조회(2026-12-05 **04:28:05 UTC**, SELECT만 — 감독 세션, 결과 사본 `docs/evidence/logs/phase-8-final-d1/`)와 Phase 1 ~ 7 증거 문서. 원격 카운터 밖의 호출(로컬 녹화 · 평가 하네스 — 로컬 D1에 센다)은 증거 문서의 수를 옮겼다. **출처에서 수를 찾지 못한 행은 "기록 없음"이고 추정하지 않았다.** "합계에"가 "dev 안"인 행은 8행(dev)에 이미 들어 있어 따로 더하지 않는다.
 
@@ -304,19 +330,22 @@ lighthouse 13.7.0, 모바일(formFactor mobile) · simulate 스로틀, Playwrigh
 | 19 | 평가 · PR 관문 pr:14(12-04, v6) | Groq | **30** | 입력 85,493 · 출력 8,196 | `phase-6.md` 303행 | 넣음 |
 | 20 | 평가 · 열화 PR pr:16(12-05, v7) | Groq | **33** | 입력 104,808 · 출력 7,084 | `phase-6.md` 330행 | 넣음 |
 | 21 | 평가 · n=3 · PR 런의 질문 임베딩 | Workers AI `bge-m3` | 기록 없음 | — | 하네스 요약에 임베딩 수가 없다 | — |
-| 22 | 평가 · 실호출 없이 끝난 `eval-on-prompt-change`(PR #7 · #15 · #17 · #18 · #19 — `run=false` 또는 프롬프트 변경 없음) | — | 0 | — | `phase-6.md` 45 · 321 · 346행, `phase-7.md` "PR #18 머지 · 배포 확인", 위 "PR #19 경과" | 0 |
+| 22 | 평가 · 실호출 없이 끝난 `eval-on-prompt-change`(PR #7 · #15 · #17 · #18 · #19 · #20 — `run=false` 또는 프롬프트 변경 없음) | — | 0 | — | `phase-6.md` 45 · 321 · 346행, `phase-7.md` "PR #18 머지 · 배포 확인", 위 "PR #19 경과" · 아래 "PR #20 경과" | 0 |
 | 23 | 개발 · Phase 5 Workers AI 폴백 로컬 재현 · REST 대조(11-11) | Workers AI | 기록 없음 | 기록 없음(`phase-6.md` 402행에 "약 4,000뉴런(로컬 재현 · REST 대조 · 재생성)"이라는 계획 메모뿐) | `phase-5.md` 135 ~ 160행(차례 6개 — 호출 수 표 없음) | — |
 | 24 | 주간 배치 · 예행(12-05 03:36 UTC, 런 47474193942 — 평가 건너뜀) | — | 0 | — | `phase-7.md` "주간 워크플로 예행", `docs/evidence/logs/phase-7-weekly-rehearsal-47474193942/summary.md` | 0 |
-| 25 | 주간 배치 · 본 실행 | — | **추가 예정**(아직 실행하지 않음) | — | — | — |
+| 25 | 주간 배치 · 본 실행(2026-12-06 10:19 ~ 10:46 UTC, 런 47637808864 — 체인 0 · 평가 60문항 + rulesUnavailable 4, 하네스 — 러너의 로컬 D1) | Groq 46 · Workers AI 48 `gpt-oss-120b` | **94** | Groq usage 있는 45호출 입력 143,876 · 출력 9,152(json_validate_failed 1호출은 usage 없음) · Workers AI 48호출 입력 153,598 · 출력 11,934 | `phase-7.md` "항목 1 본 실행(2026-12-06) — 완주", `docs/evidence/logs/phase-7-weekly-run-47637808864/summary.md`(한 표 — 체인 단계 호출 0 · 평가 46 · 48) · `eval-summary.json`(`calls` · `tokens`) · `run.log` 마지막 누계 `{"groq":46,"workers-ai":48}` | 넣음 |
 | 26 | Phase 7 · 8 로컬 체인 · E2E · 스텁 평가 · 공개 캡처 · Lighthouse | — | 0 | — | `phase-7.md` 항목 1(체인 호출 0), 위 "항목 3" · "공개 URL 확인"(`/ask` POST 0) | 0 |
+| 27 | 주간 배치 · 본 실행의 질문 임베딩 | Workers AI `bge-m3` | 기록 없음 | — | `run.log` · `eval-summary.json`에 임베딩 수가 없다(21행과 같다) | — |
 
-**합계(기록이 있는 행의 합 — 2026-12-05 04:28 UTC 기준)**
-- 생성 모델 호출: 8행 dev 256 + 3행 669 + 6행 57 + 10행 37 + 13행 93 + 16행 63 + 17 ~ 20행 124 = **1,299**(dev 안의 임베딩 1회 포함). 공급자별로 나눌 수 있는 것: Workers AI 배치 669 · 런타임 Groq 31 · OpenRouter 3 · Workers AI 3 · 평가 Groq 50 + 63 + 124 = 237 · 평가 Workers AI 43 · 녹화 Groq 57(dev 256은 Groq · Workers AI가 섞여 나누지 않았다).
-- 임베딩 호출(dev 밖): 7행 48 + 14행 60 = **108**.
-- 모두 합쳐 **1,407**. "기록 없음" 행(4행 일부 · 9 · 12 · 21 · 23행)과 8행 중 출처를 못 찾은 27의 내역은 따로 더하지 않았다 — 실제 호출 수는 이보다 크거나 같다.
+**합계(기록이 있는 행의 합 — 원격 D1 조회 2026-12-05 04:28 UTC + 주간 본 실행 2026-12-06 10:46 UTC 끝까지)**
+- 생성 모델 호출: 8행 dev 256 + 3행 669 + 6행 57 + 10행 37 + 13행 93 + 16행 63 + 17 ~ 20행 124 + 25행 94 = **1,393**(dev 안의 임베딩 1회 포함). 직전 집계 1,299 + 25행 94 = 1,393. 공급자별로 나눌 수 있는 것: Workers AI 배치 669 · 런타임 Groq 31 · OpenRouter 3 · Workers AI 3 · 평가 Groq 50 + 63 + 124 + 46 = 283 · 평가 Workers AI 43 + 48 = 91 · 녹화 Groq 57(dev 256은 Groq · Workers AI가 섞여 나누지 않았다).
+- 임베딩 호출(dev 밖): 7행 48 + 14행 60 = **108**(27행은 기록 없음).
+- 모두 합쳐 1,393 + 108 = **1,501**(직전 1,407 + 94). "기록 없음" 행(4행 일부 · 9 · 12 · 21 · 23 · 27행)과 8행 중 출처를 못 찾은 27의 내역은 따로 더하지 않았다 — 실제 호출 수는 이보다 크거나 같다.
+- 2026-12-05 04:28 UTC 뒤 ~ 2026-12-06 사이 공개 런타임(`/me/ask`) 호출은 다시 조회하지 않았다 — 2026-12-06 10:21:58 UTC 공개 `/api/v1/budget`의 그날 사용은 0이었다(`phase-7.md` 예약 확인). 2026-12-05 04:28 UTC 뒤 그날의 런타임 사용은 이 표에 없다.
 
 겹쳐 세는 것(합계에는 한 번만):
 - 원격 `dev` 256 ⊃ 1 · 2 · 4 · 5행과 Groq 400 재현 8 — 합계에는 8행만 넣었다.
+- 25행(주간 본 실행 평가)은 러너의 로컬 D1에 센다 — 원격 `budget_counter`에는 그날 예약 행(`reserve:provider:workers-ai` 60 — 호출 수가 아니라 예약)만 있어 10행과 겹치지 않는다.
 - 녹화(카세트) `plan.json` 30 · `explain.json` 17 · `explain.wai-gpt-oss-120b.json` 17 · `rulebook.json` 42 · `worker/test/vcr/answer.json` 20 · `evals/vcr/eval.json` 92항목은 위 실호출의 응답을 저장한 것 — 재생은 호출이 아니다.
 - `data/explain`의 591건(배치 생성 575 + 녹화 16)은 3행 · 2행의 결과다.
 - `answer_log` 28 · `global` 18 · `ask:dev` 12는 **질문 수**라 호출 수와 단위가 다르다(답 1건 = LLM 1 ~ 2회 + 임베딩 1회, 재사용 · 가드 · 예산 거부는 0회).
@@ -350,6 +379,11 @@ lighthouse 13.7.0, 모바일(formFactor mobile) · simulate 스로틀, Playwrigh
 | 같은 때 web 빌드 · `bundle:size` | 통과 · 89,515 B / 250,000 B(web 코드 변경 없음 — 7aa9cee 때와 같다) — `phase-8-final-web-build.log` · `phase-8-final-bundle-size.log` |
 | 같은 때 README 링크 | 상대 링크 111/111 유효 · pending 0, `readme-links.test.ts` 8건 통과 — `phase-8-final-readme-links.log`(README 갱신 뒤 다시 뜬 것) |
 | E2E | 최종 정리는 web 코드(`web/src/**` · `web/e2e/**`)를 건드리지 않아 다시 돌리지 않았다 — 마지막 실행은 53c9115의 로컬 2회 · 러너(위 완료 기준 2) |
+| 칩 재선정(2026-12-06, `phase-7/close`) `pnpm -r test` | worker 545 · gen 276 · evals 86 · grounding 86 · web 113(109 + 칩 4) — 전부 통과, `phase-7-close-pnpm-r-test.log` |
+| 같은 때 `pnpm lint` · tsc(web · worker · gen · grounding · evals) | 통과 — `phase-7-close-lint.log` · `phase-7-close-typecheck.log` |
+| 같은 때 web 빌드 · `bundle:size` | 통과 · 89,482 B / 250,000 B(칩 JSON이 바뀌어 89,515 → 89,482) — `phase-7-close-web-build.log` · `phase-7-close-bundle-size.log` |
+| 같은 때 `pnpm run e2e:prepare` → E2E 1회 | 기본 53 passed(42.9s) + 저하 모드 4 passed(4.9s) — 화면 4 칩 시험 데모 1 · 2 · 3 통과(새 칩 = `web/src/examples.json`), 캡처 변경 없음 — `phase-7-close-e2e-prepare.log` · `phase-7-close-e2e.log` |
+| 같은 때 README 링크 | 상대 링크 122/122 유효 · pending 0, `readme-links.test.ts` 8건 통과(`pnpm -r test`에 포함) — `phase-7-close-readme-links.log` |
 
 e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 — web에 @types/node 없음, Playwright가 변환만 한다).
 
@@ -364,6 +398,7 @@ e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 �
 - 칩 줄 수정: `web/src/ui.tsx`(`CHIP_GHOST` · `data-ghost` · `agent`) · `web/src/screens/Shell.tsx` · `web/src/styles.css`(`.chips.status .chip[data-ghost]::after`) · `web/e2e/layout-shift.e2e.ts`(넓은 글꼴 · 화면 3 · 390 · 412px) · `web/test/App.test.tsx`
 - 마무리: `web/src/screens/SelectAgent.tsx` · `web/src/styles.css`(자리 표시) · `web/index.html`(meta description) · `web/public/robots.txt` · `web/e2e/layout-shift.e2e.ts` · `web/e2e/seo.e2e.ts` · `web/scripts/lighthouse-summary.mjs` · `lighthouse-summary.d.mts` · `web/test/lighthouse-summary.test.ts` · `web/scripts/public-capture.mjs` · `public-capture.d.mts` · `web/test/public-capture.test.ts`
 - 최종 정리(`phase-8/final`): `docs/evidence/captures/phase-8-public-*.png` 18장 · `docs/evidence/captures/phase-8-lighthouse-mobile-root.png`(다시 뜸), `docs/evidence/logs/phase-8-public-capture.{md,json}` · `phase-8-lighthouse-summary.md` · `phase-8-lighthouse-root-1.report.html` · `phase-8-final-d1/`(원격 D1 조회 결과 6개) · `phase-8-final-*.log`, 설계서 v0.1.58(§14.0), `gen/weekly/summary.ts`(제목 — `phase-7.md`)
+- 칩 재선정(2026-12-06, `phase-7/close`): `web/scripts/examples.mjs`(`passStats` · `stablePassed` · 1 ~ 4차) · `examples.d.mts` · `examples.reference.json`(런 2개) · `web/src/examples.json` · `web/src/examples.ts`(주석) · `web/test/examples.test.ts` · `web/scripts/public-capture.mjs` · `public-capture.d.mts` · `web/test/public-capture.test.ts` · `web/e2e/all-screens.e2e.ts`(시험 이름), 설계서 v0.1.59(§8-4), `README.md`(주간 런 열 · 칩 · 호출 수), `docs/evidence/logs/phase-7-close-*.log`
 
 ## 결정 · 편차
 - **최종 정리의 입력**: PR #19 경과 · 머지 · 배포 · 운영 확인 · 공개 URL 캡처 · Lighthouse · 원격 D1 조회는 감독 세션이 직접 모은 사실과 파일을 옮겼다 — 이 작업은 원격 · 공개 URL · LLM을 부르지 않았다(Lighthouse 캡처만 저장소 안 HTML을 오프라인으로 다시 떴다).
@@ -400,8 +435,9 @@ e2e 파일(`web/e2e/**`, Playwright 설정)은 tsc 대상 밖(기존과 같음 �
 1. ~~기존 `web/e2e/screens.e2e.ts`가 돌 때마다 phase-2 · 3 캡처를 덮어쓴다~~ → 통합 때 `E2E_CAPTURE=1`일 때만 쓰게 고쳤다(위 "옛 증거 캡처 덮어쓰기 수정").
 2. ~~CI 러너 실행 시간 미확인~~ → PR #19에서 job `e2e` 2분 7초 ~ 2분 35초(제한 40분).
 3. 화면 4 답 카드는 스텁 평가 런의 녹화(`evals/vcr/eval.json`)에 기대므로, 녹화가 바뀌어 칩 질문 중 검증 통과 행이 하나도 없는 설계사가 생기면 그 시험이 실패한다(메시지로 알린다).
-4. ~~Lighthouse 본 측정 · 공개 URL 캡처 · 총 LLM 호출 수가 남았다~~ → 2026-12-05 끝(위 세 절). 남은 것은 사람 작업 ① · ②. **주간 배치 본 실행(`phase-7.md` 사람 작업) 뒤 총 LLM 호출 수 표의 25행과 합계를 갱신**해야 한다.
+4. ~~Lighthouse 본 측정 · 공개 URL 캡처 · 총 LLM 호출 수가 남았다~~ → 2026-12-05 끝(위 세 절). 남은 것은 사람 작업 ① · ②. ~~주간 배치 본 실행 뒤 총 LLM 호출 수 표의 25행과 합계 갱신~~ → 2026-12-06 갱신(25행 94 — 합계 1,501).
 6. 다른 화면의 같은 꼴(데이터가 뒤늦게 그려지며 아래를 민다)은 고치지 않았다 — 화면 2 · 3 · 5 · 6은 `Status`("불러오는 중…" 한 줄) 다음에 데이터를 그리고 그 아래에는 바닥글(footer)만 있다. 바닥글이 화면 안에 보이는 짧은 페이지면 같은 밀림이 잡힐 수 있다(화면 2는 월 요약과 라인 목록을 따로 불러와 두 번 그린다). 본 측정에서 `/evals` · `/budget` CLS 0.036으로 나타났다(한도 0.1 안, 성능 100). 설계사 화면 2 · 3은 재지 않았다.
 7. 러너 번들 값과 로컬 값이 다르다(420fe63 러너 89,271 B / 로컬 89,085 B, 53c9115 러너 89,697 B / 로컬 89,515 B — 둘 다 러너가 182 B 크다). 원인은 보지 않았다(상한까지 여유 크다).
 8. 상단 칩 자리 모양의 남는 위험: 실제 값이 자리 모양보다 길어지면(남은 질문 100회 이상 — 사용자 예산을 100 이상으로 올릴 때, 프롬프트 버전 세 자리 이상, 데모 설계사 10번 이상) 그 칩이 값 뒤에 넓어져 줄 경계에 걸리면 칩 줄이 한 줄 높이만큼 밀릴 수 있다. 자리 모양은 지금 흔한 값 중 가장 긴 꼴(`00회` · `v00`)로 잡았다.
-5. 칩 참조 목록(`web/scripts/examples.reference.json`)은 관문 기준 런이 바뀌면 손으로 다시 뽑아야 한다 — 시험은 "id ⊂ 골든"만 보고 원격 런과의 일치는 보지 않는다.
+5. 칩 참조 목록(`web/scripts/examples.reference.json`)은 활성 answer 버전의 60문항 런이 원격에 적재될 때마다(주간 배치) 손으로 런을 더해 다시 뽑아야 한다(설계서 v0.1.59) — 시험은 "id ⊂ 골든 · 런은 모두 활성 answer 버전"만 보고 원격 런과의 일치는 보지 않는다. 주간 배치가 자동으로 돌기 시작하면(cron) 참조 파일이 뒤처질 수 있다 — 자동화는 하지 않았다.
+9. 칩 안정 통과 11/18은 런 2개 기준이다. 데모 2 · 3은 본인 데이터 유형(line · limit · deferral)에 안정 통과 문항이 없어 그 유형 칩은 통과하지 못할 가능성이 크다(유형마다 하나 보이는 규칙 — 설계서 §8-4). 런이 쌓이면 안정 통과 집합이 더 줄 수 있다.
