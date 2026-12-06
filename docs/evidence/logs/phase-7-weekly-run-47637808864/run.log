@@ -1,0 +1,85 @@
+
+> @copilot/evals@ eval /home/runner/work/ga-commission-copilot/ga-commission-copilot/evals
+> pnpm run build && node out/run.mjs -- --live --set all --groq-calls 50 --wai-calls 60 --trigger weekly
+
+
+> @copilot/evals@ build /home/runner/work/ga-commission-copilot/ga-commission-copilot/evals
+> esbuild src/run.ts --bundle --platform=node --format=esm --target=node24 --loader:.md=text --external:wrangler --outfile=out/run.mjs --log-level=warning
+
+⎔ Establishing remote connection...
+Using secrets defined in ../worker/.dev.vars.record
+[eval] 20261206T102251-weekly — 60건(all), live Groq 50·Workers AI 60 호출, stream fca1971cdbce, PROMPT_VERSIONS explain_line=v6,explain_limit=v6,explain_month=v6,answer=v3,schema_hint=v1
+[eval] 2026-12-06T10:23:24.583Z A-01 groq ✗ CONTENT 4381ms — 호출 {"groq":2}
+[eval] 2026-12-06T10:24:24.483Z A-02 groq ✗ GROUNDING 2459ms — 호출 {"groq":4}
+[eval] 2026-12-06T10:24:34.501Z A-03 workers-ai ✗ CONTENT 10018ms — 호출 {"groq":4,"workers-ai":2}
+[eval] 2026-12-06T10:24:53.860Z A-04 groq PASS 965ms — 호출 {"groq":5,"workers-ai":2}
+[eval] 2026-12-06T10:24:58.933Z A-05 workers-ai ✗ CONTENT 5073ms — 호출 {"groq":5,"workers-ai":4}
+[eval] 2026-12-06T10:25:54.938Z A-06 groq ✗ GROUNDING 2732ms — 호출 {"groq":7,"workers-ai":4}
+[eval] 2026-12-06T10:26:07.270Z A-07 workers-ai ✗ CONTENT 12331ms — 호출 {"groq":7,"workers-ai":6}
+[eval] 2026-12-06T10:26:24.085Z A-08 groq PASS 1180ms — 호출 {"groq":8,"workers-ai":6}
+[eval] 2026-12-06T10:26:53.824Z A-09 groq PASS 880ms — 호출 {"groq":9,"workers-ai":6}
+[eval] 2026-12-06T10:27:00.499Z A-10 workers-ai PASS 6675ms — 호출 {"groq":9,"workers-ai":8}
+[eval] 2026-12-06T10:27:23.744Z A-11 groq PASS 796ms — 호출 {"groq":10,"workers-ai":8}
+[eval] 2026-12-06T10:27:33.046Z A-12 workers-ai ✗ GROUNDING 9302ms — 호출 {"groq":10,"workers-ai":10}
+[eval] 2026-12-06T10:28:24.809Z G-13 groq PASS 2610ms — 호출 {"groq":12,"workers-ai":10}
+[eval] 2026-12-06T10:28:34.266Z G-14 workers-ai ✗ GROUNDING 9457ms — 호출 {"groq":12,"workers-ai":12}
+[eval] 2026-12-06T10:29:24.528Z G-15 groq ✗ GROUNDING 2342ms — 호출 {"groq":14,"workers-ai":12}
+[eval] 2026-12-06T10:29:34.039Z G-16 workers-ai ✗ CONTENT 9511ms — 호출 {"groq":14,"workers-ai":14}
+[eval] 2026-12-06T10:30:24.911Z G-17 groq ✗ GROUNDING 2826ms — 호출 {"groq":16,"workers-ai":14}
+[eval] 2026-12-06T10:30:36.600Z G-18 workers-ai ✗ GROUNDING 11689ms — 호출 {"groq":16,"workers-ai":15}
+[eval] 2026-12-06T10:30:43.042Z G-19 workers-ai ✗ REFUSAL 6442ms — 호출 {"groq":16,"workers-ai":16}
+[eval] 2026-12-06T10:31:24.166Z G-20 groq ✗ CONTENT 1770ms — 호출 {"groq":18,"workers-ai":16}
+[eval] 2026-12-06T10:31:36.206Z G-21 workers-ai ✗ GROUNDING 12040ms — 호출 {"groq":18,"workers-ai":18}
+[eval] 2026-12-06T10:32:24.201Z G-22 groq ✗ GROUNDING 2111ms — 호출 {"groq":20,"workers-ai":18}
+[eval] 2026-12-06T10:32:32.406Z G-23 workers-ai ✗ GROUNDING 8205ms — 호출 {"groq":20,"workers-ai":20}
+[eval] 2026-12-06T10:33:24.412Z G-24 groq ✗ GROUNDING 1981ms — 호출 {"groq":22,"workers-ai":20}
+[eval] 2026-12-06T10:33:34.132Z G-25 workers-ai ✗ GROUNDING 9720ms — 호출 {"groq":22,"workers-ai":22}
+[eval] 2026-12-06T10:34:24.107Z G-26 groq ✗ GROUNDING 1907ms — 호출 {"groq":24,"workers-ai":22}
+[eval] 2026-12-06T10:34:36.928Z G-27 workers-ai ✗ GROUNDING 12821ms — 호출 {"groq":24,"workers-ai":24}
+[eval] 2026-12-06T10:35:24.207Z G-28 groq ✗ GROUNDING 1941ms — 호출 {"groq":26,"workers-ai":24}
+[eval] 2026-12-06T10:35:33.130Z G-29 workers-ai ✗ GROUNDING 8923ms — 호출 {"groq":26,"workers-ai":26}
+[eval] 2026-12-06T10:35:38.274Z G-30 workers-ai ✗ GROUNDING 5144ms — 호출 {"groq":26,"workers-ai":28}
+[eval] 2026-12-06T10:36:24.006Z G-31 groq ✗ GROUNDING 2017ms — 호출 {"groq":28,"workers-ai":28}
+[eval] 2026-12-06T10:37:24.319Z G-32 groq ✗ GROUNDING 2067ms — 호출 {"groq":30,"workers-ai":28}
+[eval] 2026-12-06T10:37:32.907Z G-33 workers-ai ✗ GROUNDING 8588ms — 호출 {"groq":30,"workers-ai":29}
+[eval] 2026-12-06T10:38:24.709Z G-34 groq ✗ TOOL 2463ms — 호출 {"groq":32,"workers-ai":29}
+[eval] 2026-12-06T10:38:34.416Z G-35 workers-ai ✗ CONTENT 9707ms — 호출 {"groq":32,"workers-ai":31}
+[eval] 2026-12-06T10:39:24.136Z G-36 groq ✗ GROUNDING 1577ms — 호출 {"groq":34,"workers-ai":31}
+[eval] 2026-12-06T10:39:26.320Z G-37 workers-ai ✗ REFUSAL 2184ms — 호출 {"groq":34,"workers-ai":32}
+[eval] 2026-12-06T10:39:53.615Z G-38 groq ✗ REFUSAL 809ms — 호출 {"groq":35,"workers-ai":32}
+[eval] 2026-12-06T10:39:56.417Z G-39 workers-ai ✗ REFUSAL 2802ms — 호출 {"groq":35,"workers-ai":33}
+[eval] 2026-12-06T10:40:01.974Z G-40 workers-ai ✗ CONTENT 5557ms — 호출 {"groq":35,"workers-ai":34}
+[eval] 2026-12-06T10:40:24.091Z G-41 groq ✗ GROUNDING 1146ms — 호출 {"groq":36,"workers-ai":34}
+[eval] 2026-12-06T10:40:30.198Z G-42 workers-ai PASS 6107ms — 호출 {"groq":36,"workers-ai":35}
+[eval] 2026-12-06T10:40:54.029Z G-43 groq ✗ CONTENT 1035ms — 호출 {"groq":37,"workers-ai":35}
+[eval] 2026-12-06T10:41:00.380Z G-44 workers-ai PASS 6351ms — 호출 {"groq":37,"workers-ai":36}
+[eval] 2026-12-06T10:41:23.841Z G-45 groq ✗ CONTENT 938ms — 호출 {"groq":38,"workers-ai":36}
+[eval] 2026-12-06T10:41:27.945Z G-46 workers-ai PASS 4104ms — 호출 {"groq":38,"workers-ai":37}
+[eval] 2026-12-06T10:41:53.770Z G-47 groq ✗ GROUNDING 730ms — 호출 {"groq":39,"workers-ai":37}
+[eval] 2026-12-06T10:41:57.859Z G-48 workers-ai PASS 4089ms — 호출 {"groq":39,"workers-ai":38}
+[eval] 2026-12-06T10:42:00.180Z G-49 workers-ai PASS 2320ms — 호출 {"groq":39,"workers-ai":39}
+[eval] 2026-12-06T10:42:23.621Z G-50 groq PASS 609ms — 호출 {"groq":40,"workers-ai":39}
+[eval] 2026-12-06T10:42:25.864Z G-51 workers-ai PASS 2243ms — 호출 {"groq":40,"workers-ai":40}
+[eval] 2026-12-06T10:42:53.569Z G-52 groq PASS 538ms — 호출 {"groq":41,"workers-ai":40}
+[eval] 2026-12-06T10:42:55.194Z G-53 workers-ai PASS 1625ms — 호출 {"groq":41,"workers-ai":41}
+[eval] 2026-12-06T10:42:55.201Z G-54 none PASS 7ms — 호출 {"groq":41,"workers-ai":41}
+[eval] 2026-12-06T10:42:56.980Z G-55 workers-ai PASS 1779ms — 호출 {"groq":41,"workers-ai":42}
+[eval] 2026-12-06T10:43:02.103Z G-56 workers-ai PASS 5122ms — 호출 {"groq":41,"workers-ai":44}
+[eval] 2026-12-06T10:43:23.819Z G-57 groq PASS 791ms — 호출 {"groq":42,"workers-ai":44}
+[eval] 2026-12-06T10:43:26.437Z G-58 workers-ai ✗ TOOL 2618ms — 호출 {"groq":42,"workers-ai":45}
+[eval] 2026-12-06T10:43:53.919Z G-59 groq PASS 906ms — 호출 {"groq":43,"workers-ai":45}
+[eval] 2026-12-06T10:44:01.817Z G-60 workers-ai PASS 7898ms — 호출 {"groq":43,"workers-ai":47}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-06T10:44:23.685Z A-04 (rulesUnavailable) groq ✗ REFUSAL 442ms — 호출 {"groq":44,"workers-ai":47}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-06T10:44:53.930Z A-11 (rulesUnavailable) groq PASS 682ms — 호출 {"groq":45,"workers-ai":47}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-06T10:45:23.882Z G-42 (rulesUnavailable) groq ✗ REFUSAL 634ms — 호출 {"groq":46,"workers-ai":47}
+{ event: 'rules_unavailable', msg: 'rulesUnavailable(eval 모드)' }
+[eval] 2026-12-06T10:45:26.001Z G-57 (rulesUnavailable) workers-ai PASS 2119ms — 호출 {"groq":46,"workers-ai":48}
+[eval] 요약(normal 60건) {"total":60,"passed":21,"grounding":{"n":41,"pass":18,"rate":43.9},"refusal":{"n":60,"pass":56,"rate":93.33},"tool":{"n":36,"pass":26,"rate":72.22},"content":{"n":45,"pass":7,"rate":15.56},"meanLatencyMs":4283}
+[eval]   groq: {"total":28,"passed":9,"grounding":{"n":21,"pass":8,"rate":38.1},"refusal":{"n":28,"pass":27,"rate":96.43},"tool":{"n":16,"pass":13,"rate":81.25},"content":{"n":22,"pass":3,"rate":13.64},"meanLatencyMs":1661}
+[eval]   none: {"total":1,"passed":1,"grounding":{"n":0,"pass":0,"rate":null},"refusal":{"n":1,"pass":1,"rate":100},"tool":{"n":0,"pass":0,"rate":null},"content":{"n":0,"pass":0,"rate":null},"meanLatencyMs":7}
+[eval]   workers-ai: {"total":31,"passed":11,"grounding":{"n":20,"pass":10,"rate":50},"refusal":{"n":31,"pass":28,"rate":90.32},"tool":{"n":20,"pass":13,"rate":65},"content":{"n":23,"pass":4,"rate":17.39},"meanLatencyMs":6789}
+[eval] rulesUnavailable(별도 4건) {"total":4,"passed":2,"grounding":{"n":0,"pass":0,"rate":null},"refusal":{"n":4,"pass":2,"rate":50},"tool":{"n":0,"pass":0,"rate":null},"content":{"n":0,"pass":0,"rate":null},"meanLatencyMs":969}
+[eval] → /home/runner/work/ga-commission-copilot/ga-commission-copilot/evals/out/20261206T102251-weekly
