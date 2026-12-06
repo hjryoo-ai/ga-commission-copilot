@@ -1,0 +1,137 @@
+{
+  "kind": "weekly-chain",
+  "version": 1,
+  "startedAt": "2026-12-06T10:20:02.650Z",
+  "finishedAt": "2026-12-06T10:20:44.213Z",
+  "durationMs": 41563,
+  "ok": true,
+  "activeStream": "fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c",
+  "streamHash": "fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c",
+  "steps": [
+    {
+      "id": "plan",
+      "title": "플랜 재생(녹화)",
+      "status": "ok",
+      "reason": "",
+      "durationMs": 101,
+      "llmCalls": 0,
+      "warnings": [],
+      "detail": {
+        "source": "vcr",
+        "contracts": 426,
+        "planSha256": "18f3e53c28dcbfb18295fee78b0c4006f63e3e778a8eaeba96fcb7bfe74c9a33",
+        "recordedLabels": 30
+      }
+    },
+    {
+      "id": "expand",
+      "title": "전개",
+      "status": "ok",
+      "reason": "",
+      "durationMs": 156,
+      "llmCalls": 0,
+      "warnings": [],
+      "detail": {
+        "streamHash": "fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c",
+        "events": 9439,
+        "bytes": 5102642
+      }
+    },
+    {
+      "id": "verify",
+      "title": "검증 G1·G2·G3",
+      "status": "ok",
+      "reason": "",
+      "durationMs": 2923,
+      "llmCalls": 0,
+      "warnings": [],
+      "detail": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "viewsSha256": "ceec32200794bd1718c34feba923e65ec688daf9bd159b39075b13cc94d7f2f1",
+        "demoAgents": [
+          "A-1001",
+          "A-1002",
+          "A-1003"
+        ]
+      }
+    },
+    {
+      "id": "hash",
+      "title": "해시 대조(ACTIVE)",
+      "status": "ok",
+      "reason": "",
+      "durationMs": 1,
+      "llmCalls": 0,
+      "warnings": [],
+      "detail": {
+        "active": "fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c",
+        "produced": "fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c",
+        "planSha256": "18f3e53c28dcbfb18295fee78b0c4006f63e3e778a8eaeba96fcb7bfe74c9a33",
+        "committedPlanSha256": "18f3e53c28dcbfb18295fee78b0c4006f63e3e778a8eaeba96fcb7bfe74c9a33"
+      }
+    },
+    {
+      "id": "rulebook",
+      "title": "사규집 재생 대조",
+      "status": "ok",
+      "reason": "",
+      "durationMs": 46,
+      "llmCalls": 0,
+      "warnings": [],
+      "detail": {
+        "version": "0453f7d205db",
+        "articles": 40,
+        "chunks": 40,
+        "committed": [
+          "0453f7d205db"
+        ]
+      }
+    },
+    {
+      "id": "explain",
+      "title": "설명 대상 대조",
+      "status": "ok",
+      "reason": "",
+      "durationMs": 2725,
+      "llmCalls": 0,
+      "warnings": [],
+      "detail": {
+        "stream": "fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c",
+        "subjects": 591,
+        "subjectsByKind": {
+          "LINE": 482,
+          "LIMIT": 21,
+          "MONTH_DIFF": 88
+        },
+        "activePass": 591,
+        "activeFail": 0,
+        "historyRecords": 16,
+        "missing": 0,
+        "missingLabels": [],
+        "orphanPass": 0
+      }
+    },
+    {
+      "id": "remote",
+      "title": "원격 읽기 전용 확인",
+      "status": "ok",
+      "reason": "",
+      "durationMs": 35608,
+      "llmCalls": 0,
+      "warnings": [],
+      "detail": {
+        "remoteActive": "fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c",
+        "recheckStream": "fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c",
+        "rows": 607,
+        "pass": 607,
+        "fail": 0,
+        "violations": 0
+      }
+    }
+  ],
+  "llmCalls": {
+    "total": 0
+  }
+}

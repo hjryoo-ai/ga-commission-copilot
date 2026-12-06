@@ -1,0 +1,5 @@
+
+> ga-commission-copilot@ lint /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-aa3d46446418417cb
+> eslint .
+
+pnpm lint exit=0

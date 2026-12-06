@@ -1,0 +1,22 @@
+== web
+web typecheck exit=0
+== worker
+
+> @copilot/worker@ typecheck /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-aa3d46446418417cb/worker
+> tsc --noEmit
+
+worker typecheck exit=0
+== gen
+
+> @copilot/gen@ typecheck /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-aa3d46446418417cb/gen
+> tsc --noEmit -p .
+
+gen typecheck exit=0
+== packages/grounding
+
+> @copilot/grounding@ typecheck /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-aa3d46446418417cb/packages/grounding
+> tsc --noEmit -p .
+
+packages/grounding typecheck exit=0
+== evals
+evals typecheck exit=0
