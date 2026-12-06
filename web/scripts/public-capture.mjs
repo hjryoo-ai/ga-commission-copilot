@@ -4,13 +4,14 @@
 // 기본(LLM 호출 0): 화면 1(카드 3장) → 데모 설계사 1 · 2 · 3마다 화면 2(최근 달 명세 · 라인 상세 1건) · 화면 3(한도 · 원장 상세 1건) · 화면 4(입력창 · 칩 6개 — 누르지 않는다)
 //   → 화면 5 /evals · 화면 6 /budget. 화면마다 "데이터가 보인다"(비어 있지 않고 오류 문구가 아님 + 같은 세션의 API 응답과 화면 값 대조)를 보고
 //   <out>/phase-8-public-*.png, 끝에 결과 표 <out>/public-capture.json · public-capture.md.
-// --ask(명시했을 때만 — 실제 LLM 질문 최대 1건): 데모 1의 칩 중 관문 기준 런 통과 문항(web/scripts/examples.reference.json) 하나를 눌러 답 카드 → "이 답변 재현 보기" → 화면 7.
+// --ask(명시했을 때만 — 실제 LLM 질문 최대 1건): 데모 1의 칩 중 안정 통과 문항(참조 런 전부에서 통과 — web/scripts/examples.reference.json, 설계서 §8-4 v0.1.59) 하나를 눌러 답 카드 → "이 답변 재현 보기" → 화면 7.
 //   사람 확인(Turnstile)이 필요하면 질문을 보내지 않고 "사람 확인에 막힘 — 사람 작업"으로 적는다(실패로 치지 않는다). 재시도는 없다.
 // 화면 사이에는 사람 속도로 쉰다(--pace-ms, 기본 2.5초). /api/v1/me/ask POST 수를 세어 표에 적는다.
 // 끝 코드: 확인 실패가 하나라도 있으면 1, 아니면 0(사람 확인에 막힌 것은 0).
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stablePassed } from "./examples.mjs";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 export const CHIPS_FILE = join(HERE, "../src/examples.json");
@@ -31,10 +32,10 @@ export function parseArgs(argv) {
   return { base: base.replace(/\/+$/, ""), out: resolve(out), ask: argv.includes("--ask"), paceMs };
 }
 
-/** --ask에서 누를 칩: 데모 1 칩 중 기준 런 통과 문항이면서 데모 1 본인 문항(A-…)인 첫 칩 → 없으면 통과 문항인 첫 칩. */
+/** --ask에서 누를 칩: 데모 1 칩 중 안정 통과 문항(참조 런 전부에서 통과)이면서 데모 1 본인 문항(A-…)인 첫 칩 → 없으면 안정 통과 문항인 첫 칩. */
 export function pickAskChip(chips, reference, demoNo = 1) {
   const items = chips.agents[String(demoNo)]?.items ?? [];
-  const passed = new Set(reference.passed);
+  const passed = stablePassed(reference);
   return items.find((x) => passed.has(x.id) && x.id.startsWith("A-")) ?? items.find((x) => passed.has(x.id)) ?? null;
 }
 
@@ -209,7 +210,7 @@ async function run({ base, out, ask, paceMs }) {
     const chip = pickAskChip(chips, reference, 1);
     let blocked = false;
     await step("4 자유 질문(--ask, 1건)", "데모 1", "demo1-screen4-answer", async () => {
-      if (!chip) throw new Error("데모 1 칩 중 기준 런 통과 문항 없음");
+      if (!chip) throw new Error("데모 1 칩 중 안정 통과 문항 없음");
       await selectAgent(1);
       await page.goto("/me/ask");
       const me = await api("/api/v1/me");

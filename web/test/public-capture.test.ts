@@ -17,13 +17,15 @@ describe("public-capture", () => {
     expect(() => parseArgs(["--base", "http://a", "--out", "o", "--pace-ms", "-1"])).toThrow(/--pace-ms/);
   });
 
-  it("--ask 칩: 데모 1 칩 중 기준 런 통과 문항이면서 데모 1 본인 문항(A-…) — 지금 저장소 칩이면 A-04", () => {
+  it("--ask 칩: 데모 1 칩 중 안정 통과 문항(참조 런 전부에서 통과)이면서 데모 1 본인 문항(A-…) — 지금 저장소 칩이면 A-04", () => {
     const chips = JSON.parse(readFileSync(CHIPS_FILE, "utf8")) as { agents: Record<string, { items: { id: string; question: string }[] }> };
-    const reference = JSON.parse(readFileSync(REFERENCE_FILE, "utf8")) as { passed: string[] };
+    const reference = JSON.parse(readFileSync(REFERENCE_FILE, "utf8")) as { runs: { passed: string[] }[] };
     expect(pickAskChip(chips, reference)?.id).toBe("A-04");
     const fake = { agents: { "1": { items: [{ id: "A-01", question: "a" }, { id: "G-40", question: "g" }] } } };
-    expect(pickAskChip(fake, { passed: ["G-40"] })?.id).toBe("G-40");
-    expect(pickAskChip(fake, { passed: [] })).toBeNull();
+    expect(pickAskChip(fake, { runs: [{ passed: ["G-40"] }] })?.id).toBe("G-40");
+    expect(pickAskChip(fake, { runs: [{ passed: ["G-40"] }, { passed: ["A-01"] }] })).toBeNull(); // 런마다 통과가 다르면 안정 통과 없음
+    expect(pickAskChip(fake, { runs: [{ passed: ["A-01", "G-40"] }, { passed: ["G-40", "A-01"] }] })?.id).toBe("A-01");
+    expect(pickAskChip(fake, { runs: [] })).toBeNull();
   });
 
   it("결과 표: 머리(모드 · ask POST 수 · 통과/실패/사람 작업 수) + 화면마다 한 줄, | 이스케이프", () => {

@@ -30,7 +30,7 @@ export function won(n: number): string;
 export function parseArgs(argv: readonly string[]): CaptureOptions;
 export function pickAskChip(
   chips: { agents: Record<string, { items: { id: string; question: string }[] }> },
-  reference: { passed: string[] },
+  reference: { runs: { passed: string[] }[] },
   demoNo?: number,
 ): { id: string; question: string } | null;
 export function renderMarkdown(meta: CaptureMeta, rows: readonly CaptureRow[]): string;
