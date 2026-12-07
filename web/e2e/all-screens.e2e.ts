@@ -71,7 +71,7 @@ for (const n of [1, 2, 3] as const) {
     await expect(page.getByTestId("limit-history").locator("li").first()).toBeVisible();
   });
 
-  test(`화면 4 · 데모 ${n}: 이 설계사의 칩 6개(골든 — 유형마다 하나 + 기준 런 통과 문항, §8-4 v0.1.57) → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기`, async ({ page }) => {
+  test(`화면 4 · 데모 ${n}: 이 설계사의 칩 6개(골든 — 유형마다 하나 + 참조 런 전부에서 통과한 문항, §8-4 v0.1.59) → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기`, async ({ page }) => {
     const ex = examples(n);
     expect(ex.agentId, "칩 산출물의 설계사 = D1 demo_agents").toBe(a.agentId);
     await selectAgent(page, n);

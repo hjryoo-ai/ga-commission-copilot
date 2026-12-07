@@ -1,15 +1,15 @@
-# Phase 7 — 주간 배치·재구축·관측 증거(진행 중)
+# Phase 7 — 주간 배치·재구축·관측 증거(완료 기준 세 줄 충족 — 운영자 판정 대기)
 
-- 수행일: 2026-11-20(항목 3·4 선행분, 로컬 브랜치 `phase-7/rebuild` · `phase-7/observability`) · 2026-12-04(새 기준 `b02a539` 위로 올려 `phase-7/integration`으로 합침) · 2026-12-04(항목 2, 로컬 브랜치 `phase-7/stream-switch` — `phase-7/integration` 끝 `2ea89cf`에서) · 2026-12-04(항목 1, 로컬 브랜치 `phase-7/weekly` — `phase-7/stream-switch` 끝 `cb70b63`에서)
+- 수행일: 2026-11-20(항목 3·4 선행분, 로컬 브랜치 `phase-7/rebuild` · `phase-7/observability`) · 2026-12-04(새 기준 `b02a539` 위로 올려 `phase-7/integration`으로 합침) · 2026-12-04(항목 2, 로컬 브랜치 `phase-7/stream-switch` — `phase-7/integration` 끝 `2ea89cf`에서) · 2026-12-04(항목 1, 로컬 브랜치 `phase-7/weekly` — `phase-7/stream-switch` 끝 `cb70b63`에서) · 2026-12-06(본 실행 기록, 로컬 브랜치 `phase-7/close` — main `d8e60f7`에서)
 - 기준 문서: 설계서 v0.1.54 §3.4-1 · §4.1 머리 · §6.2(평가 배치 예약) · §7(/budget) · §10.4 · §11 CI/CD · §12 Phase 7 · v0.1.53 §4.1(b)(스트림이 바뀔 때) · §5.4(기본 스트림) · v0.1.52 §5.4(재구축) · §7("운영 로그") · §11(관측 · CI/CD) · §14.1-6 · §14.1-10, PHASES.md Phase 7, DECISIONS 2026-12-04(§14.1-6 · §14.1-10)
 - 도구 버전: node v25.5.0, pnpm 10.28.2, wrangler 4.153.0, openjdk 25.0.5
-- 상태: 항목 1(weekly-generate.yml — 워크플로·체인 스크립트·예약 런타임, 로컬 체인 실행·run 블록 리허설까지) · 항목 2(스트림 교체 — 로컬 통합 시험) · 항목 3(재구축) · 항목 4(운영 로그) 로컬 완료. **완료 기준 1(배치 1회 완주 로그)은 미실행** — main 머지 뒤 첫 수동 실행 대기. Phase 6 종료 전 선행(운영자 일임 2026-11-20, 승인 2026-12-04). 2026-12-05 운영자 예행 1회(평가 건너뜀 — 체인 7단계 ok · LLM 0, 완주 아님)와 주간 요약 제목 고침("완주"는 체인 ok + 평가 성공일 때만) — 아래 "주간 워크플로 예행".
+- 상태: 항목 1(weekly-generate.yml — 워크플로·체인 스크립트·예약 런타임) · 항목 2(스트림 교체 — 로컬 통합 시험) · 항목 3(재구축) · 항목 4(운영 로그) 완료. **완료 기준 1(배치 1회 완주 로그)은 2026-12-06 운영자 본 실행(런 47637808864 — 체인 7단계 ok · 예약 60 · 평가 60문항 성공 · 원격 적재, 요약 제목 "주간 배치 — 완주")으로 통과** — 아래 "항목 1 본 실행(2026-12-06) — 완주". 완료 기준 2 · 3은 로컬 시험으로 통과. Phase 7 판정은 운영자 몫(판정 대기). 본 실행에서 활성 answer=v3의 60문항 런이 절대 관문값 두 축에 미달했다 — 아래 "본 실행에서 드러난 것". Phase 6 종료 전 선행(운영자 일임 2026-11-20, 승인 2026-12-04). 2026-12-05 운영자 예행 1회(평가 건너뜀)와 주간 요약 제목 고침 — 아래 "주간 워크플로 예행".
 
 ## 완료 기준 대조
 
 | # | 완료 기준(PHASES.md 원문) | 결과 | 증거 |
 |---|---|---|---|
-| 1 | 배치 1회 완주 로그(각 단계 소요·LLM 호출 수) | **미실행 — 본 실행 대기**(예행 1회는 평가를 건너뛰어 완주가 아니다) | 2026-12-05 운영자 예행(런 47474193942, `skip_eval=true`)에서 체인 7단계 ok · LLM 호출 0 · 예약 없음 · 평가 skipped — 아래 "주간 워크플로 예행". 평가 60문항 · 예약 쓰기 · 원격 적재가 든 본 실행은 아직이다. 그 전 기록: 워크플로는 예행 전까지 한 번도 돌지 않았다. 한 것은 로컬뿐: 체인 스크립트 로컬 실행(아래 "항목 1" — 6단계 ok · 원격 skipped · LLM 호출 0 · 2.0s)과 워크플로 run 블록 리허설(chain · reserve · summary 블록을 떼어 원격 대신 로컬 D1로, 평가는 건너뜀 — `docs/evidence/logs/phase-7-weekly-rehearsal.log`). 평가 60문항·원격 예약·원격 읽기 확인·artifact 한 표는 첫 수동 실행에서 나온다 |
+| 1 | 배치 1회 완주 로그(각 단계 소요·LLM 호출 수) | **통과**(운영 — GitHub Actions 런 47637808864, 2026-12-06) | 운영자 본 실행(`workflow_dispatch`, 기본 입력, main `d8e60f7`) 10:19:16 → 10:46:00 UTC 성공 — 체인 7단계 ok(단계별 소요 · LLM 호출 0) · 예약 60 · 평가 60문항 success 22분 35초(LLM 호출 Groq 46 · Workers AI 48) · 원격 `eval_run` 자동 적재, 요약 제목 `주간 배치 — 완주`. 아래 "항목 1 본 실행(2026-12-06) — 완주", 로그 `docs/evidence/logs/phase-7-weekly-run-47637808864/`(`summary.md` · `summary.json` · `chain.log` · `chain.json` · `run.log` · `gate.md` · `eval-summary.json` · `weekly-20261206-report.md`). 그 전: 예행(런 47474193942, 평가 건너뜀 — 완주 아님) · 로컬 체인 실행 · run 블록 리허설 |
 | 2 | 새 해시 전환 후 화면 정상·구 설명 미노출 | 통과(로컬 통합 시험 — 운영 전환은 하지 않았다) | 아래 "항목 2". DECISIONS 2026-12-04 §14.1-6 (c)대로 운영 스트림(`fca1971c…`)은 바꾸지 않고 시험용 스트림 B1·B2(커밋된 플랜을 계약 하나만 바꿔 전개 — LLM 호출 0)로 증명. gen `test/stream-switch.test.ts`(node:sqlite: A 적재 → B1 비활성 슬롯 적재·재검사 → 이월 설명 591건 → `UPDATE` 한 문장 전환 → 활성 1행·활성 슬롯 = B1 뷰·설명 표에 두 해시·설명 전수 재검증 위반 0 → `--rollback` A, 첫 활성화 뒤 모든 문장 직후 활성 행 정확히 1개) · worker `test/stream-switch.test.ts`(설명 API 세 곳이 활성 해시 설명만, 새 해시에 없는 대상은 null — 구 해시 것을 대신 내지 않음, 전환 뒤 같은 쿠키로 200·슬롯 b 값·ETag 바뀜, 되돌리면 반대). "화면"은 API 응답(계약 스키마 검증)으로 봤다 — 브라우저 캡처·원격 D1 전환은 하지 않았다 |
 | 3 | rebuild 결정론 테스트 통과 | 통과(로컬) | 아래 "항목 3" — `gen/test/rebuild.test.ts` 9건, 로컬 D1 재구축 6회(11-20 5회 + 12-04 통합 1회) 전체 체크섬 모두 `a3399ed9…` |
 
@@ -209,7 +209,7 @@ $ cd worker && NO_COLOR=1 pnpm exec vitest run test/log.test.ts test/ask-log.tes
 
 ## PR #18 머지 · 배포 확인(2026-12-05)
 
-완료 기준 1(배치 1회 완주 로그)은 여전히 **미실행**이다 — 머지와 배포까지 끝났고, 워크플로 첫 실행은 운영자가 한다.
+(이 절의 시점 — 2026-12-05: 머지와 배포까지 끝났고 워크플로 첫 실행은 운영자 몫이었다. 완료 기준 1은 2026-12-06 본 실행으로 통과 — 아래 "항목 1 본 실행(2026-12-06) — 완주".)
 
 - 경과: 첫 푸시 운영자(2026-12-04 05:39 UTC) → `ci` 실패(런 47275433535 — 위 "결정·편차"의 시간 제한) → 수정 fc679c9 → 재푸시 운영자(2026-12-05 02:10 UTC) → PR #18 생성 Claude(02:11 UTC) → 체크: `ci` 통과(러너 gen 17파일 265건, 벽시계 55.38초 — 시간 제한 수정이 러너에서 확인됨), `eval-on-prompt-change` 실호출 없이 통과(`run=false`, 13초) → 머지 운영자(02:22:26 UTC, main 75ccd3b) → 배포 실행 47467141365 성공(버전 `1f813a16…`, 02:23:27 UTC).
 - 운영 확인(02:37 UTC, 공개 URL): `/api/v1/health` ok(스트림 `fca1971c…`, 라인 5,200) · `/api/v1/me` promptVersions answer=v3 · `/api/v1/budget` `today.reserved` = groq 0 · workers-ai 0 · openrouter 0(칸이 생김), 상한 groq 55 · workers-ai 80 · openrouter 15 · 질문 75 — 예약 행이 없어 예산 동작은 머지 전과 같다. GitHub가 `weekly-generate`를 active 워크플로로 인식.
@@ -217,13 +217,13 @@ $ cd worker && NO_COLOR=1 pnpm exec vitest run test/log.test.ts test/ask-log.tes
 
 ## 주간 워크플로 예행(2026-12-05 — 평가 건너뜀)
 
-완료 기준 1은 **그대로 미실행**이다 — 예행은 평가 60문항을 건너뛴 실행이라 "배치 1회 완주"가 아니다. 아래는 운영자가 돌린 예행의 사실(감독 세션이 확인)과 산출물 사본이다.
+예행은 평가 60문항을 건너뛴 실행이라 "배치 1회 완주"가 아니었다(완료 기준 1은 다음 날 본 실행으로 통과 — 아래). 아래는 운영자가 돌린 예행의 사실(감독 세션이 확인)과 산출물 사본이다.
 
 - 런 47474193942, `workflow_dispatch`(`skip_eval=true` · `wai_calls=0`), 운영자 실행, 2026-12-05 03:36:31 → 03:38:47 UTC, 성공. 잡: chain 03:36:34 → 03:37:53 · reserve 03:37:56 → 03:38:34 · eval **skipped** · summary 03:38:35 → 03:38:47.
 - 체인 7단계 모두 ok(39.1s, **LLM 호출 0**): 플랜 재생(계약 426) · 전개(이벤트 9,439) · G1·G2·G3 · 해시 = ACTIVE `fca1971cdbce` · 사규집 `0453f7d205db`(조항 40 · 청크 40) · 설명 대상 591 = 활성 PASS 591 · 원격 읽기 전용 확인 34.0s(원격 활성 = ACTIVE · 재검증 607행 위반 0).
 - reserve: 요청 0 → 예약 없음(예약 쓰기 없음), 런타임 실효 상한 80. summary: 한 표 생성 — `actions/download-artifact@v7`이 동작했다(아래 "결정·편차"에서 첫 실행으로 미뤄 둔 확인).
 - 흠: summary.md 제목이 평가를 건너뛰었는데도 "주간 배치 — 완주"였다. → 고침(`gen/weekly/summary.ts`, 아래).
-- 예행으로 확인되지 **않은** 것: 예약 쓰기(`reserve:provider:workers-ai`) · `workflow_call`로 부르는 평가 60문항 · 원격 `eval_run` 적재 · `/api/v1/budget` today.reserved.workers-ai = 60.
+- 예행으로 확인되지 **않은** 것: 예약 쓰기(`reserve:provider:workers-ai`) · `workflow_call`로 부르는 평가 60문항 · 원격 `eval_run` 적재 · `/api/v1/budget` today.reserved.workers-ai = 60 → 넷 모두 본 실행에서 확인(아래).
 - 산출물 사본(artifact `weekly-chain` · `weekly-summary` 원문 그대로): `docs/evidence/logs/phase-7-weekly-rehearsal-47474193942/`(`chain.log` · `chain.json` · `summary.md` · `summary.json`).
 
 ### 주간 요약 제목 고침(2026-12-05, `gen/weekly/summary.ts`)
@@ -241,8 +241,81 @@ $ cd worker && NO_COLOR=1 pnpm exec vitest run test/log.test.ts test/ask-log.tes
 - 예행 산출물 `chain.json`으로 고친 스크립트를 다시 돌리면(예약 요청 0 · 평가 skipped) 제목이 `## 주간 배치 — 체인만(평가 건너뜀)`이다(로컬, LLM 0). 사본의 `summary.md`는 예행 당시 출력 그대로 둔다.
 - `pnpm -r test` gen 273 → 276, 전부 통과(`docs/evidence/logs/phase-8-final-pnpm-r-test.log`).
 
+## 항목 1 본 실행(2026-12-06) — 완주
+
+완료 기준 1의 증거다. 아래 사실은 감독 세션이 직접 확인한 것(GitHub Actions 런 · 공개 URL · 원격 D1 조회)과 이 작업이 artifact 사본에서 직접 읽은 값이다 — 이 작업은 원격 · 공개 URL · LLM을 부르지 않았다.
+
+- 런 **47637808864**, `workflow_dispatch`(`gh workflow run weekly-generate.yml --ref main`, 기본 입력 — wai_calls 60 · groq_calls 50 · load_remote true · skip_eval false), head `d8e60f7`(PR #20 머지 뒤), **운영자 실행**, 2026-12-06 10:19:16 → 10:46:00 UTC(26분 44초), **성공**.
+- 잡(UTC):
+
+| 잡 | 시작 → 끝 | 결과 |
+|---|---|---|
+| chain | 10:19:20 → 10:20:47 | 성공 |
+| reserve | 10:20:50 → 10:21:27 | 성공 |
+| eval(`eval-on-prompt-change`, `workflow_call`) | 10:21:29 → 10:45:47 | 성공 |
+| summary | 10:45:50 → 10:46:00 | 성공 |
+
+- 한 표(artifact `weekly-summary`의 `summary.md` 원문 그대로):
+
+```markdown
+## 주간 배치 — 완주
+
+LLM 호출: 플랜 0 · 설명 0 · 사규집 0(생성 합 0 — 녹화 재생) · 평가 Groq 46 · Workers AI 48
+
+| 단계 | 결과 | 소요 | LLM 호출(Groq · Workers AI) | 비고 |
+|---|---|---|---|---|
+| 체인 · 플랜 재생(녹화) | ok | 0.1s | 0 · 0 |  |
+| 체인 · 전개 | ok | 0.2s | 0 · 0 |  |
+| 체인 · 검증 G1·G2·G3 | ok | 2.9s | 0 · 0 |  |
+| 체인 · 해시 대조(ACTIVE) | ok | 0.0s | 0 · 0 |  |
+| 체인 · 사규집 재생 대조 | ok | 0.0s | 0 · 0 |  |
+| 체인 · 설명 대상 대조 | ok | 2.7s | 0 · 0 |  |
+| 체인 · 원격 읽기 전용 확인 | ok | 35.6s | 0 · 0 |  |
+| 예약(사전 점검 → 예약 한 문장) | 예약 60 | — | 0 · 0 | 최악 8,800뉴런 ≤ 9,500 — 예약 60, 런타임 실효 상한 20 · 런타임 실효 상한 20 |
+| 평가 60문항(eval-on-prompt-change 재사용) | success | 22m 35s | 46 · 48 | 20261206T102251-weekly · trigger weekly · set all |
+
+배포 단계 없음 — 주간 체인은 코드·데이터를 바꾸지 않는다(스트림 자동 교체 없음, DECISIONS 2026-12-04 §14.1-6 (c)).
+```
+
+- 체인 세부(`chain.json`): 시작 10:20:02.650Z · 소요 41.6s · 계약 426 · 이벤트 9,439 · G1 · G2 · G3 PASS(데모 A-1001 · A-1002 · A-1003) · 스트림 = ACTIVE `fca1971cdbce` · 플랜 sha256 = 커밋본 · 사규집 `0453f7d205db`(조항 40 · 청크 40) · 설명 대상 591 = 활성 PASS 591(LINE 482 · LIMIT 21 · MONTH_DIFF 88) · 원격 활성 = ACTIVE · 재검증 607행 위반 0 · 체인 LLM 호출 합 0.
+- 예약 확인(감독 세션, 10:21:58 UTC 공개 URL): `/api/v1/budget` today.reserved workers-ai 60 · providers workers-ai {used 0, cap 20} · global {used 0, cap 45} · calls {used 0, cap 90}, `/api/v1/me` budget remainingToday 45. 원격 D1 `budget_counter`의 2026-12-06 행은 `reserve:provider:workers-ai` = 60 하나뿐(10:46 UTC 조회 — 평가 하네스 호출은 러너의 로컬 D1에 센다).
+- 평가 런 `20261206T102251-weekly`(answer=v3 · `PROMPT_VERSIONS explain_line=v6,explain_limit=v6,explain_month=v6,answer=v3,schema_hint=v1` · set all · trigger weekly, 10:22:51 → 10:45:26 UTC):
+
+| 축 | 주간 런(normal 60건) | 관문값(60문항 런) | 판정 |
+|---|---|---|---|
+| 그라운딩 통과율 | 43.9% (18/41) | 52.2% | **미달** |
+| 거부 정확도 | 93.33% (56/60) | 80.3% | 이상 |
+| 툴 정확도 | 72.22% (26/36) | 63.6% | 이상 |
+| 내용 일치 | 15.56% (7/45) | 25.8% | **미달** |
+| 통과 문항 | 21/60 | | |
+
+  - 평균 지연 4,283ms. rulesUnavailable 4건은 따로 통과 2/4(A-11 · G-57 통과, A-04 · G-42는 RULES_UNAVAILABLE 대신 OUT_OF_SCOPE로 거부).
+  - 호출: Groq 46(usage 있는 45호출 — 입력 143,876 · 출력 9,152) · Workers AI 48(입력 153,598 · 출력 11,934), 합 94. 공급자별 문항 groq 28 · workers-ai 31 · none 1(G-54 — 서버 가드가 LLM 없이 거부), `assignOffset` 1. **429 0건**. **json_validate_failed 1건**(G-26 — Groq, 규정 인용 칸 `article` · `chunkId` 누락, 케이스 실패로 채점). 그 밖 오류 0(R3 대상 0).
+  - gate.md 판정 "통과" — 기준 행이 없어 R1 · R2는 비교할 것이 없었다(네 축 0/0, 아래 "본 실행에서 드러난 것" 3), 절대 관문값 미달 표시 두 축.
+  - 케이스별 결과는 산출물 `runs.jsonl` · `load.sql`에 있지만 저장소에 넣지 않았다 — 같은 내용이 원격 `eval_case_result`(64행)와 공개 `/evals`(런 상세 `GET /api/v1/evals/20261206T102251-weekly`)에 있고, 케이스 표는 보고서 사본 `weekly-20261206-report.md` 4절에 있다.
+- 원격 적재(워크플로 자동 — `load_remote` 기본 true): 10:46 UTC 조회 `eval_run` 맨 위 = `20261206T102251-weekly` · trigger weekly · answer v3 · total 60 · passed 21 · grounding 0.439 · refusal 0.9333 · tool 0.7222 · model `groq+none+workers-ai` · 케이스 행 64. 공개 `/api/v1/evals` 런 목록 맨 위에 21/60.
+- **이번 실행으로 처음 확인된 것**(예행 · 로컬 리허설에서 못 본 것): ① 예약 쓰기(원격 `reserve:provider:workers-ai` 60 → 런타임 실효 상한 Workers AI 20 · 질문 45가 공개 `/budget` · `/me`에 반영) ② `workflow_call`로 부른 평가 60문항(Groq · Workers AI 실호출, 22분 35초) ③ 원격 `eval_run` 자동 적재(`github.event_name != 'pull_request'` 조건 — workflow_dispatch에서 참) ④ eval-out artifact로 만든 한 표(평가 행의 호출 수 · 소요가 `summary.json`과 같다).
+- 산출물 사본(artifact 원문 그대로 — 32자리 16진 문자열 · 이메일 · 시크릿 모양 없음 확인, 64자리 해시는 스트림 · 플랜 · 뷰 해시): `docs/evidence/logs/phase-7-weekly-run-47637808864/` — `chain.log` · `chain.json`(artifact `weekly-chain`), `summary.md` · `summary.json`(`weekly-summary`), `run.log` · `gate.md` · `eval-summary.json`(`eval-out`의 `summary.json` — 이름이 겹쳐 바꿈), `weekly-20261206-report.md`(감독 세션이 `pr-report.ts`로 만든 평가 런 보고 — 호출 · 토큰 · 429 · 케이스 표).
+
+## 본 실행에서 드러난 것
+
+1. **활성 answer=v3의 두 번째 60문항 런이 절대 관문값 두 축 미달**: 그라운딩 43.9% < 52.2%, 내용 일치 15.56% < 25.8%(거부 93.33 ≥ 80.3 · 툴 72.22 ≥ 63.6). 관문값은 첫 60문항 런(재채점 r1)에서 3%p 뺀 값이라 r1은 넘었다 — 미달은 이번이 처음이다. `evals/THRESHOLDS.md` 규칙 원문: "관문값 열은 **60문항 런(승격·주간)에만** 쓴다(운영자 2026-11-17 — 60문항 율로 정한 값이라 PR 표본 20건에는 적용하지 않는다). 미달이면 `/evals`·관문 표에 표시하고, 다음 60문항 런에서도 미달이면 그 버전을 되돌리는 PR." 이번 미달은 관문 표(gate.md)에 표시됐다. **answer=v3은 60문항 평가를 받은 가장 앞 버전이라 되돌릴 버전이 없다** — 파일로는 v1 · v2가 있지만 Phase 4 부록 A 녹화 때의 버전으로 60문항 런이 없고, v4 · v5 · v6은 관문을 통과하지 못했다(`prompts/answer/CHANGELOG.md` — v4는 머지 사고로 2026-11-18 약 10분 배포됐다가 되돌려졌고, v5 · v6은 켜지 않았다). 다음 60문항 런에서도 미달일 때의 처리는 규칙에 없다 — **운영자 결정 필요**. 관문값 · THRESHOLDS.md는 고치지 않았다.
+2. **r1(관문 기준 런)과의 비교**(공개 `/api/v1/evals/<runId>` 케이스 결과 — 감독 세션 조회): 통과 26 → 21, 둘 다 통과 18(A-04 · A-08 · A-09 · A-10 · A-11 · G-42 · G-44 · G-46 · G-48 · G-49 · G-50 · G-51 · G-52 · G-53 · G-55 · G-57 · G-59 · G-60).
+   - r1 통과 → 주간 실패 8: G-17(groq → groq, GROUNDING) · G-23(groq → workers-ai, GROUNDING) · G-36(workers-ai → groq, GROUNDING) · G-40(workers-ai → workers-ai, CONTENT) · G-43(workers-ai → groq, CONTENT) · G-45(workers-ai → groq, CONTENT) · G-47(workers-ai → groq, GROUNDING) · G-58(workers-ai → workers-ai, TOOL). r1 실패 → 주간 통과 3: G-13 · G-54 · G-56.
+   - 유형별 통과(주간 / r1): line 1/15 · 2/15, limit 1/12 · 1/12, deferral 0/8 · 1/8, rule 5/10 · 9/10, refusal 14/15 · 13/15.
+   - 실패 종류(주간): GROUNDING 23 · CONTENT 10 · REFUSAL 4 · TOOL 2(r1: GROUNDING 17 · CONTENT 7 · REFUSAL 9 · ERROR 1).
+   - 같은 공급자가 맡은 문항은 60건 중 32건뿐이다(공급자 배정이 런마다 다르다 — 같은 조건 비교가 아니다).
+   - 런 하나의 통과 여부는 다음 런을 잘 예측하지 못한다(r1 통과 26건 중 8건이 뒤집혔다). 원인(모델 쪽 변화 · 공급자 배정 · 실행 간 분산)은 이 두 런으로 가를 수 없다. 예시 질문 칩이 r1 통과 문항 위주였던 규칙(v0.1.57)은 이 비교로 바꿨다 — 설계서 v0.1.59(`phase-8.md` "칩 재선정").
+3. **주간 런의 gate.md는 "기준 없음 60건"으로 R1 · R2를 비교하지 않았다** — 이유(코드 근거): `.github/workflows/eval-on-prompt-change.yml`의 "기준 행(원격 읽기 …)" 단계가 `if: steps.plan.outputs.run == 'true' && github.event_name == 'pull_request'`라, `workflow_call`로 불린 주간 평가(이벤트 = 호출한 쪽의 `workflow_dispatch`)에서는 건너뛰어 `ref.json`이 생기지 않는다. 관문 단계는 `ref.json`이 없으면 `--ref` 없이 `evals/src/gate.ts`를 부르고(`ref=(); [ -f "$DIR/ref.json" ] && ref=(…)`), `gate.ts`는 빈 행으로 `buildReference`를 불러 60건 모두 기준 없음 → 네 축 0/0 · 안정 케이스 0건이 된다. 디스패치 · 주간 경로는 `enforce`가 빈 값이라 실패여도 잡을 실패시키지 않고, 60문항 런에는 절대 관문값 미달만 표시한다(`gate.ts` `belowThresholds` — `total >= 60`일 때만, 실패로 세지 않음). R1 · R2는 설계서 §6.3 v0.1.46의 "PR 표본 20건 판정"이고 THRESHOLDS.md는 "60문항 쪽 허용 폭은 주간 런 3회가 쌓인 뒤 다시 본다" — 60문항 런끼리 비교하는 규칙은 아직 없으므로 **설계대로의 동작**으로 본다. **확인 필요** 한 가지: 관문값 두 축 미달인 런인데 gate.md 제목이 "eval-on-prompt-change — 통과"다(`ok`는 R1 · R2 · R3만 본다 — 설계대로). 주간 요약 제목도 평가 잡 결과(success)만 보고 "완주"라, 두 제목만 보면 미달이 보이지 않는다. 고치지 않았다.
+4. **주간 런이 원격에 적재되면서 PR 표본 관문의 케이스별 기준이 바뀐다.** 규칙(`gate.ts` `buildReference` · 설계서 §6.3 v0.1.46): 같은 `PROMPT_VERSIONS`(주간 런과 r1은 같다 — 공개 응답 `promptVersions`로 확인)의 baseline · weekly · rescore:* · variance:* · pr:* 런에서 그 케이스의 normal 행(재채점이 있으면 원본과 옛 재채점은 빼고, 오류 행 제외 — G-26의 json_validate_failed는 `error`가 아니라 실패 행으로 든다)을 최근 순으로 세어 3회 이상이면 최근 3회 과반 · 안정 케이스(R2) = 그 3회 모두 통과, 3회 미만이면 그 버전의 최신 60문항 런 값.
+   - 부록 A 12건(고정): 전 = variance 2026-11-17 · 11-16-b · 11-16-a 세 런 과반(r1은 네 번째라 빠진다) → 후 = **주간 · variance 11-17 · 11-16-b** 과반(11-16-a가 빠진다).
+   - 층화 8건(G-15 · G-18 · G-31 · G-32 · G-43 · G-45 · G-54 · G-58): 전 = r1 하나 → 후 = 행이 2개(주간 · r1)라 여전히 과반이 아니고 "최신 60문항 런"이 **주간 런**으로 바뀐다(started_at 2026-12-06 > 2026-11-13). 셀 수 있는 것(공개 응답 · 보고서 표): 기준 통과 **r1 3건(G-43 · G-45 · G-58) → 주간 1건(G-54)**, 주간 런 축별(이 8건) 그라운딩 2/6 · 거부 8/8 · 툴 3/5 · 내용 0/6. 층화 쪽 기준이 낮아져 다음 PR 표본에서 이 8건으로는 하락이 잡히기 어려워진다.
+   - 부록 A 12건의 새 기준은 저장소 고정 자료 `evals/test/fixtures/appendix-a-n3.json`(r1과 n=3 세 런의 점수 — 운영자 2026-11-17 관문 결정 때 원격 행에서 옮긴 것)과 주간 보고서 표로 셌다. 감독 세션이 원격을 읽기 전용으로 대조했다(2026-12-06 — `eval_run`에 answer=v3 런은 baseline · r1 · variance 세 런 · 주간뿐이고, `eval_case_result`의 부록 A 12건 × 다섯 런 통과 값으로 센 과반 통과 · 안정 케이스가 아래와 같다. 축별 수는 고정 자료 기준이고 원격과 대조하지 않았다): 과반 통과 7(A-02 · A-04 · A-08 · A-09 · A-10 · A-11 · A-12) → 6(A-02 빠짐), 안정 케이스 6(A-04 · A-08 · A-09 · A-10 · A-11 · A-12) → 5(A-12 빠짐 — 주간 실패), 축별 기준 통과 그라운딩 8/9 → 7/9 · 거부 12/12 → 12/12 · 툴 7/7 → 7/7 · 내용 4/9 → 3/9.
+5. **answer=v3의 토큰**(v4 이후의 2단계 예산 맞춤이 없다): 호출당 입력 3,600 초과 6건 — G-16 · G-17 · G-22 · G-23 · G-34 · G-36의 2단계(최대 G-34 4,238), 질문당 합 7,500 초과 4건 — G-17 7,602 · G-22 7,573 · G-23 7,682 · G-34 8,117. 이번에는 429 0건이었다. 평가 중 Groq 입력 합 143,876 + 출력 9,152 = 153,028토큰 — Groq TPD 200K의 약 77%.
+
 ## 산출물
 
+- 본 실행 산출물 사본 `docs/evidence/logs/phase-7-weekly-run-47637808864/`(2026-12-06 — `runs.jsonl` · `load.sql`은 넣지 않음, 케이스별 결과는 원격 · 공개 `/evals`), 이 기록의 시험 로그 `docs/evidence/logs/phase-7-close-*.log`
 - 예행 산출물 사본 `docs/evidence/logs/phase-7-weekly-rehearsal-47474193942/`, 제목 고침 `gen/weekly/summary.ts` · `gen/test/weekly-reserve.test.ts`(2026-12-05)
 - 항목 1: `.github/workflows/weekly-generate.yml`, `.github/workflows/eval-on-prompt-change.yml`(`workflow_call` · 원격 적재 조건), `gen/weekly/chain.ts`(`weekly`) · `reserve.ts`(`weekly:reserve`) · `summary.ts`(`weekly:summary`), `gen/world/plan.ts`(`buildPlan`에 재생 원본 인자), `gen/test/weekly-chain.test.ts` · `weekly-reserve.test.ts`, `worker/src/llm/budget.ts`(`effectiveCaps` · `usageOn` 예약) · `worker/src/db/ScopedQuery.ts`(`budgetRows`에 예약 행) · `worker/src/api/ask.ts`(실효 상한), `contracts/api/v1/copilot-overlay.json`(`BudgetUsage` · `BudgetResponse`), `web/src/api.ts` · `web/src/screens/Budget.tsx`, 시험(worker budget · ask, web budget), `docs/RUNBOOK-replan.md`, 설계서 v0.1.54
 - 항목 2: `gen/explain/diff.ts`(`explain:diff` — 판정 · `--carry` · 생성 대상), `gen/scripts/stream-variant.ts`(`stream:variant` — 시험용 스트림 B1·B2), `gen/load/views.ts`(`pickStream` ACTIVE 규칙 · 스트림 폴더 인자 · 뷰 임시 폴더), `gen/load/flow.ts` · `d1.ts`(`--no-switch`), `data/stream/ACTIVE`, `gen/test/stream-switch.test.ts` · `pick-stream.test.ts`, `worker/test/stream-switch.test.ts`, 설계서 v0.1.53
@@ -251,6 +324,10 @@ $ cd worker && NO_COLOR=1 pnpm exec vitest run test/log.test.ts test/ask-log.tes
 - 설계서 v0.1.51(운영 로그) · v0.1.52(재구축 · §14.1-6 결정), `docs/DECISIONS.md` 2026-12-04 두 행, `docs/PHASES.md` Phase 7 cron 요일
 
 ## 결정·편차
+
+- **본 실행 기록의 입력**(2026-12-06, `phase-7/close`): 런 · 잡 시간 · 예약 확인 · 원격 적재 · r1 비교는 감독 세션이 직접 확인한 사실을 옮겼고, 단계별 소요 · 호출 · 토큰 · 축 값은 artifact 사본에서 직접 읽었다. 이 작업은 원격 · 공개 URL · LLM · `gh`를 부르지 않았다. 관문값 미달의 처리 · cron 켜기 · Phase 7 판정은 운영자 몫으로 남겼다(관문값 · `evals/THRESHOLDS.md` · 워크플로 그대로).
+- 지시는 "v3은 가장 앞 버전이라 되돌릴 버전이 없다"였다 — 파일로는 `prompts/answer/v1.md` · `v2.md`가 있어서 "60문항 평가를 받은 가장 앞 버전"으로 적었다(v1 · v2는 Phase 4 부록 A 녹화 때의 버전, 60문항 런 없음).
+- 감독 세션 검토에서 고친 것(2026-12-06): ① 본 실행 사본 폴더의 `chain.log` · `run.log`가 `.gitignore`의 `*.log`에 걸려 커밋에서 빠져 있었다(예외가 `docs/evidence/logs/*.log` 한 층뿐) — 예외에 `docs/evidence/logs/**/*.log`를 더하고 두 파일을 넣었다(러너 경로 말고 계정 · 시크릿 모양 없음 확인). ② "v4 · v5 · v6은 켜지지 않았다"는 v4가 2026-11-18 머지 사고로 약 10분 배포된 사실과 어긋나 고쳤다. ③ "본 실행에서 드러난 것" 4의 부록 A 12건 수치는 가정 대신 원격 읽기 전용 조회(`eval_run` · `eval_case_result`)로 대조했다.
 
 - 항목 1 체인은 **PHASES 원문(world:plan 실호출 → stream 커밋 → D1 재적재 → explain → rulebook → evals → deploy)과 다르다** — DECISIONS 2026-12-04 §14.1-6 (c)대로 녹화 재생(호출 0) → 전개 → G1~G3 → 해시 = ACTIVE → 사규집 = 커밋본 → 설명 대상 대조 → 원격 읽기 전용 확인 → 예약 → 평가 60문항 → 한 표. 스트림을 바꾸지 않으니 커밋·재적재·설명 재생성·배포가 없다(설계서 v0.1.54 §12에 한 문장). 운영 재플랜은 `docs/RUNBOOK-replan.md`.
 - 평가 날 Workers AI는 v0.1.39의 "설정 커밋 → 배포 → 되돌림(BUDGET_WORKERS_AI 0)" 대신 **예약 행**(`reserve:provider:workers-ai`)으로 막는다(운영자 2026-12-04). 기본 예약 = 평가 Workers AI 호출 수 60 → 런타임 실효 상한 20(질문 45) — 런타임 + 평가가 설정 상한 80회 안에 든다(최악 8,800뉴런). v0.1.39와 같은 0을 원하면 `wai_calls`와 무관하게 예약을 80으로 하면 된다(지금은 그렇게 하지 않았다).
@@ -283,14 +360,16 @@ $ cd worker && NO_COLOR=1 pnpm exec vitest run test/log.test.ts test/ask-log.tes
 ## 사람 작업
 
 - [x] 예행(선택) `gh workflow run weekly-generate.yml --ref main -f skip_eval=true -f wai_calls=0` — 운영자 2026-12-05 03:36 UTC(런 47474193942, 아래 "주간 워크플로 예행" — 평가 건너뜀, 완주 아님) — LLM 호출 0 · 예약 쓰기 없음 · 원격 SELECT만(위 "PR #18 머지 · 배포 확인") — 담당: 운영자
-- [ ] 항목 1 첫 수동 실행(main 머지 완료 2026-12-05 — `gh workflow run weekly-generate.yml --ref main`, 기본 입력) — **2026-12-06 02:05 UTC 이후**(PR #16 실런의 Groq 약 11만 토큰이 풀린 뒤), 밤 KST(UTC 날 안에서 끝나게, UTC 23시 전 시작), **평가 60문항은 PR 관문 실런과 24시간 이상 띄운다**(Groq TPD), 설명 배치(daily-explain) 날이 아닌 날. 끝나면 artifact `weekly-summary`(한 표)와 실행 로그를 증거로 — 완료 기준 1 — 담당: 운영자
-- [ ] 첫 실행에서 확인: `/api/v1/budget` today.reserved.workers-ai = 60 · Workers AI cap 20(배포는 이 브랜치를 포함 — 2026-12-05 02:23 UTC 버전 `1f813a16…`), ~~`actions/download-artifact@v7` 동작~~(예행에서 확인), 원격 eval_run 적재 행 — 담당: 운영자
-- [ ] 첫 수동 완주 뒤 cron 켜기(`# schedule:` 두 줄 주석 해제 커밋) — 담당: 운영자
+- [x] 항목 1 첫 수동 실행(`gh workflow run weekly-generate.yml --ref main`, 기본 입력) — **운영자 2026-12-06 10:19 UTC**(런 47637808864 — 10:46:00 성공, 위 "항목 1 본 실행(2026-12-06) — 완주"). artifact `weekly-summary` 한 표와 실행 로그 사본 `docs/evidence/logs/phase-7-weekly-run-47637808864/` — 완료 기준 1 — 담당: 운영자
+- [x] 첫 실행에서 확인(감독 세션): `/api/v1/budget` today.reserved.workers-ai = **60** · Workers AI cap **20** · 질문 cap 45(10:21:58 UTC), `actions/download-artifact@v7` 동작(예행에서 확인 · 본 실행에서도 한 표 생성), 원격 `eval_run` 적재 행 = `20261206T102251-weekly`(total 60 · passed 21 · 케이스 행 64, 10:46 UTC), 원격 `budget_counter` 2026-12-06 = `reserve:provider:workers-ai` 60 한 행 — 담당: 운영자
+- [ ] 첫 수동 완주 뒤 cron 켜기(`# schedule:` 두 줄 주석 해제 커밋) — 완주는 했다(2026-12-06). 켤지는 운영자 결정 — 워크플로의 schedule은 주석 그대로 — 담당: 운영자
+- [ ] Phase 7 판정(완료 기준 세 줄 충족 — 위 "완료 기준 대조") — 담당: 운영자
+- [ ] answer=v3의 60문항 런이 관문값 두 축 미달 — 다음 60문항 런에서도 미달일 때의 처리(위 "본 실행에서 드러난 것" 1 — 되돌릴 버전이 없다) — 담당: 운영자
 - [ ] 운영 재플랜(§14.1-6 (c)의 수동 작업 — 실호출 비용을 적고 실행, 필요할 때만) — 담당: 운영자
 
 ## 남은 이슈
 
-- 항목 1 워크플로는 예행 1회(평가 건너뜀)만 돌았다 — 완료 기준 1 미충족(본 실행 대기). 본 실행 뒤 `phase-8.md` "총 LLM 호출 수" 표의 주간 배치 행과 합계도 갱신한다. 스트림 교체 단계(`explain:diff --carry` → 설명 배치 → `load:d1 --no-switch` → `--explain` → 전환)는 주간 체인에 넣지 않고 `docs/RUNBOOK-replan.md`에 적었다.
+- 항목 1 워크플로는 예행 1회(평가 건너뜀)와 본 실행 1회(2026-12-06, 완주)가 돌았다. `phase-8.md` "총 LLM 호출 수" 표의 주간 배치 행과 합계는 본 실행 값으로 갱신했다. 본 실행에서 드러난 다섯 가지(관문값 두 축 미달 · r1 대비 분산 · gate.md 기준 없음 · PR 표본 기준 변화 · 토큰)는 위 "본 실행에서 드러난 것". 스트림 교체 단계(`explain:diff --carry` → 설명 배치 → `load:d1 --no-switch` → `--explain` → 전환)는 주간 체인에 넣지 않고 `docs/RUNBOOK-replan.md`에 적었다.
 - 평가 잡이 `eval-live` 줄에서 PR 관문 실런을 기다리면 예약 날(UTC)을 넘길 수 있다 — 사전 점검은 예약 잡 시점만 본다. 그 경우 평가의 Workers AI 호출이 예약 없는 다음 날에 걸린다(그날 런타임 상한 80과 겹침). 첫 실행은 PR 실런이 없는 시간에.
 - 같은 UTC 날에 주간 배치를 다시 돌리면 앞선 예약 60이 있어 사전 점검이 평가 Workers AI를 0으로 한다(보수적 — 앞선 평가의 호출이 원격 카운터에 없어서).
 - 완료 기준 2는 로컬 통합 시험으로만 확인했다 — 원격 D1 전환·브라우저 화면 캡처는 하지 않았다(운영 재플랜은 수동 작업, DECISIONS 2026-12-04 §14.1-6 (c)). 운영 재플랜 비용: 새 플랜이면 설명 거의 전부(591건 — 강제 주입 계약에서 온 것만 남을 가능성) ÷ 하루 90회 ≈ 7일, 골든 60문항 기대 사실 재도출.

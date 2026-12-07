@@ -1,0 +1,104 @@
+{
+  "kind": "weekly-summary",
+  "version": 1,
+  "ok": true,
+  "status": "complete",
+  "failed": [],
+  "rows": [
+    {
+      "stage": "체인 · 플랜 재생(녹화)",
+      "result": "ok",
+      "durationMs": 101,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 전개",
+      "result": "ok",
+      "durationMs": 156,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 검증 G1·G2·G3",
+      "result": "ok",
+      "durationMs": 2923,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 해시 대조(ACTIVE)",
+      "result": "ok",
+      "durationMs": 1,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 사규집 재생 대조",
+      "result": "ok",
+      "durationMs": 46,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 설명 대상 대조",
+      "result": "ok",
+      "durationMs": 2725,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "체인 · 원격 읽기 전용 확인",
+      "result": "ok",
+      "durationMs": 35608,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": ""
+    },
+    {
+      "stage": "예약(사전 점검 → 예약 한 문장)",
+      "result": "예약 60",
+      "durationMs": null,
+      "calls": {
+        "groq": 0,
+        "workers-ai": 0
+      },
+      "note": "최악 8,800뉴런 ≤ 9,500 — 예약 60, 런타임 실효 상한 20 · 런타임 실효 상한 20"
+    },
+    {
+      "stage": "평가 60문항(eval-on-prompt-change 재사용)",
+      "result": "success",
+      "durationMs": 1354856,
+      "calls": {
+        "groq": 46,
+        "workers-ai": 48
+      },
+      "note": "20261206T102251-weekly · trigger weekly · set all"
+    }
+  ],
+  "llmCalls": {
+    "generation": 0,
+    "evalGroq": 46,
+    "evalWorkersAi": 48
+  }
+}

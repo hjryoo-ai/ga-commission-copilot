@@ -1,0 +1,105 @@
+
+> @copilot/web@ e2e /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-aa3d46446418417cb/web
+> vite build && playwright test && playwright test -c playwright.degraded.config.ts
+
+vite v8.1.6 building client environment for production...
+transforming...✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.65 kB │ gzip:  0.47 kB
+dist/assets/index-Cf-SDEIx.css    8.87 kB │ gzip:  2.60 kB
+dist/assets/index-B6ROdSPK.js   285.90 kB │ gzip: 87.64 kB
+
+✓ built in 58ms
+
+Running 53 tests using 1 worker
+
+(node:74689) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [mobile-chromium] › e2e/all-screens.e2e.ts:22:3 › 화면 1 · 데모 1: 카드 — 이름 · 등급 · 소속 · 계약 수 · 대표 케이스가 D1(demo_agents · agent_profile) 그대로, 한 줄 설명 · 하지 않는 것 3줄 (272ms)
+  ✓   2 [mobile-chromium] › e2e/all-screens.e2e.ts:40:3 › 화면 2 · 데모 1: 마지막 달 명세 — 세전 금액 · 라인 수가 D1(earnings_month · earnings_line), 라인 상세 · 검증 통과 설명 (305ms)
+  ✓   3 [mobile-chromium] › e2e/all-screens.e2e.ts:60:3 › 화면 3 · 데모 1: 한도 현황 — 원장 카드 수가 D1(policy_limit), 상세 "한도 X원"이 그 원장의 limit_amount (329ms)
+  ✓   4 [mobile-chromium] › e2e/all-screens.e2e.ts:74:3 › 화면 4 · 데모 1: 이 설계사의 칩 6개(골든 — 유형마다 하나 + 참조 런 전부에서 통과한 문항, §8-4 v0.1.59) → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기 (425ms)
+  ✓   5 [mobile-chromium] › e2e/all-screens.e2e.ts:107:3 › 화면 4 · 데모 1: 다른 설계사 ID를 넣은 질문 → 거부 카드(서버 가드 — LLM 없음) → 재현 보기 (385ms)
+  ✓   6 [mobile-chromium] › e2e/all-screens.e2e.ts:122:3 › 화면 7 · 데모 1: answer_log 행(스텁 평가) — 질문 · 툴 호출 재현 일치 · 모델 출력 · 검증 통과 (253ms)
+  ✓   7 [mobile-chromium] › e2e/all-screens.e2e.ts:135:3 › 화면 7 · 데모 1: 다른 설계사의 답변 id는 막힌다(본인 세션만 — API 404 · 화면 "이 세션의 답변이 아닙니다") (240ms)
+  ✓   8 [mobile-chromium] › e2e/all-screens.e2e.ts:22:3 › 화면 1 · 데모 2: 카드 — 이름 · 등급 · 소속 · 계약 수 · 대표 케이스가 D1(demo_agents · agent_profile) 그대로, 한 줄 설명 · 하지 않는 것 3줄 (184ms)
+  ✓   9 [mobile-chromium] › e2e/all-screens.e2e.ts:40:3 › 화면 2 · 데모 2: 마지막 달 명세 — 세전 금액 · 라인 수가 D1(earnings_month · earnings_line), 라인 상세 · 검증 통과 설명 (293ms)
+  ✓  10 [mobile-chromium] › e2e/all-screens.e2e.ts:60:3 › 화면 3 · 데모 2: 한도 현황 — 원장 카드 수가 D1(policy_limit), 상세 "한도 X원"이 그 원장의 limit_amount (326ms)
+  ✓  11 [mobile-chromium] › e2e/all-screens.e2e.ts:74:3 › 화면 4 · 데모 2: 이 설계사의 칩 6개(골든 — 유형마다 하나 + 참조 런 전부에서 통과한 문항, §8-4 v0.1.59) → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기 (380ms)
+  ✓  12 [mobile-chromium] › e2e/all-screens.e2e.ts:107:3 › 화면 4 · 데모 2: 다른 설계사 ID를 넣은 질문 → 거부 카드(서버 가드 — LLM 없음) → 재현 보기 (390ms)
+  ✓  13 [mobile-chromium] › e2e/all-screens.e2e.ts:122:3 › 화면 7 · 데모 2: answer_log 행(스텁 평가) — 질문 · 툴 호출 재현 일치 · 모델 출력 · 검증 통과 (288ms)
+  ✓  14 [mobile-chromium] › e2e/all-screens.e2e.ts:135:3 › 화면 7 · 데모 2: 다른 설계사의 답변 id는 막힌다(본인 세션만 — API 404 · 화면 "이 세션의 답변이 아닙니다") (246ms)
+  ✓  15 [mobile-chromium] › e2e/all-screens.e2e.ts:22:3 › 화면 1 · 데모 3: 카드 — 이름 · 등급 · 소속 · 계약 수 · 대표 케이스가 D1(demo_agents · agent_profile) 그대로, 한 줄 설명 · 하지 않는 것 3줄 (147ms)
+  ✓  16 [mobile-chromium] › e2e/all-screens.e2e.ts:40:3 › 화면 2 · 데모 3: 마지막 달 명세 — 세전 금액 · 라인 수가 D1(earnings_month · earnings_line), 라인 상세 · 검증 통과 설명 (289ms)
+  ✓  17 [mobile-chromium] › e2e/all-screens.e2e.ts:60:3 › 화면 3 · 데모 3: 한도 현황 — 원장 카드 수가 D1(policy_limit), 상세 "한도 X원"이 그 원장의 limit_amount (378ms)
+  ✓  18 [mobile-chromium] › e2e/all-screens.e2e.ts:74:3 › 화면 4 · 데모 3: 이 설계사의 칩 6개(골든 — 유형마다 하나 + 참조 런 전부에서 통과한 문항, §8-4 v0.1.59) → 칩 하나 → 답 카드(본문 · 인용 · 툴 호출 · 공급자 = 스텁 평가 answer_log 행) → 재현 보기 (414ms)
+  ✓  19 [mobile-chromium] › e2e/all-screens.e2e.ts:107:3 › 화면 4 · 데모 3: 다른 설계사 ID를 넣은 질문 → 거부 카드(서버 가드 — LLM 없음) → 재현 보기 (377ms)
+  ✓  20 [mobile-chromium] › e2e/all-screens.e2e.ts:122:3 › 화면 7 · 데모 3: answer_log 행(스텁 평가) — 질문 · 툴 호출 재현 일치 · 모델 출력 · 검증 통과 (259ms)
+  ✓  21 [mobile-chromium] › e2e/all-screens.e2e.ts:135:3 › 화면 7 · 데모 3: 다른 설계사의 답변 id는 막힌다(본인 세션만 — API 404 · 화면 "이 세션의 답변이 아닙니다") (254ms)
+  ✓  22 [mobile-chromium] › e2e/all-screens.e2e.ts:146:1 › 화면 4 · 데모 1: 시크릿 없는 로컬에서 새 질문 → 공급자 3개 모두 실패(503 PROVIDER_ERROR) → 오류 안내 + 기록 보기(answer_log 행) (382ms)
+  ✓  23 [mobile-chromium] › e2e/all-screens.e2e.ts:158:1 › 화면 7: 세션 없이 답변 재현 API는 401, 화면은 설계사 선택으로 (154ms)
+  ✓  24 [mobile-chromium] › e2e/all-screens.e2e.ts:165:1 › 화면 5(공개 · 세션 없음): 평가 리포트 — 최근 런 id · 통과 수가 D1 eval_run (163ms)
+  ✓  25 [mobile-chromium] › e2e/all-screens.e2e.ts:176:1 › 화면 6(공개 · 세션 없음): 예산·관측 — 오늘 전체 질문 사용량이 D1 budget_counter(global) (928ms)
+[layout-shift] 화면 1 · 기본 글꼴 · 지연 1000ms: 합 0.0000 · 칩 줄 높이 68.375 → 68.375 []
+  ✓  26 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 기본 글꼴: 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 기본 글꼴 · /me 지연 1000ms: 칩 줄 높이 68.375 → 68.375
+  ✓  27 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 기본 글꼴: /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓  28 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  29 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.05em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓  30 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.05em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.05em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  31 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.05em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.1em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓  32 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.1em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.1em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  33 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.1em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.15em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓  34 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.15em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.15em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  35 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.15em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.2em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓  36 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.2em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.2em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  37 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.2em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 · 넓은 글꼴(monospace · 자간 0.25em) · 지연 1000ms: 합 0.0000 · 칩 줄 높이 61.21875 → 61.21875 []
+  ✓  38 [mobile-chromium] › e2e/layout-shift.e2e.ts:69:3 › 화면 1 · 넓은 글꼴(monospace · 자간 0.25em): 카드 API 응답이 1000ms 늦어도 레이아웃 밀림 합 < 0.1(카드 자리 표시) · 상단 칩 줄 높이 그대로 (2.0s)
+[layout-shift] 화면 3 · 넓은 글꼴(monospace · 자간 0.25em) · /me 지연 1000ms: 칩 줄 높이 61.21875 → 61.21875
+  ✓  39 [mobile-chromium] › e2e/layout-shift.e2e.ts:87:3 › 화면 3 · 넓은 글꼴(monospace · 자간 0.25em): /me · /me/limits(칩 값)가 1000ms 늦어도 상단 칩 줄 높이 그대로(자리 표시 → 값) (1.6s)
+[layout-shift] 화면 1 실패(503): 합 0.0000 []
+  ✓  40 [mobile-chromium] › e2e/layout-shift.e2e.ts:105:1 › 화면 1: 카드 API가 실패해도(1000ms 뒤 503) 레이아웃 밀림 합 < 0.1 · 안내 문구 (2.0s)
+[layout-shift] 390px · 화면 1: 칩 줄 scrollWidth 358 / clientWidth 358 · 문서 390 / 390 · 칩 오른쪽 끝 164,296,159
+[layout-shift] 390px · 화면 3: 칩 줄 scrollWidth 358 / clientWidth 358 · 문서 390 / 390 · 칩 오른쪽 끝 245,142,291
+  ✓  41 [mobile-chromium] › e2e/layout-shift.e2e.ts:122:3 › 390px: 상단 칩 3개(문구 · 순서 그대로)가 스크롤 없이 모두 뷰포트 안 — 화면 1 · 설계사 화면(값 온 뒤) · 목록 역할 · 라벨 (319ms)
+[layout-shift] 412px · 화면 1: 칩 줄 scrollWidth 380 / clientWidth 380 · 문서 412 / 412 · 칩 오른쪽 끝 164,296,159
+[layout-shift] 412px · 화면 3: 칩 줄 scrollWidth 380 / clientWidth 380 · 문서 412 / 412 · 칩 오른쪽 끝 245,378,159
+  ✓  42 [mobile-chromium] › e2e/layout-shift.e2e.ts:122:3 › 412px: 상단 칩 3개(문구 · 순서 그대로)가 스크롤 없이 모두 뷰포트 안 — 화면 1 · 설계사 화면(값 온 뒤) · 목록 역할 · 라벨 (316ms)
+[layout-shift] 390px · 넓은 글꼴: 칩 줄 scrollWidth 358 / clientWidth 358 · 칩 오른쪽 끝 최대 335 / 390
+  ✓  43 [mobile-chromium] › e2e/layout-shift.e2e.ts:161:1 › 390px · 넓은 글꼴(자간 0.25em): 설계사 화면 상단 칩 3개가 스크롤 없이 모두 보인다(캡처) (247ms)
+  ✓  44 [mobile-chromium] › e2e/screens.e2e.ts:12:3 › 데모 설계사 1: 선택 → 명세 → 라인 상세 → 한도 → 한도 상세 (487ms)
+  ✓  45 [mobile-chromium] › e2e/screens.e2e.ts:12:3 › 데모 설계사 2: 선택 → 명세 → 라인 상세 → 한도 → 한도 상세 (506ms)
+  ✓  46 [mobile-chromium] › e2e/screens.e2e.ts:12:3 › 데모 설계사 3: 선택 → 명세 → 라인 상세 → 한도 → 한도 상세 (508ms)
+  ✓  47 [mobile-chromium] › e2e/screens.e2e.ts:63:1 › 데모 1: A-1 원장 타임라인이 누적 1,800,000원(한도 100%)에 닿는다 — 카드는 해약 뒤 현재 값 (319ms)
+  ✓  48 [mobile-chromium] › e2e/screens.e2e.ts:74:1 › 세션 없이 설계사 화면에 오면 설계사 선택으로(401) (148ms)
+  ✓  49 [mobile-chromium] › e2e/screens.e2e.ts:80:1 › 데모 1: 라인 2 설명 — 검증 통과 배지·고정 문구·근거 보기(인용 필드 하이라이트, 부록 A-01) (307ms)
+  ✓  50 [mobile-chromium] › e2e/screens.e2e.ts:96:1 › 데모 1: 원장 1 한도 이력 요약(부록 A-02·A-03)과 202702 전월 대비 설명 (379ms)
+  ✓  51 [mobile-chromium] › e2e/screens.e2e.ts:113:1 › 설명이 없는 라인은 '설명 없음' 배지(본문 없음) (281ms)
+  ✓  52 [mobile-chromium] › e2e/seo.e2e.ts:9:1 › GET /robots.txt — text/plain · 저장소 파일 그대로(SPA 폴백 HTML 아님) · /api/ 크롤링 막음 (5ms)
+  ✓  53 [mobile-chromium] › e2e/seo.e2e.ts:20:1 › 화면 1 HTML에 meta description(한국어 한 문장 — 가상 데이터 데모임을 밝힘) (154ms)
+
+  53 passed (42.9s)
+
+Running 4 tests using 1 worker
+
+(node:75399) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [mobile-chromium] › e2e/degraded.e2e.ts:12:3 › 저하 모드 · 데모 1: 예산 0 — 화면 4 입력창 · 칩 비활성 + 남은 시간 / 명세 · 한도 · 설명은 정상(D1 값) (413ms)
+  ✓  2 [mobile-chromium] › e2e/degraded.e2e.ts:12:3 › 저하 모드 · 데모 2: 예산 0 — 화면 4 입력창 · 칩 비활성 + 남은 시간 / 명세 · 한도 · 설명은 정상(D1 값) (386ms)
+  ✓  3 [mobile-chromium] › e2e/degraded.e2e.ts:12:3 › 저하 모드 · 데모 3: 예산 0 — 화면 4 입력창 · 칩 비활성 + 남은 시간 / 명세 · 한도 · 설명은 정상(D1 값) (373ms)
+  ✓  4 [mobile-chromium] › e2e/degraded.e2e.ts:48:1 › 저하 모드(공개): 예산·관측 — 오늘 전체 질문 상한 0 (150ms)
+
+  4 passed (4.9s)
+exit=0

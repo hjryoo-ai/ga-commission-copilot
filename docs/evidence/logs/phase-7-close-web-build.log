@@ -1,0 +1,14 @@
+
+> @copilot/web@ build /Users/hjr/Documents/workspace/ai/ga-commision-copilot/.claude/worktrees/agent-aa3d46446418417cb/web
+> tsc --noEmit && vite build
+
+vite v8.1.6 building client environment for production...
+transforming...✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.65 kB │ gzip:  0.47 kB
+dist/assets/index-Cf-SDEIx.css    8.87 kB │ gzip:  2.60 kB
+dist/assets/index-B6ROdSPK.js   285.90 kB │ gzip: 87.64 kB
+
+✓ built in 256ms
+exit=0

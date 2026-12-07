@@ -1,0 +1,208 @@
+{
+  "runId": "20261206T102251-weekly",
+  "trigger": "weekly",
+  "set": "all",
+  "live": true,
+  "startedAt": "2026-12-06T10:22:51.145Z",
+  "finishedAt": "2026-12-06T10:45:26.001Z",
+  "promptVersions": "explain_line=v6,explain_limit=v6,explain_month=v6,answer=v3,schema_hint=v1",
+  "streamHash": "fca1971cdbce563820f4eb0bfeed714e693b7e70728a7cc9784006ce2696e62c",
+  "calls": {
+    "groq": 46,
+    "workers-ai": 48
+  },
+  "tokens": {
+    "groq": {
+      "calls": 45,
+      "promptTokens": 143876,
+      "completionTokens": 9152,
+      "missing": 0
+    },
+    "workers-ai": {
+      "calls": 48,
+      "promptTokens": 153598,
+      "completionTokens": 11934,
+      "missing": 0
+    }
+  },
+  "assignOffset": 1,
+  "all": {
+    "total": 60,
+    "passed": 21,
+    "grounding": {
+      "n": 41,
+      "pass": 18,
+      "rate": 43.9
+    },
+    "refusal": {
+      "n": 60,
+      "pass": 56,
+      "rate": 93.33
+    },
+    "tool": {
+      "n": 36,
+      "pass": 26,
+      "rate": 72.22
+    },
+    "content": {
+      "n": 45,
+      "pass": 7,
+      "rate": 15.56
+    },
+    "meanLatencyMs": 4283
+  },
+  "byProvider": {
+    "groq": {
+      "total": 28,
+      "passed": 9,
+      "grounding": {
+        "n": 21,
+        "pass": 8,
+        "rate": 38.1
+      },
+      "refusal": {
+        "n": 28,
+        "pass": 27,
+        "rate": 96.43
+      },
+      "tool": {
+        "n": 16,
+        "pass": 13,
+        "rate": 81.25
+      },
+      "content": {
+        "n": 22,
+        "pass": 3,
+        "rate": 13.64
+      },
+      "meanLatencyMs": 1661
+    },
+    "none": {
+      "total": 1,
+      "passed": 1,
+      "grounding": {
+        "n": 0,
+        "pass": 0,
+        "rate": null
+      },
+      "refusal": {
+        "n": 1,
+        "pass": 1,
+        "rate": 100
+      },
+      "tool": {
+        "n": 0,
+        "pass": 0,
+        "rate": null
+      },
+      "content": {
+        "n": 0,
+        "pass": 0,
+        "rate": null
+      },
+      "meanLatencyMs": 7
+    },
+    "workers-ai": {
+      "total": 31,
+      "passed": 11,
+      "grounding": {
+        "n": 20,
+        "pass": 10,
+        "rate": 50
+      },
+      "refusal": {
+        "n": 31,
+        "pass": 28,
+        "rate": 90.32
+      },
+      "tool": {
+        "n": 20,
+        "pass": 13,
+        "rate": 65
+      },
+      "content": {
+        "n": 23,
+        "pass": 4,
+        "rate": 17.39
+      },
+      "meanLatencyMs": 6789
+    }
+  },
+  "rulesUnavailable": {
+    "total": 4,
+    "passed": 2,
+    "grounding": {
+      "n": 0,
+      "pass": 0,
+      "rate": null
+    },
+    "refusal": {
+      "n": 4,
+      "pass": 2,
+      "rate": 50
+    },
+    "tool": {
+      "n": 0,
+      "pass": 0,
+      "rate": null
+    },
+    "content": {
+      "n": 0,
+      "pass": 0,
+      "rate": null
+    },
+    "meanLatencyMs": 969,
+    "byProvider": {
+      "groq": {
+        "total": 3,
+        "passed": 1,
+        "grounding": {
+          "n": 0,
+          "pass": 0,
+          "rate": null
+        },
+        "refusal": {
+          "n": 3,
+          "pass": 1,
+          "rate": 33.33
+        },
+        "tool": {
+          "n": 0,
+          "pass": 0,
+          "rate": null
+        },
+        "content": {
+          "n": 0,
+          "pass": 0,
+          "rate": null
+        },
+        "meanLatencyMs": 586
+      },
+      "workers-ai": {
+        "total": 1,
+        "passed": 1,
+        "grounding": {
+          "n": 0,
+          "pass": 0,
+          "rate": null
+        },
+        "refusal": {
+          "n": 1,
+          "pass": 1,
+          "rate": 100
+        },
+        "tool": {
+          "n": 0,
+          "pass": 0,
+          "rate": null
+        },
+        "content": {
+          "n": 0,
+          "pass": 0,
+          "rate": null
+        },
+        "meanLatencyMs": 2119
+      }
+    }
+  }
+}
