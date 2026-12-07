@@ -481,7 +481,7 @@ v3에서도 동작하는 PR-B 코드(버전과 무관한 경로):
 
 - [ ] PR #16 머지 상자 캡처(선택) — 로그인한 화면에서 https://github.com/hjryoo-ai/ga-commission-copilot/pull/16 맨 아래 "Merging is blocked" 상자를 찍어 `docs/evidence/captures/phase-6-degraded-pr16-mergebox.png`로. 머지 버튼은 누르지 않는다 — 담당: 운영자 — 하지 않음: PR을 닫아 더는 뜰 수 없다(2026-12-05)
 - [x] PR #16 닫기(머지 없이, 브랜치는 남긴다) — `gh pr close 16` — 담당: 운영자(또는 운영자가 시키면 Claude) — 운영자 2026-12-05 02:10:39 UTC
-- [ ] Phase 6 완료 판정 — 완료 기준 세 줄(위 대조 표) — 담당: 운영자
+- [ ] Phase 6 완료 판정 — 완료 기준 세 줄(위 대조 표) — 담당: 운영자 — **운영자 2026-12-07 "일단 보류"**(Phase 7 · 8 판정과 함께, `phase-7.md` "PR #21 경과 · 운영자 결정")
 
 ## 결정·편차
 
